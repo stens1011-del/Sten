@@ -1,0 +1,1807 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171313">
+<meta name="description" content="STEN — Александр Калачиков. Официальный сайт музыканта.">
+<title>STEN — Александр Калачиков</title>
+
+<style>
+:root {
+  --bg:#111012;
+  --paper:#1a181a;
+  --dark:#211a19;
+  --dark2:#342522;
+  --text:#eee8e5;
+  --muted:#b0a6a0;
+  --red:#a9363b;
+  --gold:#c49a6b;
+  --line:#393033;
+  --serif:Georgia,"Times New Roman",serif;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+a { color:inherit; text-decoration:none; }
+button { font:inherit; }
+
+/* HEADER */
+
+.topbar {
+  background:#211a19;
+  color:#f5eee4;
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:3px solid var(--red);
+  box-shadow:0 3px 15px rgba(0,0,0,.16);
+}
+
+.nav {
+  max-width:1250px;
+  min-height:90px;
+  padding:0 28px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+
+.brand {
+  font:bold 43px var(--serif);
+  letter-spacing:8px;
+  white-space:nowrap;
+  color:#f5ead9;
+}
+
+.brand span { color:#b94b43; }
+
+.navlinks {
+  display:flex;
+  align-items:center;
+  gap:27px;
+}
+
+.navlinks a {
+  font:13px var(--serif);
+  text-transform:uppercase;
+  letter-spacing:1.3px;
+  color:#e7ddd1;
+  transition:.2s;
+  padding:12px 0;
+  border-bottom:2px solid transparent;
+}
+
+.navlinks a:hover,
+.navlinks a.active {
+  color:#d7aa77;
+  border-color:#a63c36;
+}
+
+.navlinks a[data-page="donate"] { color:#e3b47e; }
+
+.menu-btn {
+  display:none;
+  color:white;
+  background:transparent;
+  border:1px solid #78645a;
+  padding:10px 14px;
+  cursor:pointer;
+}
+
+/* COMMON */
+
+.page { display:none; }
+.page.active { display:block; }
+.fade-in { animation:fade .35s ease; }
+
+@keyframes fade {
+  from { opacity:0; transform:translateY(8px); }
+  to { opacity:1; transform:none; }
+}
+
+.container {
+  max-width:1180px;
+  margin:auto;
+  padding:0 28px;
+}
+
+.section { padding:75px 0; }
+
+.section-heading {
+  margin-bottom:35px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:20px;
+}
+
+.kicker {
+  color:var(--red);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  margin-bottom:12px;
+  font-weight:bold;
+}
+
+h2 {
+  font:normal clamp(36px,5vw,55px)/1.08 var(--serif);
+  margin:0;
+  color:#f0e8e3;
+}
+
+.lead {
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.8;
+  max-width:650px;
+}
+
+p { line-height:1.85; }
+
+/* HERO */
+
+.hero {
+  position:relative;
+  min-height:610px;
+  display:flex;
+  align-items:center;
+  background:#241a18;
+  overflow:hidden;
+}
+
+.hero:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(15,10,9,.87),rgba(15,10,9,.48) 60%,rgba(15,10,9,.2)),
+    linear-gradient(0deg,rgba(15,10,9,.5),transparent 60%),
+    url("assets/sten-live.jpg") center 35%/cover no-repeat;
+  filter:saturate(.8);
+}
+
+.hero-inner {
+  position:relative;
+  z-index:2;
+  max-width:1180px;
+  width:100%;
+  margin:auto;
+  padding:75px 28px;
+  color:#fff;
+}
+
+.hero-label {
+  font:13px var(--serif);
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:#e1b68a;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font:normal clamp(85px,15vw,175px)/.85 var(--serif);
+  letter-spacing:12px;
+  margin:0 0 30px;
+  color:#fff4e6;
+  text-shadow:0 5px 25px rgba(0,0,0,.7);
+}
+
+.hero-sub {
+  max-width:580px;
+  font:22px/1.6 var(--serif);
+  color:#f0e7dd;
+}
+
+.hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-top:35px;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px 25px;
+  min-height:48px;
+  border:1px solid #d0b08b;
+  color:#fff;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:.25s;
+}
+
+.btn.primary {
+  background:var(--red);
+  border-color:var(--red);
+}
+
+.btn:hover {
+  background:#fff;
+  color:#211a19;
+  border-color:#fff;
+}
+
+/* HOME INTRO */
+
+.intro { background:#151416; }
+
+.intro-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.intro-image {
+  min-height:440px;
+  background:url("assets/sten-live.jpg") center/cover no-repeat;
+  border:none;
+  outline:none;
+}
+
+.intro-copy p {
+  color:#c1b8b3;
+  font-size:15px;
+  line-height:1.95;
+}
+
+.stat {
+  border-top:1px solid var(--line);
+  margin-top:28px;
+  padding-top:22px;
+}
+
+.stat strong {
+  display:block;
+  font:52px var(--serif);
+  color:var(--red);
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+}
+
+/* NEWS */
+
+.news-section {
+  background:#1b191b;
+  border-top:1px solid #393033;
+  border-bottom:1px solid #393033;
+}
+
+.news-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.news-card {
+  background:#242124;
+  padding:28px;
+  border-bottom:3px solid #8e302d;
+}
+
+.news-date {
+  color:var(--red);
+  font:12px var(--serif);
+  letter-spacing:1px;
+  margin-bottom:13px;
+}
+
+.news-card h3 {
+  font:26px/1.2 var(--serif);
+  color:#f0e8e3;
+  margin:0 0 15px;
+}
+
+.news-card p {
+  color:#c1b8b3;
+  font-size:14px;
+  margin:0 0 12px;
+}
+
+/* ABOUT */
+
+.about-section { background:#151416; }
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+
+.about-photo {
+  min-height:490px;
+  background:url("assets/sten-live.jpg") center/cover no-repeat;
+  border:0;
+  outline:0;
+  box-shadow:none;
+}
+
+.about-copy p {
+  color:#c1b8b3;
+  font-size:15px;
+  line-height:1.95;
+}
+
+/* MUSIC */
+
+.music-section {
+  background:#151416;
+  color:#f3e9dc;
+}
+
+.music-section h2 { color:#f4e9dc; }
+.music-section .lead { color:#c8bcb0; }
+.music-section .section-heading { border-color:#58443b; }
+
+.music-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.release {
+  min-height:210px;
+  background:#242124;
+  color:#f0e8e3;
+  padding:25px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  border-bottom:4px solid #96322e;
+  transition:.25s;
+}
+
+.release:hover {
+  transform:translateY(-5px);
+  background:#302a2d;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.release-no {
+  color:#9a3730;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+.release h3 {
+  font:24px/1.2 var(--serif);
+  margin:22px 0 10px;
+}
+
+.release p {
+  font-size:12px;
+  color:#b8aaa3;
+  margin:0 0 18px;
+}
+
+.release a {
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  color:#d36b68;
+  font-weight:bold;
+}
+
+.release a:after { content:" ↗"; }
+
+/* GALLERY */
+
+.gallery-section { background:#151416; }
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.gallery-item {
+  aspect-ratio:4/5;
+  overflow:hidden;
+  background:#242124;
+  position:relative;
+  border:0;
+  padding:0;
+}
+
+.gallery-item img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .4s;
+}
+
+.gallery-item:hover img { transform:scale(1.05); }
+.gallery-item.empty { background:#242124; }
+
+/* POEMS */
+
+.poems-section { background:#151416; }
+
+.poems-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+
+.poem-card {
+  background:#242124;
+  border-bottom:3px solid #96322e;
+  padding:30px;
+  transition:.25s;
+}
+
+.poem-card:hover {
+  transform:translateY(-4px);
+  background:#302a2d;
+}
+
+.poem-number {
+  color:#c49a6b;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:15px;
+}
+
+.poem-card h3 {
+  color:#f0e8e3;
+  font:28px/1.2 var(--serif);
+  margin:0 0 22px;
+}
+
+.poem-line {
+  color:#d4c9c2;
+  font:16px/1.9 var(--serif);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.poem-author {
+  border-top:1px solid #494044;
+  margin-top:25px;
+  padding-top:16px;
+  color:#c49a6b;
+  font:italic 14px var(--serif);
+}
+
+.poems-empty {
+  color:#b0a6a0;
+  font:17px/1.8 var(--serif);
+  text-align:center;
+  padding:40px 20px;
+  background:#242124;
+}
+
+/* FITS */
+
+.fits-section { background:#151416; }
+
+.fits-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+
+.fit-card {
+  background:#242124;
+  border-bottom:3px solid #96322e;
+  padding:30px;
+  transition:.25s;
+}
+
+.fit-card:hover {
+  transform:translateY(-4px);
+  background:#302a2d;
+}
+
+.fit-number {
+  color:#c49a6b;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:15px;
+}
+
+.fit-card h3 {
+  color:#f0e8e3;
+  font:28px/1.2 var(--serif);
+  margin:0 0 12px;
+}
+
+.fit-author {
+  color:#c49a6b;
+  font:italic 14px var(--serif);
+  margin-top:20px;
+}
+
+.fit-description {
+  color:#d4c9c2;
+  font:15px/1.8 var(--serif);
+}
+
+.fit-link {
+  display:inline-block;
+  margin-top:18px;
+  color:#d36b68;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-weight:bold;
+}
+
+.fits-empty {
+  color:#b0a6a0;
+  font:17px/1.8 var(--serif);
+  text-align:center;
+  padding:40px 20px;
+  background:#242124;
+}
+
+/* DONATE */
+
+.donate-section { background:#1b191b; }
+
+.donate-box {
+  max-width:850px;
+  margin:auto;
+  padding:70px 35px;
+  text-align:center;
+  background:#242124;
+  border-top:5px solid #8f2528;
+  border-bottom:1px solid #393033;
+}
+
+.donate-logo {
+  font:26px var(--serif);
+  letter-spacing:7px;
+  color:#d36b68;
+  margin-bottom:30px;
+}
+
+.donate-box h2 { margin-bottom:25px; }
+
+.donate-line {
+  width:100px;
+  height:2px;
+  background:#a77d4d;
+  margin:30px auto;
+}
+
+.donate-text {
+  max-width:610px;
+  margin:auto;
+}
+
+.donate-text p {
+  color:#c1b8b3;
+  font:17px/1.9 var(--serif);
+  margin-bottom:20px;
+}
+
+.donate-text .highlight {
+  color:#d36b68;
+  font-style:italic;
+}
+
+.donate-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  margin-top:25px;
+  padding:19px 38px;
+  background:#8f2528;
+  color:#fff;
+  font:bold 13px var(--serif);
+  letter-spacing:2px;
+  transition:.25s;
+}
+
+.donate-button:hover {
+  background:#5f171b;
+  transform:translateY(-3px);
+}
+
+.donate-caption {
+  margin-top:25px;
+  color:#b5a69c;
+  font:italic 15px var(--serif);
+}
+
+/* FOOTER */
+
+.footer {
+  background:#211a19;
+  color:#d1c4b6;
+  padding:40px 28px;
+  border-top:4px solid #8f2528;
+}
+
+.footer-inner {
+  max-width:1180px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  font-size:11px;
+  letter-spacing:1.5px;
+}
+
+.footer a { color:#d9aa79; }
+
+.footer-socials {
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .navlinks { gap:13px; }
+  .navlinks a { font-size:10px; }
+
+  .music-grid { grid-template-columns:repeat(2,1fr); }
+  .gallery-grid { grid-template-columns:repeat(3,1fr); }
+
+  .intro-grid,
+  .about-grid { gap:35px; }
+}
+
+@media(max-width:650px) {
+  .nav {
+    min-height:68px;
+    padding:0 18px;
+  }
+
+  .brand { font-size:29px; }
+
+  .menu-btn { display:block; }
+
+  .navlinks {
+    display:none;
+    position:absolute;
+    left:0;
+    right:0;
+    top:68px;
+    background:#211a19;
+    padding:20px 25px;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+    border-bottom:3px solid var(--red);
+  }
+
+  .navlinks.open { display:flex; }
+  .navlinks a { font-size:13px; }
+
+  .hero { min-height:540px; }
+  .hero-inner { padding:65px 22px; }
+
+  .hero h1 {
+    font-size:85px;
+    letter-spacing:5px;
+  }
+
+  .hero-sub { font-size:19px; }
+
+  .container { padding:0 20px; }
+  .section { padding:55px 0; }
+
+  .intro-grid,
+  .about-grid,
+  .news-grid { grid-template-columns:1fr; }
+
+  .intro-image,
+  .about-photo { min-height:330px; }
+
+  .music-grid { grid-template-columns:1fr; }
+
+  .gallery-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+  }
+
+  .poems-grid,
+  .fits-grid { grid-template-columns:1fr; }
+
+  .poem-card,
+  .fit-card { padding:24px; }
+
+  .donate-box { padding:50px 20px; }
+  .donate-box h2 { font-size:40px; }
+  .donate-text p { font-size:15px; }
+
+  .donate-button {
+    width:100%;
+    padding:18px 12px;
+  }
+
+  .footer-inner { flex-direction:column; align-items:flex-start; }
+  .footer-socials { gap:18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+<nav class="nav">
+
+<a href="#home" class="brand"
+onclick="showPage('home');return false;">
+ST<span>E</span>N
+</a>
+
+<button class="menu-btn"
+onclick="document.querySelector('.navlinks').classList.toggle('open')">
+МЕНЮ ☰
+</button>
+
+<div class="navlinks">
+<a href="#home" data-page="home" class="active">Главная</a>
+<a href="#about" data-page="about">Биография</a>
+<a href="#music" data-page="music">Релизы</a>
+<a href="#gallery" data-page="gallery">Фотографии</a>
+<a href="#poems" data-page="poems">Стихи</a>
+<a href="#fits" data-page="fits">Фиты</a>
+<a href="#donate" data-page="donate">Поддержать</a>
+</div>
+
+</nav>
+</header>
+
+<main>
+
+
+<!-- ГЛАВНАЯ -->
+
+<section id="home" class="page active fade-in">
+
+<div class="hero">
+<div class="hero-inner">
+
+<div class="hero-label">
+Александр Калачиков · Музыкальный проект
+</div>
+
+<h1>STEN</h1>
+
+<div class="hero-sub">
+Музыка, в которой остаются эмоции.<br>
+Новая глава сольного пути Александра Калачикова.
+</div>
+
+<div class="hero-actions">
+
+<a class="btn primary" href="#music"
+onclick="showPage('music');return false;">
+Слушать музыку
+</a>
+
+<a class="btn" href="https://vk.ru/mevi_26"
+target="_blank" rel="noopener">
+ВКонтакте ↗
+</a>
+
+<a class="btn" href="https://t.me/Stenchiki"
+target="_blank" rel="noopener">
+Telegram ↗
+</a>
+
+</div>
+</div>
+</div>
+
+<div class="intro">
+<div class="container section">
+
+<div class="intro-grid">
+
+<div class="intro-image"></div>
+
+<div class="intro-copy">
+
+<div class="kicker">Официальный сайт STEN</div>
+<h2>Новая глава<br>музыкальной истории</h2>
+
+<p>
+STEN — музыкальное имя Александра Калачикова.
+История проекта началась в 2022 году.
+За это время музыка объединила слушателей,
+подарила множество эмоций и оставила свой след.
+</p>
+
+<p>
+26 ноября 2026 года групповой проект завершился.
+Александр продолжает музыкальный путь самостоятельно,
+открывая новую сольную главу под именем STEN.
+</p>
+
+<div class="stat">
+<strong>22 500+</strong>
+<span>Прослушиваний за всё время</span>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<div class="news-section">
+<div class="container section">
+
+<div class="section-heading">
+<div class="kicker">Новости проекта</div>
+<h2>Последние события</h2>
+</div>
+
+<div class="news-grid">
+
+<article class="news-card">
+<div class="news-date">26.11.2026</div>
+<h3>Музыка продолжается</h3>
+<p>
+Впереди новые песни, эксперименты со звучанием
+и самостоятельная работа над музыкальными релизами.
+</p>
+</article>
+
+<article class="news-card">
+<div class="news-date">26.11.2026</div>
+<h3>Новая глава STEN</h3>
+<p>
+Групповой проект STEN завершил свою историю.
+Александр Калачиков продолжает творчество
+как сольный исполнитель.
+</p>
+</article>
+
+<article class="news-card">
+<div class="news-date">25.11.2026</div>
+<h3>Состоялся концерт!</h3>
+<p>г. Бийск.</p>
+</article>
+
+<article class="news-card">
+<div class="news-date">20.11.2026</div>
+<h3>Состоится концерт!</h3>
+<p>
+г. Бийск, сцена в парке около Центрального СБЕРБАНКА.
+</p>
+</article>
+
+<article class="news-card">
+<div class="news-date">10.10.2026</div>
+<h3>Будущий альбом</h3>
+<p>
+Альбом «Мрачно-Сказочный Мир» сделан на 90%!
+В его состав войдут:
+</p>
+<p>
+1. Sten — Интро и начало сказочных миров (2026)<br>
+2. Sten — Усадьба Троллей (Сингл) (2026)<br>
+3. Sten — Граф и Скелет (2024)<br>
+4. Sten — Зазеркалье (2025)<br>
+5. Sten — Лето (Сингл) (2025)<br>
+6. Sten, white dior — Легендарный немо (2026)<br>
+7. Sten, Family end — Sweet Dreams (кавер) (2026)<br>
+8. Sten — Баллада о Кукле и Колдуне (2025)<br>
+9. Sten — Трактирщик и Колдун (2024)<br>
+10. Sten — Корабль в Бутылке (2024)<br>
+11. Sten — Домовой (2022)<br>
+12. Sten — Шуточная песня (2026)<br>
+13. Sten — Belka 2 (2026)<br>
+14. Sten — Барабанщица (Переиздание) (2026)<br>
+15. Sten — Яга (Демо) (2022)<br>
+16. Sten, Cabral, Frank — Blac (2026)<br>
+17. Sten — Рассказы и Баллады Сказочника и Черного Ворона (2026)
+</p>
+</article>
+
+<article class="news-card">
+<div class="news-date">02.10.2026</div>
+<h3>Состоялся концерт!</h3>
+<p>г. Бийск.</p>
+</article>
+
+<article class="news-card">
+<div class="news-date">25.09.2026</div>
+<h3>Состоится концерт!</h3>
+<p>г. Бийск, сцена в парке за ГДК.</p>
+</article>
+
+<article class="news-card">
+<div class="news-date">22.08.2026</div>
+<h3>Mafore Entertainment</h3>
+<p>
+Mafore Entertainment — объединение студий в одно целое:
+</p>
+<p>
+1. Mafore Studio (15.08.2022 закрыт)<br>
+2. Музыкальная студия Sten<br>
+3. Mafore North<br>
+4. Ravlik Studio
+</p>
+<p>
+Компания, занимающаяся разработкой 2D-игр и приложений.
+</p>
+<p>
+Основана Александром Калачиковым в 2019 году,
+переиздана в 2024 году, начала работу 22.08.2026.
+</p>
+<p>Крупные издания: BS:CO</p>
+<p><strong>История:</strong></p>
+<p>
+В 2019 году вышла никому не известная игра: Саша_К.
+</p>
+<p>
+В 2019 году ближе к 2020 создана компания Sasha Studio.
+</p>
+<p>
+В 2020 году переименована в Mafore Studio,
+создавая игры-клоны BS. После последней версии BS:CO
+был перерыв в 2 года, потом ещё 2 года.
+</p>
+<p>
+С 13.08.2022 года компания 2DShooter от Альберта
+отсоединилась от нас.
+</p>
+<p>
+С 28.02.2024 года компания переименовалась
+в Mafore Entertainment.
+</p>
+<p>
+С 2021 по 2026 год создавался собственный движок.
+В 2024 году движок Ravlik был на бета-тестировании.
+Это закрытый движок, который поддерживает всё,
+что нужно для 2D-игр. 20.08.2026 состоялся релиз.
+</p>
+<p>
+С 15.04.2024 года — объединение студий в единое целое.
+</p>
+<p>Полный перезапуск компании и студий — 11.07.2026.</p>
+</article>
+
+</div>
+</div>
+</div>
+
+</section>
+
+
+<!-- БИОГРАФИЯ -->
+
+<section id="about" class="page fade-in">
+<div class="about-section">
+<div class="container section">
+
+<div class="section-heading">
+<div class="kicker">История артиста</div>
+<h2>Александр Калачиков</h2>
+</div>
+
+<div class="about-grid">
+
+<div class="about-photo"></div>
+
+<div class="about-copy">
+
+<p>STEN — история рок-группы, которая оставила свой след.</p>
+
+<p>
+STEN — рок-группа, объединившая в своём звучании энергию панк-рока, мелодичность поп-рока и современную атмосферу автотюнового вокала. Это был музыкальный эксперимент на стыке жанров, где бунтарский дух рока встречался с запоминающимися мелодиями и собственным, узнаваемым стилем. За время своего существования.
+</p>
+
+<p>
+Группа STEN проходила через разные музыкальные направления, искала своё звучание, создавала песни и формировала собственную историю. В музыке группы сочетались драйв панк-рока, эмоциональность поп-рока и необычная подача вокала с использованием Auto-Tune. Каждое направление становилось частью общего образа.
+</p>
+
+<p>
+STEN — группа, которая не боялась пробовать новое и идти своим путём.
+</p>
+
+<p>
+Но у каждой истории есть своя глава, которая однажды заканчивается. Со временем группа STEN распался, и её совместный путь завершился. Однако музыка и творческий дух не исчезли.
+</p>
+
+<p>
+Сегодня бывший солист STEN продолжает свой музыкальный путь самостоятельно — как сольный исполнитель. Теперь он работает над собственным творчеством, выпускает музыку и развивает индивидуальное звучание, сохраняя опыт и наследие, полученные за время существования группы.
+</p>
+
+<p><strong>Новая глава — музыка сказочных миров.</strong></p>
+
+<p>
+В сольном творчестве артиста появляется новое направление: песни, переносящие слушателя в вымышленные миры, наполненные тайнами, легендами, необычными героями и мистическими событиями. Это будут музыкальные истории, в которых сказка может оказаться мрачной.
+</p>
+
+<p>
+А добро — не таким однозначным, а за каждым персонажем скрывается своя судьба.
+</p>
+
+<p>
+Вдохновение для этого направления рождается из атмосферы сказочного панк-рока, сюжетных песен и мистических историй. Отдалённые ассоциации с подобной эстетикой могут напомнить слушателям о мире «Короля и Шута», но артист стремится создать собственную вселенную, со своими героями, сюжетами и музыкальным почерком.
+</p>
+
+<p>
+Каждый трек станет отдельной историей, а сами песни смогут складываться в целый мир, где переплетаются фантазия, рок-энергия, юмор, мистика и драматизм.
+</p>
+
+<p>
+STEN — это не просто название группы. Это целая музыкальная глава, в которой были эксперименты, рок-энергия, разные стили и собственная история.
+</p>
+
+<p>
+Группа закончила свой путь. Но музыка продолжается. И теперь начинается новая история — в мире сказок, легенд и музыкальных фантазий.
+</p>
+
+<a class="btn primary"
+href="https://vk.ru/mevi_26"
+target="_blank" rel="noopener">
+Страница артиста VK ↗
+</a>
+
+<a class="btn primary"
+href="https://t.me/Stenchiki"
+target="_blank" rel="noopener">
+Личный канал артиста TG ↗
+</a>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- РЕЛИЗЫ -->
+
+<section id="music" class="page fade-in">
+<div class="music-section">
+<div class="container section">
+
+<div class="section-heading">
+<div class="kicker">Дискография</div>
+<h2>Музыкальные релизы</h2>
+<p class="lead">
+Альбомы, синглы и совместные работы STEN.
+Нажми на релиз, чтобы открыть его во ВКонтакте.
+</p>
+</div>
+
+<div class="music-grid">
+
+<article class="release">
+<div>
+<div class="release-no">ПЛЕЙЛИСТ / 01</div>
+<h3>STEN — Все треки</h3>
+<p>Все релизы в одном месте</p>
+</div>
+<a href="https://vk.ru/music/playlist/688924493_4_f89af4e4e833e2515e" target="_blank" rel="noopener">Открыть в VK</a>
+</article>
+
+<article class="release">
+<div>
+<div class="release-no">СИНГЛ / 02</div>
+<h3>STEN — Усадьба Троллей</h3>
+<p>Сингл будущего альбома</p>
+</div>
+<a href="https://vk.ru/music/playlist/688924493_61_95f09046ee112068e3" target="_blank" rel="noopener">Открыть в VK</a>
+</article>
+
+<article class="release">
+<div>
+<div class="release-no">СОВМЕСТНЫЙ ТРЕК / 03</div>
+<h3>STEN, Группа Шипы — Сказочник</h3>
+<p>Совместная работа</p>
+</div>
+<a href="https://vk.ru/music/playlist/688924493_55_b330732d3098958da1" target="_blank" rel="noopener">Открыть в VK</a>
+</article>
+
+<article class="release">
+<div>
+<div class="release-no">СИНГЛ / 04</div>
+<h3>STEN — Лето</h3>
+<p>Сингл будущего альбома</p>
+</div>
+<a href="https://vk.ru/music/playlist/688924493_53_3309921c4934ea7ebc" target="_blank" rel="noopener">Открыть в VK</a>
+</article>
+
+<article class="release">
+<div>
+<div class="release-no">ТРЕК / 05</div>
+<h3>STEN, Андрей — Я спросил у войны</h3>
+<p>Трек</p>
+</div>
+<a href="https://vk.ru/music/playlist/688924493_51_1e6c47991c12ade29c" target="_blank" rel="noopener">Открыть в VK</a>
+</article>
+
+<article class="release">
+<div>
+<div class="release-no">ТРЕК / 06</div>
+<h3>STEN — Цветок</h3>
+<p>Сингл</p>
+</div>
+<a href="https://vk.ru/music/playlist/688924493_50_53e93d7c923406bcfb" target="_blank" rel="noopener">Открыть в VK</a>
+</article>
+
+<article class="release">
+<div>
+<div class="release-no">СОВМЕСТНЫЙ ТРЕК / 07</div>
+<h3>STEN, white Dior — Выносила 3</h3>
+<p>Совместная работа</p>
+</div>
+<a href="https://vk.ru/music/playlist/688924493_47_06ac347b1172339cf6" target="_blank" rel="noopener">Открыть в VK</a>
+</article>
+
+<article class="release">
+<div>
+<div class="release-no">АЛЬБОМ / 08</div>
+<h3>STEN — Возвращение киногероя: Депрессивный кид</h3>
+<p>Альбом</p>
+</div>
+<a href="https://vk.ru/music/playlist/688924493_38_a654381502a26f73a5" target="_blank" rel="noopener">Открыть в VK</a>
+</article>
+
+<article class="release">
+<div>
+<div class="release-no">АЛЬБОМ / 09</div>
+<h3>STEN — Возвращение киногероя</h3>
+<p>Альбом</p>
+</div>
+<a href="https://vk.ru/music/playlist/688924493_36_c68d7c3c92e3b0598c" target="_blank" rel="noopener">Открыть в VK</a>
+</article>
+
+<article class="release">
+<div>
+<div class="release-no">Трек / 10</div>
+<h3>STEN, BAXA — Луна 2</h3>
+<p>Сингл</p>
+</div>
+<a href="https://vk.ru/music/playlist/538226090_65_bdb9d4fc8ca3f70c5f" target="_blank" rel="noopener">Открыть в VK</a>
+</article>
+
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- ФОТОГАЛЕРЕЯ -->
+
+<section id="gallery" class="page fade-in">
+<div class="gallery-section">
+<div class="container section">
+
+<div class="section-heading">
+<div class="kicker">Фотоархив</div>
+<h2>Фотографии</h2>
+</div>
+
+<div class="gallery-grid" id="galleryGrid"></div>
+
+</div>
+</div>
+</section>
+
+
+<!-- СТИХИ -->
+
+<section id="poems" class="page fade-in">
+<div class="poems-section">
+<div class="container section">
+
+<div class="section-heading">
+<div class="kicker">Творчество STEN</div>
+<h2>Стихи</h2>
+<p class="lead">
+Стихотворения, мысли и тексты Александра Калачикова.
+</p>
+</div>
+
+<div class="poems-grid" id="poemsGrid"></div>
+
+</div>
+</div>
+</section>
+
+
+<!-- ФИТЫ -->
+
+<section id="fits" class="page fade-in">
+<div class="fits-section">
+<div class="container section">
+
+<div class="section-heading">
+<div class="kicker">Совместное творчество STEN</div>
+<h2>Фиты</h2>
+<p class="lead">
+Совместные песни, музыкальные эксперименты и работы с другими артистами.
+</p>
+</div>
+
+<div class="fits-grid" id="fitsGrid"></div>
+
+</div>
+</div>
+</section>
+
+
+<!-- ПОДДЕРЖКА -->
+
+<section id="donate" class="page fade-in">
+<div class="donate-section">
+<div class="container section">
+
+<div class="donate-box">
+
+<div class="donate-logo">✦ STEN ✦</div>
+
+<div class="kicker">Поддержка независимой музыки</div>
+
+<h2>Помоги создавать<br>новую музыку</h2>
+
+<div class="donate-line"></div>
+
+<div class="donate-text">
+
+<p>
+Музыка STEN — это не просто песни.
+Это эмоции, истории и частичка души,
+вложенная в каждую композицию.
+</p>
+
+<p>
+Все треки создаются Александром Калачиковым
+самостоятельно. Для записи музыки автор
+использует платную мини-студию звукозаписи.
+</p>
+
+<p>
+Твоя поддержка помогает оплачивать студию,
+записывать новые композиции, работать
+над звучанием и выпускать музыку.
+</p>
+
+<p class="highlight">
+Даже небольшой вклад — это реальная помощь
+в создании новых треков STEN.
+Каждая поддержка имеет значение!
+</p>
+
+</div>
+
+<a class="donate-button"
+href="https://www.donationalerts.com/r/stenchiki111gg"
+target="_blank"
+rel="noopener noreferrer">
+ПОДДЕРЖАТЬ STEN ↗
+</a>
+
+<div class="donate-caption">
+Спасибо каждому, кто помогает музыке жить.
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+<div class="footer-inner">
+
+<span>© STEN · АЛЕКСАНДР КАЛАЧИКОВ</span>
+
+<span>МУЗЫКА · ИСТОРИЯ · ТВОРЧЕСТВО</span>
+
+<div class="footer-socials">
+<a href="https://t.me/Stenchiki"
+target="_blank" rel="noopener">
+Telegram ↗
+</a>
+
+<a href="https://vk.ru/mevi_26"
+target="_blank" rel="noopener">
+ВКонтакте ↗
+</a>
+</div>
+
+</div>
+</footer>
+
+
+<script>
+
+/* СПИСОК СТРАНИЦ */
+
+const pages = [
+  "home",
+  "about",
+  "music",
+  "gallery",
+  "poems",
+  "fits",
+  "donate"
+];
+
+
+/* ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ */
+
+function showPage(id) {
+
+  if (!pages.includes(id)) id = "home";
+
+  pages.forEach(p => {
+
+    const el = document.getElementById(p);
+
+    if (el) {
+      el.classList.toggle("active", p === id);
+
+      if (p === id) {
+        el.classList.remove("fade-in");
+        void el.offsetWidth;
+        el.classList.add("fade-in");
+      }
+    }
+
+  });
+
+  document.querySelectorAll(".navlinks a").forEach(a => {
+    a.classList.toggle("active", a.dataset.page === id);
+  });
+
+  const nav = document.querySelector(".navlinks");
+
+  if (nav) {
+    nav.classList.remove("open");
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  history.replaceState(null, "", "#" + id);
+}
+
+
+/* НАВИГАЦИЯ */
+
+document.querySelectorAll(".navlinks a").forEach(a => {
+
+  a.addEventListener("click", e => {
+    e.preventDefault();
+    showPage(a.dataset.page);
+  });
+
+});
+
+
+/* ФОТОГАЛЕРЕЯ */
+
+const grid = document.getElementById("galleryGrid");
+
+for (let i = 1; i <= 21; i++) {
+
+  const item = document.createElement("div");
+  item.className = "gallery-item empty";
+
+  const img = new Image();
+
+  img.src = `assets/gallery/photo-${String(i).padStart(2, "0")}.jpg`;
+  img.alt = `Фото STEN ${i}`;
+  img.loading = "lazy";
+
+  img.onload = () => {
+    item.classList.remove("empty");
+    item.innerHTML = "";
+    item.appendChild(img);
+  };
+
+  img.onerror = () => {
+    item.remove();
+  };
+
+  grid.appendChild(item);
+}
+
+
+/* СТИХИ */
+
+/*
+  Чтобы добавить новое стихотворение,
+  скопируй один объект внутри массива poems
+  и заполни его своими данными.
+
+  title  — название стихотворения
+  author — автор
+  text   — текст стихотворения
+
+  Переносы строк внутри обратных кавычек сохраняются.
+*/
+
+const poems = [
+
+  {
+    title: "Зазеркалье (2025)",
+    author: "STEN",
+    text: `Зазеркалье — странный мир,
+Где отраженье — не кумир.
+Там тень моя живет иной,
+Сквозь стекло глядит порой.
+
+В глазах её иной огонь,
+Не мой смех, не мой поклон.
+Оно смелее, чем я сам,
+И знает тайны, скрытые там.
+
+Там время льётся в обратном пути.
+И звёзды падают, чтобы вздохнуть.
+Там тишина игриста, как струна,
+И сны становятся явью сполна.
+
+Но стоит шагнуть — и мир потеряется...
+Лишь память о нём в душе отзовётся.
+Зазеркалье — миг, что не вернуть,
+Где я — не я, а лишь чья-то тень.`
+  },
+
+  {
+    title: "Лесные легенды (2026)",
+    author: "STEN",
+    text: `В старом замке, где гнили стены,
+Спит давно проклятый род,
+Только ветер песню пел уныло,
+Да сова кричит в ночи, зовёт.
+
+В чаще тёмной, средь болот,
+Ходят слухи век назад:
+Череп старый, глаз горит,
+Кто найдёт — тот счастья благ найдет!
+
+Шаман древний говорил однажды:
+"Тот, кто череп тот найдёт,
+Станет властелином всех дорог,
+Мир увидит весь вокруг.. "
+
+Но охотники сгинули в чащобе,
+Их следы исчезли навсегда,
+Лишь костёр погасший пеплом веет,
+Тайну спрятав в глубине.
+
+Говорят, что в полночь чёрною
+Выходил хозяин тех мест мрачливых,
+Души мраков полевая,
+Запирая в каменных стенах.
+
+Но придёт герой отважный,
+Смело бросит вызов злу,
+Разобьёт проклятье то,
+Освободит лес, уйдёт в тепло.
+
+Будет петь гитара звонко,
+Под луной кружась в плясу,
+Король Шутов расскажет верно,
+Что случилось в старину...`
+  },
+
+  {
+    title: "Трагедия (2026)",
+    author: "STEN",
+    text: `Не у одних у нас трагедия,
+У каждой жизни — свой печальный счёт.
+У той беда в семье, как в книге мрачная страница,
+У этой сердце в клочья рвёт.
+И она же, что меня гнобила, сама не знает что сказать..
+
+А та, что шла с улыбкой по аллее,
+Частичку души в бою оставила навек.
+Другой — война оставила увечье,
+И он теперь не человек, а лишь свой бледный блик.
+
+И вот, когда казалось — всё, конец,
+Когда осколки жизни не собрать,
+Она ждала, как ждёт весны скворец,
+Чтоб снова голос милого узнать.
+
+Он возвратился, но уже не тот,
+И между ними выросла стена.
+Их разговор — как обмелевший брод,
+И тишина теперь им не чужда.
+
+Так что не только нам с тобой беда
+Стучит в окно холодной, злой рукой.
+Живите, люди! Не смотрите вспять,
+Не позволяйте боли править вами.
+
+Пусть шрамы прошлого не гасят свет,
+Что в сердце вашем трепетно живёт.
+Ведь жизнь — не черновик, а лишь сюжет,
+Который каждый день судьба нам пишет.`
+  },
+
+  {
+    title: "Сплетни (2024)",
+    author: "STEN",
+    text: `Надо оставить сплетни и ссоры,
+Схема простая для нас целый город,
+Я улетаю, жму кнопку повтора,
+Я буду таять, но это не скоро..
+
+
+Скоро наступит, радость прийдет
+Радость он скуку, с сабой заберет
+Он будет счастливым на свете таком
+Просто поймите, я одинок...`
+  }
+
+];
+
+
+/* ОТОБРАЖЕНИЕ СТИХОВ */
+
+function renderPoems() {
+
+  const poemsGrid = document.getElementById("poemsGrid");
+
+  if (!poemsGrid) return;
+
+  poemsGrid.innerHTML = "";
+
+  if (poems.length === 0) {
+
+    const empty = document.createElement("div");
+    empty.className = "poems-empty";
+    empty.textContent = "Скоро здесь появятся стихотворения STEN.";
+
+    poemsGrid.appendChild(empty);
+    return;
+  }
+
+  poems.forEach((poem, index) => {
+
+    const card = document.createElement("article");
+    card.className = "poem-card";
+
+    const number = document.createElement("div");
+    number.className = "poem-number";
+    number.textContent = `СТИХОТВОРЕНИЕ / ${String(index + 1).padStart(2, "0")}`;
+
+    const title = document.createElement("h3");
+    title.textContent = poem.title || "Без названия";
+
+    const text = document.createElement("div");
+    text.className = "poem-line";
+    text.textContent = poem.text || "";
+
+    const author = document.createElement("div");
+    author.className = "poem-author";
+    author.textContent = poem.author || "STEN";
+
+    card.appendChild(number);
+    card.appendChild(title);
+    card.appendChild(text);
+    card.appendChild(author);
+
+    poemsGrid.appendChild(card);
+
+  });
+
+}
+
+
+/* ФИТЫ */
+
+/*
+  Чтобы добавить новый фит, скопируй объект
+  внутри массива fits.
+
+  title       — название песни
+  author      — участники
+  description — описание трека
+  link        — ссылка на песню
+
+  Если ссылки пока нет, укажи link: "".
+*/
+
+const fits = [
+
+  {
+    title: "Сказочник",
+    author: "STEN, Группа Шипы",
+    description: "Совместная музыкальная работа.",
+    link: "https://vk.ru/music/playlist/688924493_55_b330732d3098958da1"
+  },
+
+  {
+    title: "Выносила 3",
+    author: "STEN, white Dior",
+    description: "Совместный трек.",
+    link: "https://vk.ru/music/playlist/688924493_47_06ac347b1172339cf6"
+  },
+
+  {
+    title: "Я спросил у войны",
+    author: "STEN, Андрей",
+    description: "Совместная работа.",
+    link: "https://vk.ru/music/playlist/688924493_51_1e6c47991c12ade29c"
+  },
+  
+  {
+    title: "Скучно",
+    author: "STEN, Slava Marlow, Lonely",
+	description: "Ранний стиль - начало творчества",
+    link: "https://vk.ru/music/playlist/688924493_51_1e6c47991c12ade29c"
+  },
+  
+  {
+    title: "Луна 2",
+    author: "STEN, BAXA",
+    description: "Совместная работа.",
+    link: "https://vk.ru/music/playlist/538226090_65_bdb9d4fc8ca3f70c5f"
+  },
+  
+   {
+    title: "Дисс`овость",
+    author: "STEN, Effect Baxa|EB, Skuf, Skuf 2",
+    description: "Совместная работа.",
+	description: "Ранний стиль - начало творчества",
+    link: "https://vk.ru/music/playlist/688924493_4_f89af4e4e833e2515e"
+  },
+  
+  {
+    title: "Я устал",
+    author: "STEN, John",
+    description: "Совместная работа.",
+	description: "Ранний стиль - начало творчества",
+    link: "https://vk.ru/music/playlist/688924493_4_f89af4e4e833e2515e"
+  },
+  
+	{
+    title: "Я буду добиваться",
+    author: "STEN, white dior",
+    description: "Совместная работа.",
+	description: "Ранний стиль - начало творчества",
+    link: "https://vk.ru/music/playlist/688924493_4_f89af4e4e833e2515e"
+  },
+  
+	{
+    title: "Куда уходит музыка",
+    author: "STEN, Juicy, 0x1wrty, lumber, Ticket, КняZZ, Lil Dzuhizus",
+    description: "Совместная работа.",
+	description: "Ранний стиль - начало творчества",
+    link: "https://vk.ru/music/playlist/688924493_4_f89af4e4e833e2515e"
+  },
+  
+	{
+    title: "Бред",
+    author: "STEN, dead_doc",
+    description: "Совместная работа.",
+	description: "Ранний стиль - начало творчества",
+    link: "https://vk.ru/music/playlist/688924493_4_f89af4e4e833e2515e"
+  },
+	{
+    title: "Флейс попуск",
+    author: "STEN, dead_doc",
+    description: "Совместная работа.",
+	description: "Ранний стиль - начало творчества",
+    link: "https://vk.ru/music/playlist/688924493_4_f89af4e4e833e2515e"
+  },
+];
+
+
+/* ОТОБРАЖЕНИЕ ФИТОВ */
+
+function renderFits() {
+
+  const fitsGrid = document.getElementById("fitsGrid");
+
+  if (!fitsGrid) return;
+
+  fitsGrid.innerHTML = "";
+
+  if (fits.length === 0) {
+
+    const empty = document.createElement("div");
+    empty.className = "fits-empty";
+    empty.textContent = "Скоро здесь появятся совместные работы STEN.";
+
+    fitsGrid.appendChild(empty);
+    return;
+  }
+
+  fits.forEach((fit, index) => {
+
+    const card = document.createElement("article");
+    card.className = "fit-card";
+
+    const number = document.createElement("div");
+    number.className = "fit-number";
+    number.textContent = `ФИТ / ${String(index + 1).padStart(2, "0")}`;
+
+    const title = document.createElement("h3");
+    title.textContent = fit.title || "Без названия";
+
+    const description = document.createElement("p");
+    description.className = "fit-description";
+    description.textContent = fit.description || "";
+
+    const author = document.createElement("div");
+    author.className = "fit-author";
+    author.textContent = fit.author || "STEN";
+
+    card.appendChild(number);
+    card.appendChild(title);
+    card.appendChild(description);
+    card.appendChild(author);
+
+    if (fit.link) {
+
+      const link = document.createElement("a");
+      link.className = "fit-link";
+      link.href = fit.link;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Слушать трек ↗";
+
+      card.appendChild(link);
+    }
+
+    fitsGrid.appendChild(card);
+
+  });
+
+}
+
+
+/* ЗАПУСК ОТОБРАЖЕНИЯ */
+
+renderPoems();
+renderFits();
+
+
+/* ОТКРЫТИЕ СТРАНИЦЫ ПО АДРЕСУ */
+
+const hash = location.hash.replace("#", "");
+
+if (pages.includes(hash)) {
+  showPage(hash);
+} else {
+  showPage("home");
+}
+
+</script>
+
+</body>
+</html>
