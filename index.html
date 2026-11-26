@@ -1505,8 +1505,8 @@ function closeGallery() {
 
 function openGallery(image) {
   galleryImages.sort((a, b) => {
-    const numberA = Number(a.alt.match(/\\d+/)[0]);
-    const numberB = Number(b.alt.match(/\\d+/)[0]);
+    const numberA = Number(a.alt.match(/\d+/)[0]);
+    const numberB = Number(b.alt.match(/\d+/)[0]);
     return numberA - numberB;
   });
   const index = galleryImages.indexOf(image);
