@@ -105,6 +105,8 @@ button { font:inherit; }
 
 .page { display:none; }
 .page.active { display:block; }
+/* Fallback: the gallery remains visible on its own hash even if another script fails. */
+#gallery:target { display:block; }
 .fade-in { animation:fade .35s ease; }
 
 @keyframes fade {
