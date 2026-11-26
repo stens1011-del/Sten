@@ -1238,7 +1238,29 @@ target="_blank" rel="noopener">
 <h2>Фотографии</h2>
 </div>
 
-<div class="gallery-grid" id="galleryGrid"></div>
+<div class="gallery-grid" id="galleryGrid">
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 1"><img src="./assets/gallery/photo-01.jpg" alt="Фото STEN 1" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 2"><img src="./assets/gallery/photo-02.jpg" alt="Фото STEN 2" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 3"><img src="./assets/gallery/photo-03.jpg" alt="Фото STEN 3" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 4"><img src="./assets/gallery/photo-04.jpg" alt="Фото STEN 4" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 5"><img src="./assets/gallery/photo-05.jpg" alt="Фото STEN 5" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 6"><img src="./assets/gallery/photo-06.jpg" alt="Фото STEN 6" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 7"><img src="./assets/gallery/photo-07.jpg" alt="Фото STEN 7" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 8"><img src="./assets/gallery/photo-08.jpg" alt="Фото STEN 8" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 9"><img src="./assets/gallery/photo-09.jpg" alt="Фото STEN 9" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 10"><img src="./assets/gallery/photo-10.jpg" alt="Фото STEN 10" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 11"><img src="./assets/gallery/photo-11.jpg" alt="Фото STEN 11" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 12"><img src="./assets/gallery/photo-12.jpg" alt="Фото STEN 12" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 13"><img src="./assets/gallery/photo-13.jpg" alt="Фото STEN 13" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 14"><img src="./assets/gallery/photo-14.jpg" alt="Фото STEN 14" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 15"><img src="./assets/gallery/photo-15.jpg" alt="Фото STEN 15" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 16"><img src="./assets/gallery/photo-16.jpg" alt="Фото STEN 16" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 17"><img src="./assets/gallery/photo-17.jpg" alt="Фото STEN 17" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 18"><img src="./assets/gallery/photo-18.jpg" alt="Фото STEN 18" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 19"><img src="./assets/gallery/photo-19.jpg" alt="Фото STEN 19" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 20"><img src="./assets/gallery/photo-20.jpg" alt="Фото STEN 20" loading="eager" decoding="async"></button>
+  <button class="gallery-item" type="button" aria-label="Открыть фото STEN 21"><img src="./assets/gallery/photo-21.jpg" alt="Фото STEN 21" loading="eager" decoding="async"></button>
+</div>
 
 </div>
 </div>
@@ -1449,13 +1471,13 @@ document.querySelectorAll(".navlinks a").forEach(a => {
 });
 
 
-/* ФОТОГАЛЕРЕЯ */
+/* ФОТОГАЛЕРЕЯ — изображения находятся прямо в HTML,
+   поэтому отображение фото не зависит от динамической загрузки JavaScript. */
 
 const grid = document.getElementById("galleryGrid");
-const galleryImages = [];
+const galleryImages = Array.from(grid.querySelectorAll("img"));
 let activeGalleryImage = 0;
 
-/* Полноэкранный просмотр */
 const lightbox = document.createElement("div");
 lightbox.className = "gallery-lightbox";
 lightbox.setAttribute("role", "dialog");
@@ -1485,12 +1507,10 @@ nextButton.textContent = "›";
 
 const lightboxCount = document.createElement("div");
 lightboxCount.className = "lightbox-count";
-
 lightbox.append(lightboxImage, closeButton, prevButton, nextButton, lightboxCount);
 document.body.appendChild(lightbox);
 
 function showGalleryImage(index) {
-  if (!galleryImages.length) return;
   activeGalleryImage = (index + galleryImages.length) % galleryImages.length;
   const selected = galleryImages[activeGalleryImage];
   lightboxImage.src = selected.src;
@@ -1503,19 +1523,16 @@ function closeGallery() {
   document.body.style.overflow = "";
 }
 
-function openGallery(image) {
-  galleryImages.sort((a, b) => {
-    const numberA = Number(a.alt.match(/\d+/)[0]);
-    const numberB = Number(b.alt.match(/\d+/)[0]);
-    return numberA - numberB;
-  });
-  const index = galleryImages.indexOf(image);
-  if (index < 0) return;
+function openGallery(index) {
   showGalleryImage(index);
   lightbox.classList.add("open");
   document.body.style.overflow = "hidden";
   closeButton.focus();
 }
+
+galleryImages.forEach((img, index) => {
+  img.parentElement.addEventListener("click", () => openGallery(index));
+});
 
 closeButton.addEventListener("click", closeGallery);
 prevButton.addEventListener("click", () => showGalleryImage(activeGalleryImage - 1));
@@ -1523,38 +1540,12 @@ nextButton.addEventListener("click", () => showGalleryImage(activeGalleryImage +
 lightbox.addEventListener("click", event => {
   if (event.target === lightbox) closeGallery();
 });
-
 document.addEventListener("keydown", event => {
   if (!lightbox.classList.contains("open")) return;
   if (event.key === "Escape") closeGallery();
   if (event.key === "ArrowLeft") showGalleryImage(activeGalleryImage - 1);
   if (event.key === "ArrowRight") showGalleryImage(activeGalleryImage + 1);
 });
-
-/* Важно: onload назначается до src, чтобы не пропустить быструю загрузку из кеша. */
-for (let i = 1; i <= 21; i++) {
-  const item = document.createElement("button");
-  item.className = "gallery-item empty";
-  item.type = "button";
-  item.setAttribute("aria-label", `Открыть фото STEN ${i}`);
-
-  const img = new Image();
-  img.alt = `Фото STEN ${i}`;
-  img.loading = "lazy";
-  img.decoding = "async";
-
-  img.onload = () => {
-    item.classList.remove("empty");
-    item.replaceChildren(img);
-    galleryImages.push(img);
-    item.addEventListener("click", () => openGallery(img));
-  };
-
-  img.onerror = () => item.remove();
-
-  grid.appendChild(item);
-  img.src = `./assets/gallery/photo-${String(i).padStart(2, "0")}.jpg`;
-}
 
 
 /* СТИХИ */
