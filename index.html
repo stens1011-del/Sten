@@ -436,6 +436,41 @@ p { line-height:1.85; }
 .gallery-item:hover img { transform:scale(1.05); }
 .gallery-item.empty { background:#242124; }
 
+.gallery-item { cursor:zoom-in; }
+
+.gallery-lightbox {
+  position:fixed; inset:0; z-index:9999; display:none;
+  align-items:center; justify-content:center; padding:24px;
+  background:rgba(8,7,8,.94);
+}
+.gallery-lightbox.open { display:flex; }
+.gallery-lightbox img {
+  display:block; max-width:min(1100px, calc(100vw - 120px));
+  max-height:calc(100vh - 90px); width:auto; height:auto;
+  object-fit:contain; box-shadow:0 20px 70px rgba(0,0,0,.55);
+}
+.gallery-lightbox button {
+  position:absolute; display:grid; place-items:center;
+  width:44px; height:44px; border:1px solid rgba(255,255,255,.35);
+  border-radius:50%; color:#fff; background:rgba(30,26,28,.8);
+  font-size:26px; cursor:pointer;
+}
+.gallery-lightbox button:hover { background:#96322e; }
+.gallery-lightbox .lightbox-close { top:20px; right:20px; }
+.gallery-lightbox .lightbox-prev { left:20px; top:50%; transform:translateY(-50%); }
+.gallery-lightbox .lightbox-next { right:20px; top:50%; transform:translateY(-50%); }
+.gallery-lightbox .lightbox-count {
+  position:absolute; bottom:18px; left:50%; transform:translateX(-50%);
+  color:#eee; font-size:12px; letter-spacing:2px;
+}
+@media(max-width:650px) {
+  .gallery-lightbox { padding:12px; }
+  .gallery-lightbox img { max-width:calc(100vw - 32px); max-height:calc(100vh - 100px); }
+  .gallery-lightbox button { width:38px; height:38px; font-size:22px; }
+  .gallery-lightbox .lightbox-prev { left:8px; }
+  .gallery-lightbox .lightbox-next { right:8px; }
+}
+
 /* POEMS */
 
 .poems-section { background:#151416; }
@@ -1361,6 +1396,12 @@ function showPage(id) {
 
   if (!pages.includes(id)) id = "home";
 
+  if (id === "gallery") {
+    document.querySelectorAll("#galleryGrid img").forEach(img => {
+      img.loading = "eager";
+    });
+  }
+
   pages.forEach(p => {
 
     const el = document.getElementById(p);
@@ -1411,29 +1452,108 @@ document.querySelectorAll(".navlinks a").forEach(a => {
 /* ФОТОГАЛЕРЕЯ */
 
 const grid = document.getElementById("galleryGrid");
+const galleryImages = [];
+let activeGalleryImage = 0;
 
+/* Полноэкранный просмотр */
+const lightbox = document.createElement("div");
+lightbox.className = "gallery-lightbox";
+lightbox.setAttribute("role", "dialog");
+lightbox.setAttribute("aria-modal", "true");
+lightbox.setAttribute("aria-label", "Просмотр фотографий");
+
+const lightboxImage = document.createElement("img");
+lightboxImage.alt = "Фото STEN";
+
+const closeButton = document.createElement("button");
+closeButton.className = "lightbox-close";
+closeButton.type = "button";
+closeButton.setAttribute("aria-label", "Закрыть");
+closeButton.textContent = "×";
+
+const prevButton = document.createElement("button");
+prevButton.className = "lightbox-prev";
+prevButton.type = "button";
+prevButton.setAttribute("aria-label", "Предыдущее фото");
+prevButton.textContent = "‹";
+
+const nextButton = document.createElement("button");
+nextButton.className = "lightbox-next";
+nextButton.type = "button";
+nextButton.setAttribute("aria-label", "Следующее фото");
+nextButton.textContent = "›";
+
+const lightboxCount = document.createElement("div");
+lightboxCount.className = "lightbox-count";
+
+lightbox.append(lightboxImage, closeButton, prevButton, nextButton, lightboxCount);
+document.body.appendChild(lightbox);
+
+function showGalleryImage(index) {
+  if (!galleryImages.length) return;
+  activeGalleryImage = (index + galleryImages.length) % galleryImages.length;
+  const selected = galleryImages[activeGalleryImage];
+  lightboxImage.src = selected.src;
+  lightboxImage.alt = selected.alt;
+  lightboxCount.textContent = `${activeGalleryImage + 1} / ${galleryImages.length}`;
+}
+
+function closeGallery() {
+  lightbox.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function openGallery(image) {
+  galleryImages.sort((a, b) => {
+    const numberA = Number(a.alt.match(/\\d+/)[0]);
+    const numberB = Number(b.alt.match(/\\d+/)[0]);
+    return numberA - numberB;
+  });
+  const index = galleryImages.indexOf(image);
+  if (index < 0) return;
+  showGalleryImage(index);
+  lightbox.classList.add("open");
+  document.body.style.overflow = "hidden";
+  closeButton.focus();
+}
+
+closeButton.addEventListener("click", closeGallery);
+prevButton.addEventListener("click", () => showGalleryImage(activeGalleryImage - 1));
+nextButton.addEventListener("click", () => showGalleryImage(activeGalleryImage + 1));
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) closeGallery();
+});
+
+document.addEventListener("keydown", event => {
+  if (!lightbox.classList.contains("open")) return;
+  if (event.key === "Escape") closeGallery();
+  if (event.key === "ArrowLeft") showGalleryImage(activeGalleryImage - 1);
+  if (event.key === "ArrowRight") showGalleryImage(activeGalleryImage + 1);
+});
+
+/* Важно: onload назначается до src, чтобы не пропустить быструю загрузку из кеша. */
 for (let i = 1; i <= 21; i++) {
-
-  const item = document.createElement("div");
+  const item = document.createElement("button");
   item.className = "gallery-item empty";
+  item.type = "button";
+  item.setAttribute("aria-label", `Открыть фото STEN ${i}`);
 
   const img = new Image();
-
-  img.src = `assets/gallery/photo-${String(i).padStart(2, "0")}.jpg`;
   img.alt = `Фото STEN ${i}`;
   img.loading = "lazy";
+  img.decoding = "async";
 
   img.onload = () => {
     item.classList.remove("empty");
-    item.innerHTML = "";
-    item.appendChild(img);
+    item.replaceChildren(img);
+    galleryImages.push(img);
+    item.addEventListener("click", () => openGallery(img));
   };
 
-  img.onerror = () => {
-    item.remove();
-  };
+  img.onerror = () => item.remove();
 
   grid.appendChild(item);
+  img.src = `./assets/gallery/photo-${String(i).padStart(2, "0")}.jpg`;
 }
 
 
