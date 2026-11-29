@@ -894,6 +894,26 @@ p { line-height:1.85; }
   text-shadow:none;
 }
 
+
+/* ДОПОЛНИТЕЛЬНЫЕ ОТСТУПЫ ДЛЯ УЗКИХ ЭКРАНОВ */
+@media(max-width:650px) {
+  html, body { max-width:100%; overflow-x:hidden; }
+  .container { width:100%; padding-left:24px; padding-right:24px; }
+  .hero-inner { padding-left:26px; padding-right:26px; }
+  .navlinks { padding-left:24px; padding-right:24px; }
+  .footer { padding-left:24px; padding-right:24px; }
+  .hero-label { line-height:1.6; letter-spacing:2px; }
+  .hero h1 { font-size:clamp(64px,20vw,82px); letter-spacing:4px; }
+  .hero-sub, .lead, .intro-copy, .about-copy,
+  .news-card, .release, .poem-card, .fit-card,
+  .donate-box, .footer-inner {
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+  .news-card, .release, .poem-card, .fit-card { padding:24px; }
+  .section-heading { padding-left:2px; padding-right:2px; }
+}
+
 </style>
 </head>
 
