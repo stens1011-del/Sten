@@ -2259,6 +2259,26 @@ const fits = [
 	description: "Ранний стиль - начало творчества",
     link: "https://vk.ru/music/playlist/688924493_4_f89af4e4e833e2515e"
   },
+
+  {
+    title: "Легендарный немо",
+    author: "STEN, white dior",
+    description: "Совместная работа."
+  },
+
+  {
+    title: "Sweet Dreams (кавер)",
+    author: "STEN, Family end",
+    description: "Кавер."
+  },
+
+  {
+    title: "Blac",
+    author: "STEN, Cabral, Frank",
+    description: "Совместная работа.",
+    link: "https://stens1011-del.github.io/dark_Albom/",
+    linkLabel: "Сайт"
+  },
 ];
 
 
@@ -2314,7 +2334,7 @@ function renderFits() {
       link.href = fit.link;
       link.target = "_blank";
       link.rel = "noopener";
-      link.textContent = "Слушать трек ↗";
+      link.textContent = (fit.linkLabel || "Слушать трек") + " ↗";
 
       card.appendChild(link);
     }
