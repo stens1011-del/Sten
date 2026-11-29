@@ -92,6 +92,48 @@ button { font:inherit; }
 
 .navlinks a[data-page="donate"] { color:#e3b47e; }
 
+.nav-more { position:relative; }
+.nav-more-btn {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:12px 0;
+  border:0;
+  border-bottom:2px solid transparent;
+  color:#e7ddd1;
+  background:transparent;
+  font:13px var(--serif);
+  text-transform:uppercase;
+  letter-spacing:1.3px;
+  cursor:pointer;
+}
+.nav-more-btn:hover,
+.nav-more.open .nav-more-btn {
+  color:#d7aa77;
+  border-color:#a63c36;
+}
+.nav-more-btn span { font-size:15px; transition:transform .2s; }
+.nav-more.open .nav-more-btn span { transform:rotate(180deg); }
+.nav-more-menu {
+  display:none;
+  position:absolute;
+  top:calc(100% + 8px);
+  right:0;
+  min-width:155px;
+  padding:8px 14px;
+  background:#211a19;
+  border:1px solid #58443b;
+  border-bottom:3px solid var(--red);
+  box-shadow:0 12px 25px rgba(0,0,0,.35);
+  z-index:120;
+}
+.nav-more.open .nav-more-menu { display:block; }
+.nav-more-menu a {
+  display:block;
+  padding:11px 5px;
+  white-space:nowrap;
+}
+
 .menu-btn {
   display:none;
   color:white;
@@ -792,6 +834,25 @@ p { line-height:1.85; }
   .navlinks.open { display:flex; }
   .navlinks a { font-size:13px; }
 
+  .nav-more { width:100%; }
+  .nav-more-btn {
+    width:100%;
+    justify-content:space-between;
+    padding:10px 0;
+    font-size:13px;
+  }
+  .nav-more-menu {
+    position:static;
+    min-width:0;
+    margin:2px 0 4px 12px;
+    padding:4px 14px;
+    border:0;
+    border-left:2px solid var(--red);
+    box-shadow:none;
+    background:rgba(0,0,0,.14);
+  }
+  .nav-more-menu a { padding:9px 5px; }
+
   .hero { min-height:540px; }
   .hero-inner { padding:65px 22px; }
 
@@ -998,7 +1059,12 @@ onclick="document.querySelector('.navlinks').classList.toggle('open')">
 <a href="#poems" data-page="poems">Стихи</a>
 <a href="#fits" data-page="fits">Фиты</a>
 <a href="#donate" data-page="donate">Поддержать</a>
-<a href="#videos" data-page="videos">Видео</a>
+<div class="nav-more">
+  <button class="nav-more-btn" type="button" aria-expanded="false" aria-controls="navMoreMenu">Ещё <span aria-hidden="true">⌄</span></button>
+  <div class="nav-more-menu" id="navMoreMenu">
+    <a href="#videos" data-page="videos">Видео</a>
+  </div>
+</div>
 </div>
 
 </nav>
@@ -1748,8 +1814,23 @@ document.querySelectorAll(".navlinks a").forEach(a => {
   a.addEventListener("click", e => {
     e.preventDefault();
     showPage(a.dataset.page);
+    document.querySelector(".nav-more")?.classList.remove("open");
+    document.querySelector(".nav-more-btn")?.setAttribute("aria-expanded", "false");
   });
 
+});
+
+const navMore = document.querySelector(".nav-more");
+const navMoreButton = document.querySelector(".nav-more-btn");
+navMoreButton?.addEventListener("click", () => {
+  const isOpen = navMore.classList.toggle("open");
+  navMoreButton.setAttribute("aria-expanded", String(isOpen));
+});
+document.addEventListener("click", event => {
+  if (navMore && !navMore.contains(event.target)) {
+    navMore.classList.remove("open");
+    navMoreButton?.setAttribute("aria-expanded", "false");
+  }
 });
 
 
