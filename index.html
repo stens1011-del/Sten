@@ -471,6 +471,63 @@ p { line-height:1.85; }
   .gallery-lightbox .lightbox-next { right:8px; }
 }
 
+/* VIDEO ARCHIVE */
+
+.videos-section { background:#151416; }
+
+.videos-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+}
+
+.video-card {
+  min-width:0;
+  padding:18px;
+  background:#242124;
+  border-bottom:3px solid #96322e;
+  box-shadow:0 8px 24px rgba(0,0,0,.16);
+}
+
+.video-card h3 {
+  margin:0 0 14px;
+  color:#f0e8e3;
+  font:24px/1.25 var(--serif);
+}
+
+.video-number {
+  margin-bottom:9px;
+  color:#c49a6b;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.video-card video {
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  background:#080708;
+  object-fit:contain;
+  border:1px solid #393033;
+}
+
+.videos-empty {
+  grid-column:1/-1;
+  padding:35px 24px;
+  color:#b0a6a0;
+  background:#242124;
+  text-align:center;
+  font:17px/1.8 var(--serif);
+}
+
+@media(max-width:650px) {
+  .videos-grid { grid-template-columns:1fr; gap:18px; }
+  .video-card { padding:14px; }
+  .video-card h3 { font-size:21px; }
+}
+
 /* POEMS */
 
 .poems-section { background:#151416; }
@@ -941,6 +998,7 @@ onclick="document.querySelector('.navlinks').classList.toggle('open')">
 <a href="#poems" data-page="poems">Стихи</a>
 <a href="#fits" data-page="fits">Фиты</a>
 <a href="#donate" data-page="donate">Поддержать</a>
+<a href="#videos" data-page="videos">Видео</a>
 </div>
 
 </nav>
@@ -1558,6 +1616,22 @@ rel="noopener noreferrer">
 </div>
 </section>
 
+<!-- ВИДЕОАРХИВ -->
+<section id="videos" class="page fade-in">
+<div class="videos-section">
+<div class="container section">
+<div class="section-heading">
+<div class="kicker">Видеоархив</div>
+<h2>Видео</h2>
+<p class="lead">Видеоматериалы STEN. Выбери ролик и смотри прямо на сайте.</p>
+</div>
+<div class="videos-grid" id="videosGrid">
+  <div class="videos-empty">Загружаем видеоархив…</div>
+</div>
+</div>
+</div>
+</section>
+
 
 </main>
 
@@ -1596,6 +1670,7 @@ const pages = [
   "about",
   "music",
   "gallery",
+  "videos",
   "poems",
   "fits",
   "donate"
@@ -1613,6 +1688,8 @@ function showPage(id) {
       img.loading = "eager";
     });
   }
+
+  if (id === "videos") renderVideos();
 
   pages.forEach(p => {
 
@@ -1751,6 +1828,73 @@ document.addEventListener("keydown", event => {
   if (event.key === "ArrowLeft") showGalleryImage(activeGalleryImage - 1);
   if (event.key === "ArrowRight") showGalleryImage(activeGalleryImage + 1);
 });
+
+
+/* ВИДЕОАРХИВ
+   Файлы хранятся в ./assets/gallery/:
+   video.mp4, video2.mp4, video3.mp4 и далее.
+   VIDEO_COUNT — сколько имён проверять и максимум показывать.
+   Если файла нет, он пропускается.
+*/
+const VIDEO_COUNT = 20;
+const VIDEO_FOLDER = "./assets/gallery/";
+let videosRendered = false;
+
+async function renderVideos() {
+  if (videosRendered) return;
+
+  const videosGrid = document.getElementById("videosGrid");
+  if (!videosGrid) return;
+
+  videosGrid.innerHTML = '<div class="videos-empty">Проверяем видеоархив…</div>';
+
+  const checks = [];
+  for (let i = 1; i <= VIDEO_COUNT; i++) {
+    const filename = i === 1 ? "video.mp4" : `video${i}.mp4`;
+    const url = VIDEO_FOLDER + filename;
+    checks.push(
+      fetch(url, { method: "HEAD", cache: "no-store" })
+        .then(response => response.ok ? { index: i, url } : null)
+        .catch(() => null)
+    );
+  }
+
+  const availableVideos = (await Promise.all(checks)).filter(Boolean);
+  videosGrid.innerHTML = "";
+
+  if (availableVideos.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "videos-empty";
+    empty.textContent = "Видео пока нет. Скоро здесь появятся ролики STEN.";
+    videosGrid.appendChild(empty);
+    videosRendered = true;
+    return;
+  }
+
+  availableVideos.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "video-card";
+
+    const number = document.createElement("div");
+    number.className = "video-number";
+    number.textContent = `ВИДЕО / ${String(item.index).padStart(2, "0")}`;
+
+    const title = document.createElement("h3");
+    title.textContent = item.index === 1 ? "Видео STEN" : `Видео STEN №${item.index}`;
+
+    const player = document.createElement("video");
+    player.controls = true;
+    player.preload = "metadata";
+    player.playsInline = true;
+    player.setAttribute("aria-label", title.textContent);
+    player.src = item.url;
+
+    card.append(number, title, player);
+    videosGrid.appendChild(card);
+  });
+
+  videosRendered = true;
+}
 
 
 /* СТИХИ */
