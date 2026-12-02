@@ -2677,7 +2677,7 @@ const archiveHalloweenStories=[
     $("archiveCollection").addEventListener("click",e=>{
       const button=e.target.closest("[data-archive-card]");if(!button)return;
       const key=button.dataset.archiveCard,year=button.dataset.archiveYear,index=Number(button.dataset.archiveIndex);
-      const storageKey=key==="halloween"?(year==="2026"&&localStorage.getItem("lm-halloween-2026")===null&&localStorage.getItem("lm-halloween-20261202")!==null?"lm-halloween-20261202":"lm-halloween-"+year):"lm-xmas-collection-"+year;
+      const storageKey=key==="halloween"?(localStorage.getItem("lm-halloween-"+year)!==null?"lm-halloween-"+year:(year==="2026"?"lm-halloween-20261202":"lm-halloween-"+year)):"lm-xmas-collection-"+year;
       let list=[];try{list=JSON.parse(localStorage.getItem(storageKey))||[]}catch{}
       const card=list[index];if(!card)return;
       const title=key==="halloween"?(card.name||card.title||"Коллекционная карточка"):(card.title||card.name||"Коллекционная карточка");
