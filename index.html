@@ -1095,6 +1095,13 @@ p { line-height:1.85; }
   border-bottom-color:#d7aa77;
 }
 
+
+/* Архив: год занимает всю ширину, карточки раскладываются в несколько колонок */
+#archiveCollection{display:block;width:100%}
+#archiveCollection .archive-year{display:block;width:100%;margin:0 0 34px}
+#archiveCollection .archive-year .season-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:15px;width:100%}
+@media(max-width:520px){#archiveCollection .archive-year .season-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
 </style>
 </head>
 
@@ -2580,6 +2587,11 @@ renderFits();
     document.querySelectorAll('[data-page="events"].event-nav-link').forEach(a=>{
       const key=a.textContent.includes("Хеллоуин")?"halloween":"xmas";
       a.hidden=!eventActive(key);
+    });
+    const anyEventActive=halloweenActive||xmasActive;
+    document.querySelectorAll('a[href="#events"]').forEach(a=>{
+      if(a.classList.contains("event-nav-link")) return;
+      if(a.textContent.trim()==="Сезонные события" || a.textContent.trim()==="Все события") a.hidden=!anyEventActive;
     });
     document.querySelectorAll(".season-card").forEach(card=>{
       const isHalloween=card.classList.contains("halloween-season");
