@@ -2610,10 +2610,10 @@ renderFits();
     const keys=[];
     for(let i=0;i<localStorage.length;i++){
       const k=localStorage.key(i);
-      if(k && (key==="halloween" ? /^lm-halloween-\\d{4}$/.test(k) : /^lm-xmas-collection-\\d{4}$/.test(k))) keys.push(k);
+      if(k && (key==="halloween" ? /^lm-halloween-\d{4}$/.test(k) : /^lm-xmas-collection-\d{4}$/.test(k))) keys.push(k);
       if(key==="halloween" && k==="lm-halloween-20261202") keys.push(k);
     }
-    const years=keys.map(k=>({key:k,year:(k.match(/(\\d{4})$/)||[])[1]||"Архив"})).sort((a,b)=>b.year.localeCompare(a.year));
+    const years=keys.map(k=>({key:k,year:(k.match(/(\d{4})$/)||[])[1]||"Архив"})).sort((a,b)=>b.year.localeCompare(a.year));
     const groups=years.map(entry=>{
       let list=[];try{list=JSON.parse(localStorage.getItem(entry.key))||[]}catch{}
       if(!Array.isArray(list))list=[];
