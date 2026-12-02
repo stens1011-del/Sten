@@ -1032,6 +1032,39 @@ p { line-height:1.85; }
   .section-heading { padding-left:2px; padding-right:2px; }
 }
 
+
+/* SEASONAL EVENTS */
+.season-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.season-card{padding:30px;background:#211c1d;border:1px solid #493638;border-bottom:3px solid #a9363b}
+.season-card.winter-season{border-color:#3b4b55;border-bottom-color:#b9d8e6}
+.season-art{font-size:clamp(35px,6vw,58px);letter-spacing:8px;margin-bottom:24px}
+.season-kicker{color:#c49a6b;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.season-card h3{font:32px var(--serif);margin:0 0 12px;color:#f0e8e3}
+.season-card p,.season-hint{color:#bdb2ad;font-size:14px;line-height:1.8}
+.season-status{color:#d7aa77;font-size:13px;margin:18px 0}
+.season-open{cursor:pointer}
+.season-detail{margin-top:42px;padding:30px;background:#1a1719;border:1px solid #493638}
+.season-back{border:0;background:transparent;color:#d7aa77;cursor:pointer;margin-bottom:25px;padding:8px 0}
+.season-play{display:flex;align-items:center;gap:28px;padding:25px;margin:25px 0;background:#241e20;border:1px solid #493638}
+.season-big-icon{font-size:76px;min-width:100px;text-align:center}
+.season-result{margin:24px 0}
+.season-result-card{max-width:560px;padding:26px;background:#292124;border:1px solid #9a6b52;text-align:center}
+.season-result-card .card-icon{font-size:70px}
+.season-result-card h3{font:28px var(--serif);margin:12px 0}
+.season-result-card p{color:#c6bbb5;font-size:14px}
+.season-collection-heading{margin-top:42px}
+.season-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:15px}
+.season-mini-card{padding:18px 12px;background:#211c1e;border:1px solid #493638;text-align:center;min-height:160px}
+.season-mini-card .card-icon{font-size:42px;display:block;margin-bottom:10px}
+.season-mini-card strong{display:block;font:16px var(--serif);color:#f0e8e3}
+.season-mini-card small{display:block;color:#b5a8a2;margin-top:8px;font-size:11px}
+.season-empty{grid-column:1/-1;color:#bdb2ad;padding:20px;background:#211c1e}
+.archive-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:25px}
+.archive-tab{padding:12px 18px;background:#211c1e;border:1px solid #594448;color:#eee8e5;cursor:pointer}
+.archive-tab.active{background:#a9363b;border-color:#a9363b}
+[hidden]{display:none!important}
+@media(max-width:700px){.season-grid{grid-template-columns:1fr}.season-play{align-items:flex-start;flex-direction:column}.season-detail{padding:20px}.season-art{letter-spacing:3px}}
+
 </style>
 </head>
 
@@ -1063,6 +1096,8 @@ onclick="document.querySelector('.navlinks').classList.toggle('open')">
     <a href="#videos" data-page="videos">Видео</a>
     <a href="#gallery" data-page="gallery">Фотоархив</a>
     <a href="#poems" data-page="poems">Стихи</a>
+    <a href="#events" data-page="events">Сезонные события</a>
+    <a href="#collection" data-page="collection" id="collectionNav" hidden>Коллекция</a>
   </div>
 </div>
 </div>
@@ -1711,6 +1746,70 @@ rel="noopener noreferrer">
 </section>
 
 
+
+<section id="events" class="page fade-in">
+  <div class="container section">
+    <div class="section-heading">
+      <div class="kicker">Сезонные события STEN</div>
+      <h2>Особые события</h2>
+      <p class="lead">Открывай праздничные наборы, собирай коллекционные карточки и возвращайся к ним после завершения событий.</p>
+    </div>
+    <div class="season-grid">
+      <article class="season-card halloween-season">
+        <div class="season-art">🎃 🦇 🕯️</div>
+        <div class="season-kicker">26 октября — 5 ноября</div>
+        <h3>Ночь Хеллоуина</h3>
+        <p>Тёмные легенды, загадочные персонажи и коллекция из 12 тематических карточек.</p>
+        <div class="season-status" id="halloweenStatus"></div>
+        <button class="btn primary season-open" type="button" data-open-event="halloween">Открыть событие</button>
+      </article>
+      <article class="season-card winter-season">
+        <div class="season-art">🎄 ❄️ 🎁</div>
+        <div class="season-kicker">26 декабря — 15 января</div>
+        <h3>Новогоднее чудо</h3>
+        <p>Зимние герои, праздничные истории и коллекция из 12 новогодних карточек.</p>
+        <div class="season-status" id="xmasStatus"></div>
+        <button class="btn primary season-open" type="button" data-open-event="xmas">Открыть событие</button>
+      </article>
+    </div>
+    <div class="season-detail" id="seasonDetail" hidden>
+      <button class="season-back" type="button" id="seasonBack">← Все события</button>
+      <div class="season-kicker" id="seasonKicker"></div>
+      <h2 id="seasonTitle"></h2>
+      <p class="lead" id="seasonDescription"></p>
+      <div class="season-play">
+        <div class="season-big-icon" id="seasonBigIcon">🎁</div>
+        <div>
+          <div class="season-status" id="seasonPlayStatus"></div>
+          <button class="btn primary" type="button" id="drawSeasonCard">Открыть карточку</button>
+          <p class="season-hint" id="seasonHint">Одна попытка в день. Карточки сохраняются в этом браузере.</p>
+        </div>
+      </div>
+      <div class="season-result" id="seasonResult" aria-live="polite"></div>
+      <div class="section-heading season-collection-heading">
+        <div class="kicker">Твои находки</div>
+        <h2>Коллекция события</h2>
+      </div>
+      <div class="season-cards" id="seasonCards"></div>
+    </div>
+  </div>
+</section>
+
+<section id="collection" class="page fade-in">
+  <div class="container section">
+    <div class="section-heading">
+      <div class="kicker">Архив завершённых событий</div>
+      <h2>Коллекция</h2>
+      <p class="lead">Здесь остаются карточки завершённых сезонных событий. Коллекции сохраняются в браузере и обновляются по мере новых находок.</p>
+    </div>
+    <div class="archive-tabs" role="tablist" aria-label="Коллекции событий">
+      <button class="archive-tab active" type="button" data-archive="halloween">🎃 Хеллоуин</button>
+      <button class="archive-tab" type="button" data-archive="xmas">🎄 Новый год</button>
+    </div>
+    <div id="archiveCollection" class="season-cards"></div>
+  </div>
+</section>
+
 </main>
 
 <!-- FOOTER -->
@@ -1751,7 +1850,9 @@ const pages = [
   "videos",
   "poems",
   "fits",
-  "donate"
+  "donate",
+  "events",
+  "collection"
 ];
 
 
@@ -1768,6 +1869,7 @@ function showPage(id) {
   }
 
   if (id === "videos") renderVideos();
+  if (id === "collection" && window.renderSeasonCollections) window.renderSeasonCollections();
 
   pages.forEach(p => {
 
@@ -2368,6 +2470,125 @@ function renderFits() {
 
 renderPoems();
 renderFits();
+
+
+
+/* СЕЗОННЫЕ СОБЫТИЯ И КОЛЛЕКЦИИ STEN */
+(() => {
+  const $ = id => document.getElementById(id);
+  const zone = "Europe/Moscow";
+  const parts = new Intl.DateTimeFormat("en-GB",{timeZone:zone,day:"2-digit",month:"2-digit",year:"numeric"}).formatToParts(new Date());
+  const day = Number(parts.find(x=>x.type==="day").value);
+  const month = Number(parts.find(x=>x.type==="month").value);
+  const year = Number(parts.find(x=>x.type==="year").value);
+  const md = month*100+day;
+  const halloweenActive = md>=1026 && md<=1105;
+  const xmasActive = md>=1226 || md<=115;
+  const halloweenYear = year;
+  const xmasYear = month>=12 ? year : year-1;
+  const store = {
+    halloween: "sten-halloween-"+halloweenYear,
+    xmas: "sten-xmas-"+xmasYear
+  };
+  const load = key => { try { const v=JSON.parse(localStorage.getItem(key)); return Array.isArray(v)?v:[]; } catch { return []; } };
+  const save = key => localStorage.setItem(key,JSON.stringify(load(key)));
+  const catalog = {
+    halloween: [
+      ["🦇","Летучий вестник","Ночной посланник старого замка."],
+      ["🎃","Тыквенный хранитель","Он зажигает огни на забытых тропах."],
+      ["💀","Костяной музыкант","Его мелодия звучит только после полуночи."],
+      ["🕯️","Свеча из склепа","Её пламя хранит чужие воспоминания."],
+      ["🐈‍⬛","Чёрный кот","Он знает дорогу туда, где прячутся тайны."],
+      ["🧙","Ведьма осеннего леса","Она собирает шёпот ветра в старую книгу."],
+      ["👻","Призрак сцены","Он всё ещё ждёт последнего выступления."],
+      ["🕸️","Паучья королева","Она плетёт нити между мирами."],
+      ["🪦","Страж кладбища","Он охраняет покой забытых историй."],
+      ["🌕","Кровавая луна","Редкий знак, появляющийся раз в году."],
+      ["🧛","Граф ночи","Его замок открывается лишь для смелых."],
+      ["🦉","Сова полуночи","Она видит то, что скрывает темнота."]
+    ],
+    xmas: [
+      ["🎅","Хранитель подарков","Он знает, кому нужнее всего маленькое чудо."],
+      ["🦌","Олень северного сияния","Его следы светятся на свежем снегу."],
+      ["⛄","Снежный музыкант","Он играет мелодии из тихих зимних вечеров."],
+      ["🎄","Ёлочная звезда","Она исполняет одно доброе желание."],
+      ["🔔","Колокольчик надежды","Его звон слышен даже сквозь метель."],
+      ["🧝","Эльф-мастер","Он создаёт подарки с особой историей."],
+      ["❄️","Ледяной феникс","Он возрождается в каждом новом снегопаде."],
+      ["🧸","Медвежонок-почтальон","Он доставляет письма на край света."],
+      ["🛷","Сани полуночи","Они появляются, когда часы бьют двенадцать."],
+      ["🕯️","Зимний фонарь","Он освещает путь тем, кто заблудился."],
+      ["🌟","Звезда над домом","Её свет напоминает о тех, кто рядом."],
+      ["🍬","Сахарная трость","В ней спрятан вкус самого первого праздника."]
+    ]
+  };
+  let selected = "halloween";
+  const statusText = key => key==="halloween" ? (halloweenActive?"Событие активно — можно открыть одну карточку в день.":"Событие завершено. Коллекция сохранена в архиве.") : (xmasActive?"Событие активно — можно открыть одну карточку в день.":"Событие завершено. Коллекция сохранена в архиве.");
+  const eventActive = key => key==="halloween" ? halloweenActive : xmasActive;
+  const title = key => key==="halloween" ? "Ночь Хеллоуина" : "Новогоднее чудо";
+  const descriptions = key => key==="halloween" ? "Открывай таинственные находки и собирай осеннюю коллекцию STEN." : "Открывай праздничные подарки и собирай зимнюю коллекцию STEN.";
+  const cards = key => load(store[key]);
+  const todayKey = () => new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const renderCards = (key,target) => {
+    const list=cards(key);
+    target.innerHTML=list.length?list.slice().reverse().map((card,i)=>'<article class="season-mini-card"><span class="card-icon">'+card.icon+'</span><strong>'+card.name+'</strong><small>Карточка №'+String(list.length-i).padStart(2,"0")+'</small></article>').join(""):'<div class="season-empty">Пока карточек нет. Они появятся здесь после открытия подарков во время события.</div>';
+  };
+  const updateNav = () => {
+    const nav=$("collectionNav");
+    if(nav) nav.hidden = !( !halloweenActive || !xmasActive );
+  };
+  const updateStatuses = () => {
+    if($("halloweenStatus")) $("halloweenStatus").textContent=statusText("halloween");
+    if($("xmasStatus")) $("xmasStatus").textContent=statusText("xmas");
+    updateNav();
+  };
+  const openEvent = key => {
+    selected=key;
+    $("seasonDetail").hidden=false;
+    document.querySelectorAll(".season-card").forEach(el=>el.hidden=true);
+    $("seasonKicker").textContent=key==="halloween"?"🎃 Сезонное событие • 26.10–05.11":"❄ Сезонное событие • 26.12–15.01";
+    $("seasonTitle").textContent=title(key);
+    $("seasonDescription").textContent=descriptions(key);
+    $("seasonBigIcon").textContent=key==="halloween"?"🎃":"🎁";
+    $("seasonPlayStatus").textContent=statusText(key);
+    $("drawSeasonCard").disabled=!eventActive(key);
+    $("drawSeasonCard").textContent=eventActive(key)?"Открыть карточку":"Событие завершено";
+    $("seasonHint").textContent=eventActive(key)?"Одна попытка в день. Найденные карточки сохраняются в этом браузере.":"Событие закрыто. Все найденные карточки доступны в разделе «Коллекция».";
+    $("seasonResult").innerHTML="";
+    renderCards(key,$("seasonCards"));
+  };
+  document.querySelectorAll("[data-open-event]").forEach(b=>b.addEventListener("click",()=>openEvent(b.dataset.openEvent)));
+  $("seasonBack")?.addEventListener("click",()=>{
+    $("seasonDetail").hidden=true;
+    document.querySelectorAll(".season-card").forEach(el=>el.hidden=false);
+  });
+  $("drawSeasonCard")?.addEventListener("click",()=>{
+    if(!eventActive(selected)) return;
+    const dailyKey=store[selected]+"-daily";
+    if(localStorage.getItem(dailyKey)===todayKey()){
+      $("seasonPlayStatus").textContent="Ты уже открывал карточку сегодня. Возвращайся завтра!";
+      return;
+    }
+    const pool=catalog[selected];
+    const found=pool[Math.floor(Math.random()*pool.length)];
+    const list=cards(selected);
+    const card={icon:found[0],name:found[1],description:found[2],id:Date.now()};
+    list.push(card);
+    localStorage.setItem(store[selected],JSON.stringify(list));
+    localStorage.setItem(dailyKey,todayKey());
+    $("seasonResult").innerHTML='<div class="season-result-card"><div class="card-icon">'+card.icon+'</div><div class="season-kicker">Новая карточка STEN</div><h3>'+card.name+'</h3><p>'+card.description+'</p></div>';
+    $("seasonPlayStatus").textContent="Карточка добавлена в твою коллекцию!";
+    renderCards(selected,$("seasonCards"));
+  });
+  const renderArchive = key => renderCards(key,$("archiveCollection"));
+  document.querySelectorAll("[data-archive]").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("[data-archive]").forEach(x=>x.classList.toggle("active",x===b));
+    renderArchive(b.dataset.archive);
+  }));
+  window.renderSeasonCollections = () => renderArchive("halloween");
+  updateStatuses();
+  renderArchive("halloween");
+})();
 
 
 /* ОТКРЫТИЕ СТРАНИЦЫ ПО АДРЕСУ */
