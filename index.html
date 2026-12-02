@@ -1065,6 +1065,19 @@ p { line-height:1.85; }
 [hidden]{display:none!important}
 @media(max-width:700px){.season-grid{grid-template-columns:1fr}.season-play{align-items:flex-start;flex-direction:column}.season-detail{padding:20px}.season-art{letter-spacing:3px}}
 
+
+/* EVENT LINKS IN THE MAIN NAVIGATION */
+.navlinks a.event-nav-link {
+  color:#e7c39b;
+  border-bottom-color:rgba(185,75,67,.45);
+  white-space:nowrap;
+}
+.navlinks a.event-nav-link:hover,
+.navlinks a.event-nav-link.active {
+  color:#fff0d9;
+  border-bottom-color:#d7aa77;
+}
+
 </style>
 </head>
 
@@ -1090,6 +1103,8 @@ onclick="document.querySelector('.navlinks').classList.toggle('open')">
 <a href="#music" data-page="music">Релизы</a>
 <a href="#fits" data-page="fits">Фиты</a>
 <a href="#donate" data-page="donate">Поддержать</a>
+<a href="#events" data-page="events" class="event-nav-link" onclick="showPage('events');document.querySelector('[data-open-event=\'halloween\']')?.click();return false;">🎃 Хеллоуин</a>
+<a href="#events" data-page="events" class="event-nav-link" onclick="showPage('events');document.querySelector('[data-open-event=\'xmas\']')?.click();return false;">🎄 Новый год</a>
 <div class="nav-more">
   <button class="nav-more-btn" type="button" aria-expanded="false" aria-controls="navMoreMenu">Ещё <span aria-hidden="true">⌄</span></button>
   <div class="nav-more-menu" id="navMoreMenu">
