@@ -1,0 +1,68 @@
+/* LunarMystery — Новогодние приключения */
+body.xmas-theme{background:radial-gradient(ellipse at 50% -10%,rgba(34,112,92,.24),transparent 42%),radial-gradient(ellipse at 90% 15%,rgba(176,42,62,.13),transparent 35%),linear-gradient(180deg,#091710,#080d12 75%)!important}
+body.xmas-theme header{border-bottom-color:rgba(224,190,119,.35)!important;box-shadow:0 8px 35px rgba(0,0,0,.3),0 1px 18px rgba(44,164,111,.12)!important}
+body.xmas-theme .brand span:last-child{background:linear-gradient(90deg,#fff1ce,#8ee0b4,#e9a1a1);-webkit-background-clip:text;background-clip:text}
+.xmas-nav-link{color:#f5e8c9!important;background:linear-gradient(110deg,rgba(33,112,76,.28),rgba(174,49,61,.2))!important;border:1px solid rgba(218,190,129,.38)!important;border-radius:10px!important;padding:8px 11px!important;white-space:nowrap!important}
+.xmas-nav-link:hover{background:linear-gradient(110deg,rgba(45,147,94,.42),rgba(194,59,71,.34))!important}
+.xmas-snow{position:fixed;inset:0;pointer-events:none;z-index:5000;overflow:hidden;opacity:.62}
+.xmas-snow i{position:absolute;top:-15px;color:#fff;font-style:normal;text-shadow:0 0 8px #fff;animation:xmas-fall linear infinite}
+@keyframes xmas-fall{to{transform:translateY(110vh) rotate(360deg)}}
+.xmas-announcement{position:fixed;right:20px;bottom:20px;z-index:7000;width:min(350px,calc(100vw - 32px));padding:17px 18px;border:1px solid rgba(226,193,128,.5);border-radius:17px;background:linear-gradient(145deg,#173b2d,#211b25);box-shadow:0 18px 55px #0009;color:#fff;animation:xmas-pop .35s ease-out}
+.xmas-announcement strong{display:block;color:#ffe4a8;font-size:17px;margin-bottom:4px}
+.xmas-announcement p{margin:0 0 12px;color:#e8e2d9;font-size:13px}
+.xmas-announcement a{display:inline-block;padding:8px 13px;border-radius:9px;background:#d9b66d;color:#211a12;font-weight:850;font-size:13px}
+.xmas-announcement button{float:right;border:0;background:transparent;color:#fff;font-size:21px;cursor:pointer}
+@keyframes xmas-pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.xmas-page{min-height:calc(100vh - 130px);padding:55px 0 75px;background:radial-gradient(ellipse at 50% 10%,rgba(31,111,72,.25),transparent 48%),radial-gradient(ellipse at 80% 60%,rgba(174,43,61,.13),transparent 40%)}
+.xmas-wrap{width:min(980px,calc(100% - 32px));margin:auto}
+.xmas-heading{text-align:center;margin:0 auto 28px}
+.xmas-kicker{color:#e8c77d;font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+.xmas-heading h1{font-size:clamp(34px,6vw,60px);line-height:1.04;margin:12px 0;background:linear-gradient(100deg,#fff0c8,#9de0b7,#f3a5a5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xmas-heading p{color:#d8d1c9;max-width:680px;margin:auto}
+.xmas-panel{background:linear-gradient(145deg,rgba(23,55,42,.94),rgba(26,20,29,.96));border:1px solid rgba(223,193,132,.28);border-radius:23px;box-shadow:0 18px 65px #0006;padding:25px}
+.xmas-gift-stage{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px;max-width:780px;margin:0 auto}
+.xmas-santa{font-size:clamp(105px,19vw,180px);text-align:center;filter:drop-shadow(0 15px 20px #0007);line-height:1.2}
+.xmas-gift{border:0;background:transparent;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:230px;width:100%;transition:transform .2s}
+.xmas-gift:hover{transform:translateY(-5px) scale(1.03)}
+.xmas-gift .gift-icon{font-size:clamp(105px,17vw,160px);filter:drop-shadow(0 15px 18px #0008);line-height:1.25}
+.xmas-gift .gift-label{font-weight:900;color:#ffe3a3;font-size:18px}
+.xmas-gift:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.4);transform:none}
+.xmas-note{text-align:center;color:#d7d0c8;font-size:14px;margin:12px 0 0}
+.xmas-status{text-align:center;margin:18px auto 0;color:#ffe6ad;font-weight:750}
+.xmas-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px auto;max-width:780px}
+.xmas-stat{padding:15px;text-align:center;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff17}
+.xmas-stat span{display:block;color:#c8c0b9;font-size:12px}.xmas-stat strong{font-size:23px;color:#ffe0a0}
+.xmas-rank{max-width:780px;margin:0 auto;padding:18px 20px;border-radius:16px;background:#0b100de0;border:1px solid #e1c17d38}
+.xmas-rank-line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#f8e8c4;font-weight:800}
+.xmas-progress{height:10px;border-radius:99px;background:#ffffff18;overflow:hidden;margin:12px 0 7px}
+.xmas-progress i{display:block;height:100%;background:linear-gradient(90deg,#2c9a69,#e1c17d);border-radius:99px;transition:width .3s}
+.xmas-card{max-width:460px;margin:25px auto 0;padding:13px;border-radius:20px;background:linear-gradient(145deg,#d9ba78,#6d9d7c 46%,#a83f51);box-shadow:0 15px 45px #0008}
+.xmas-card-inner{position:relative;overflow:hidden;text-align:center;min-height:310px;padding:22px 15px;border-radius:13px;border:1px solid #fff9;background:radial-gradient(circle at 50% 35%,#ffffff22,transparent 42%),linear-gradient(145deg,#173b30,#201b2b 68%,#5a2632)}
+.xmas-card-art{font-size:88px;line-height:1.35;filter:drop-shadow(0 8px 10px #0007)}
+.xmas-card-type{color:#f0d48f;font-size:10px;font-weight:900;letter-spacing:.2em}
+.xmas-card h2{color:#fff0c7;font-size:24px;margin:5px 0 4px}
+.xmas-card p{color:#e1d8cc;font-size:13px;margin:0}
+.xmas-card-id{position:absolute;bottom:10px;left:0;right:0;color:#d5c18d;font-size:11px;letter-spacing:.13em}
+.xmas-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.xmas-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d6bd82;border-radius:11px;padding:12px 17px;background:linear-gradient(110deg,#e1c17d,#a7c69b);color:#18251d;font-weight:900;cursor:pointer}
+.xmas-btn.secondary{background:#ffffff0a;color:#f5e8d0;border-color:#ffffff30}
+.xmas-collection{max-width:900px;margin:30px auto 0}
+.xmas-collection h2{font-size:24px;color:#ffe5ac}
+.xmas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:11px}
+.xmas-mini{padding:13px 9px;border-radius:13px;text-align:center;background:#ffffff09;border:1px solid #ffffff18}
+.xmas-mini b{display:block;font-size:36px}.xmas-mini span{display:block;color:#f4dfb1;font-size:12px;font-weight:800}.xmas-mini small{color:#aaa2a0}
+.clicker-area{max-width:650px;margin:auto;text-align:center}
+.clicker-target{width:190px;height:190px;border-radius:50%;border:3px solid #e4c27e;background:radial-gradient(circle at 35% 25%,#fff5d0,#b8424e 50%,#173b30 100%);box-shadow:0 0 45px #d8b46b44;cursor:pointer;font-size:80px;transition:transform .08s}
+.clicker-target:active{transform:scale(.92)}
+.clicker-count{font-size:42px;font-weight:950;color:#ffe4a3;margin:10px}
+.clicker-meter{height:13px;background:#ffffff19;border-radius:99px;overflow:hidden;max-width:360px;margin:15px auto}
+.clicker-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#35a66d,#e6c477);transition:width .12s}
+@media(max-width:620px){.xmas-gift-stage{grid-template-columns:1fr;gap:0}.xmas-santa{font-size:125px}.xmas-gift{min-height:160px}.xmas-stats{grid-template-columns:1fr 1fr}.xmas-panel{padding:17px}.xmas-announcement{right:12px;bottom:12px}}
+
+.xmas-tree-panel{max-width:780px;margin:28px auto;text-align:center}.xmas-tree-art{font-size:clamp(110px,20vw,180px);line-height:1.15;filter:drop-shadow(0 15px 20px #0008)}.xmas-ornaments{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:14px auto}.xmas-ornament{width:44px;height:44px;border-radius:50%;border:1px solid #e6ca8b;background:#ffffff0b;color:#f7e6bd;font-size:23px;cursor:pointer}.xmas-ornament.placed{background:#e4c47d;color:#27372c;box-shadow:0 0 16px #e4c47d66}.xmas-game{max-width:780px;margin:28px auto;text-align:center}.snow-playfield{height:250px;position:relative;overflow:hidden;border:1px solid #e1c17d44;border-radius:16px;background:radial-gradient(ellipse at 50% 100%,#1d4b42,#101c25);margin:16px 0}.snow-catch{position:absolute;border:0;background:transparent;font-size:27px;cursor:pointer;animation:snow-pop .95s linear forwards}.snow-catch:hover{transform:scale(1.25)}@keyframes snow-pop{from{opacity:1;transform:translateY(-10px) rotate(0)}to{opacity:.15;transform:translateY(25px) rotate(180deg)}}.snow-game-stats{display:flex;justify-content:center;gap:25px;color:#ffe5ac;font-weight:850}
+
+/* In-page event navigation */
+.xmas-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:28px auto 16px}.xmas-tab{border:1px solid rgba(224,193,125,.4);border-radius:12px;padding:11px 18px;background:rgba(255,255,255,.06);color:#f5e8d0;font-weight:850;font-size:14px;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}.xmas-tab:hover{transform:translateY(-2px);border-color:#e4c47d}.xmas-tab.active{background:linear-gradient(110deg,#e1c17d,#a7c69b);color:#18251d;border-color:#e1c17d}.xmas-tab-panel[hidden]{display:none!important}.xmas-tab-panel.active{animation:xmas-pop .22s ease-out}.xmas-tab-panel.xmas-collection{margin:0 auto 25px}.xmas-tab-panel.xmas-tree-panel,.xmas-tab-panel.xmas-game{margin:0 auto 25px}
+
+/* Collectible story popup */
+.xmas-mini-icon{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 9px;border:1px solid rgba(226,193,128,.55);border-radius:18px;background:radial-gradient(circle at 35% 25%,#fff4d633,transparent 58%),linear-gradient(145deg,#244b3b,#30202e);font-size:43px;cursor:pointer;box-shadow:0 7px 20px #0005;transition:transform .18s,box-shadow .18s}.xmas-mini-icon:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 10px 26px #d9b66d44}.xmas-mini em{display:block;margin-top:7px;color:#c9b98f;font-size:10px;font-style:normal}.xmas-story-modal[hidden]{display:none!important}.xmas-story-modal{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:18px}.xmas-story-backdrop{position:absolute;inset:0;background:rgba(3,9,7,.82);backdrop-filter:blur(7px)}.xmas-story-dialog{position:relative;z-index:1;width:min(560px,100%);max-height:min(82vh,760px);overflow:auto;padding:30px 28px 27px;border:1px solid rgba(230,197,126,.65);border-radius:23px;background:radial-gradient(circle at 50% 0%,rgba(67,137,100,.32),transparent 42%),linear-gradient(145deg,#173b2d,#211b29 72%,#40232d);box-shadow:0 25px 90px #000b;text-align:center;animation:xmas-pop .24s ease-out}.xmas-story-close{position:absolute;top:12px;right:12px;z-index:3;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:38px;height:38px;margin:0;padding:0;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(255,255,255,.09);color:#fff;font-family:Arial,sans-serif;font-size:25px;font-weight:400;line-height:1;text-align:center;appearance:none;-webkit-appearance:none;cursor:pointer;transform:none;box-shadow:none}.xmas-story-close:hover{background:rgba(255,255,255,.18);border-color:rgba(230,197,126,.75)}.xmas-story-art{font-size:76px;line-height:1.2;margin:5px 0 12px;filter:drop-shadow(0 8px 13px #0008)}.xmas-story-dialog .xmas-card-type{margin:0 25px 10px}.xmas-story-dialog h2{color:#ffedc5;font-size:clamp(21px,4vw,29px);line-height:1.2;margin:8px 0}.xmas-story-number{color:#dfc17f;font-size:11px;font-weight:900;letter-spacing:.16em;margin:10px 0 18px}.xmas-story-dialog p{color:#e7dfd4;font-size:15px;line-height:1.8;text-align:left;margin:0;padding:17px 18px;border-radius:14px;background:#ffffff09;border:1px solid #ffffff14}@media(max-width:520px){.xmas-story-dialog{padding:27px 17px 19px}.xmas-story-dialog p{font-size:14px;line-height:1.7;padding:14px}}
