@@ -2665,12 +2665,18 @@ const archiveHalloweenStories=[
   const renderArchive = key => {
     const target=$("archiveCollection");
     const keys=[];
+    const isCompleted=(seasonYear)=>{
+      const y=Number(seasonYear);
+      if(key==="halloween") return year>y || (year===y && md>1105);
+      return year>y+1 || (year===y+1 && md>115);
+    };
     for(let i=0;i<localStorage.length;i++){
       const k=localStorage.key(i);
-      if(k && (key==="halloween" ? /^lm-halloween-\d{4}$/.test(k) : /^lm-xmas-collection-\d{4}$/.test(k))) keys.push(k);
-      if(key==="halloween" && k==="lm-halloween-20261202") keys.push(k);
+      const match=key==="halloween" ? (k&&k.match(/^lm-halloween-(\d{4})$/)) : (k&&k.match(/^lm-xmas-collection-(\d{4})$/));
+      if(match && isCompleted(match[1])) keys.push(k);
+      if(key==="halloween" && k==="lm-halloween-20261202" && isCompleted("2026")) keys.push(k);
     }
-    const years=keys.map(k=>({key:k,year:(k.match(/(\d{4})$/)||[])[1]||"Архив"})).sort((a,b)=>b.year.localeCompare(a.year));
+    const years=keys.map(k=>({key:k,year:k==="lm-halloween-20261202"?"2026":(k.match(/(\d{4})$/)||[])[1]||"Архив"})).sort((a,b)=>b.year.localeCompare(a.year));
     const groups=years.map(entry=>{
       let list=[];try{list=JSON.parse(localStorage.getItem(entry.key))||[]}catch{}
       if(!Array.isArray(list))list=[];
