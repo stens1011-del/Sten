@@ -1767,7 +1767,7 @@ rel="noopener noreferrer">
     <div class="section-heading">
       <div class="kicker">Сезонные события STEN</div>
       <h2>Особые события</h2>
-      <p class="lead">Открывай праздничные наборы, собирай коллекционные карточки и возвращайся к ним после завершения событий.</p>
+      <p class="lead">События открываются только в праздничные даты. Собранные карточки остаются в ежегодном архиве STEN.</p>
     </div>
     <div class="season-grid">
       <article class="season-card halloween-season">
@@ -1815,7 +1815,7 @@ rel="noopener noreferrer">
     <div class="section-heading">
       <div class="kicker">Архив завершённых событий</div>
       <h2>Коллекция</h2>
-      <p class="lead">Здесь остаются карточки завершённых сезонных событий. Коллекции сохраняются в браузере и обновляются по мере новых находок.</p>
+      <p class="lead">Здесь хранятся карточки всех прошедших сезонов. Каждый год новые события добавляют свои находки в отдельный раздел архива.</p>
     </div>
     <div class="archive-tabs" role="tablist" aria-label="Коллекции событий">
       <button class="archive-tab active" type="button" data-archive="halloween">🎃 Хеллоуин</button>
@@ -2551,6 +2551,14 @@ renderFits();
   const updateNav = () => {
     const nav=$("collectionNav");
     if(nav) nav.hidden = !(md>=116 && md<=1025);
+    document.querySelectorAll('[data-page="events"].event-nav-link').forEach(a=>{
+      const key=a.textContent.includes("Хеллоуин")?"halloween":"xmas";
+      a.hidden=!eventActive(key);
+    });
+    document.querySelectorAll(".season-card").forEach(card=>{
+      const isHalloween=card.classList.contains("halloween-season");
+      card.hidden=!(isHalloween?halloweenActive:xmasActive);
+    });
   };
   const updateStatuses = () => {
     if($("halloweenStatus")) $("halloweenStatus").textContent=statusText("halloween");
@@ -2595,7 +2603,23 @@ renderFits();
     $("seasonPlayStatus").textContent="Карточка добавлена в твою коллекцию!";
     renderCards(selected,$("seasonCards"));
   });
-  const renderArchive = key => renderCards(key,$("archiveCollection"));
+  const renderArchive = key => {
+    const target=$("archiveCollection");
+    const prefix=key==="halloween"?"lm-halloween-":"";
+    const xprefix=key==="xmas"?"lm-xmas-collection-":"";
+    const keys=[];
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(k && (k.startsWith(prefix)|| (key==="xmas"&&k.startsWith(xprefix)))) keys.push(k);
+    }
+    const years=keys.map(k=>({key:k,year:(k.match(/(\\d{4})$/)||[])[1]||"Архив"})).sort((a,b)=>b.year.localeCompare(a.year));
+    const groups=years.map(entry=>{
+      let list=[];try{list=JSON.parse(localStorage.getItem(entry.key))||[]}catch{}
+      if(!Array.isArray(list))list=[];
+      return '<section class="archive-year"><h3>'+entry.year+'</h3><div class="season-cards">'+(list.length?list.map((card,i)=>'<article class="season-mini-card"><span class="card-icon">'+(card.icon||"🎁")+'</span><strong>'+(card.name||card.title||"Коллекционная карточка")+'</strong><small>Карточка №'+(i+1)+'</small></article>').join(""):'<div class="season-empty">В этом сезоне карточек пока нет.</div>')+'</div></section>';
+    });
+    target.innerHTML=groups.length?groups.join(""):'<div class="season-empty">Архив пока пуст. Новые коллекции будут добавляться после каждого ежегодного события.</div>';
+  };
   document.querySelectorAll("[data-archive]").forEach(b=>b.addEventListener("click",()=>{
     document.querySelectorAll("[data-archive]").forEach(x=>x.classList.toggle("active",x===b));
     renderArchive(b.dataset.archive);
