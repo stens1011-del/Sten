@@ -2484,7 +2484,7 @@ renderFits();
   const md = month*100+day;
   const halloweenActive = md>=1026 && md<=1105;
   const xmasActive = md>=1226 || md<=115;
-  const halloweenYear = year;
+  const halloweenYear = month<10 ? year-1 : year;
   const xmasYear = month>=12 ? year : year-1;
   const store = {
     halloween: "sten-halloween-"+halloweenYear,
@@ -2535,7 +2535,7 @@ renderFits();
   };
   const updateNav = () => {
     const nav=$("collectionNav");
-    if(nav) nav.hidden = !( !halloweenActive || !xmasActive );
+    if(nav) nav.hidden = !(md>=116 && md<=1025);
   };
   const updateStatuses = () => {
     if($("halloweenStatus")) $("halloweenStatus").textContent=statusText("halloween");
