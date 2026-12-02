@@ -1103,8 +1103,8 @@ onclick="document.querySelector('.navlinks').classList.toggle('open')">
 <a href="#music" data-page="music">Релизы</a>
 <a href="#fits" data-page="fits">Фиты</a>
 <a href="#donate" data-page="donate">Поддержать</a>
-<a href="#events" data-page="events" class="event-nav-link" onclick="showPage('events');document.querySelector('[data-open-event=\'halloween\']')?.click();return false;">🎃 Хеллоуин</a>
-<a href="#events" data-page="events" class="event-nav-link" onclick="showPage('events');document.querySelector('[data-open-event=\'xmas\']')?.click();return false;">🎄 Новый год</a>
+<a href="#events" data-page="events" class="event-nav-link" onclick="location.href='halloween.html';return false;">🎃 Хеллоуин</a>
+<a href="#events" data-page="events" class="event-nav-link" onclick="location.href='christmas.html';return false;">🎄 Новый год</a>
 <div class="nav-more">
   <button class="nav-more-btn" type="button" aria-expanded="false" aria-controls="navMoreMenu">Ещё <span aria-hidden="true">⌄</span></button>
   <div class="nav-more-menu" id="navMoreMenu">
@@ -1776,7 +1776,7 @@ rel="noopener noreferrer">
         <h3>Ночь Хеллоуина</h3>
         <p>Тёмные легенды, загадочные персонажи и коллекция из 12 тематических карточек.</p>
         <div class="season-status" id="halloweenStatus"></div>
-        <button class="btn primary season-open" type="button" data-open-event="halloween">Открыть событие</button>
+        <a class="btn primary season-open" href="halloween.html">Открыть событие</a>
       </article>
       <article class="season-card winter-season">
         <div class="season-art">🎄 ❄️ 🎁</div>
@@ -1784,7 +1784,7 @@ rel="noopener noreferrer">
         <h3>Новогоднее чудо</h3>
         <p>Зимние герои, праздничные истории и коллекция из 12 новогодних карточек.</p>
         <div class="season-status" id="xmasStatus"></div>
-        <button class="btn primary season-open" type="button" data-open-event="xmas">Открыть событие</button>
+        <a class="btn primary season-open" href="christmas.html">Открыть событие</a>
       </article>
     </div>
     <div class="season-detail" id="seasonDetail" hidden>
