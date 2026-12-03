@@ -2038,6 +2038,12 @@ rel="noopener noreferrer">
         <span class="shop-book-subtitle">Александр Калачиков</span>
         <span class="shop-book-status" id="shopBookStatus">Выход 17.12.2026</span>
       </button>
+      <button class="shop-book-card" id="openDarkAlbum" type="button" aria-haspopup="dialog" aria-controls="darkAlbumModal">
+        <img src="https://stens1011-del.github.io/dark_Albom/cover2.png" alt="Обложка альбома «Мрачно-Сказочный мир»" loading="lazy">
+        <span class="shop-book-title">STEN — Мрачно-Сказочный мир</span>
+        <span class="shop-book-subtitle">Музыкальный альбом</span>
+        <span class="shop-book-status">Предзаказ</span>
+      </button>
     </div>
   </div>
 </section>
@@ -2059,6 +2065,24 @@ rel="noopener noreferrer">
       <p>За первой дверью его ждут неизвестные миры, необычные существа, древняя магия и народы, о которых он прежде только мечтал.</p>
       <p>Постепенно Алексей становится хранителем порталов. Ему предстоит объединить народы, остановить могущественного Варгаса, пережить великую войну и понять, что настоящая сила заключается не во власти, а в дружбе, любви и готовности защищать других.</p>
       <p>Это история о путешествии, которое изменило судьбу множества миров.</p>
+    </div>
+  </article>
+</div>
+
+<!-- ОКНО МУЗЫКАЛЬНОГО АЛЬБОМА -->
+<div class="book-modal" id="darkAlbumModal" hidden role="dialog" aria-modal="true" aria-labelledby="darkAlbumModalTitle">
+  <article class="book-modal-panel">
+    <button class="book-modal-close" id="darkAlbumModalClose" type="button" aria-label="Закрыть">×</button>
+    <img class="book-modal-cover" src="https://stens1011-del.github.io/dark_Albom/cover2.png" alt="Обложка альбома «Мрачно-Сказочный мир»">
+    <div class="book-modal-copy">
+      <div class="book-modal-kicker">Музыкальный альбом · STEN</div>
+      <h2 id="darkAlbumModalTitle">Мрачно-Сказочный мир</h2>
+      <div class="book-modal-author">Sten · Александр Калачиков</div>
+      <h3>Об альбоме</h3>
+      <p>«Мрачно-Сказочный мир» — музыкальное путешествие по загадочной вселенной, где древние легенды оживают, а за каждым огоньком в тумане скрывается своя история.</p>
+      <p>Здесь красота соседствует с ужасом, магия — с проклятиями, а каждая песня становится новой главой большой сказки. В Азероте не всякий путник возвращается домой.</p>
+      <p>Оформи предзаказ 4 треков из альбома и стань одним из первых слушателей.</p>
+      <a class="donate-button" href="https://stens1011-del.github.io/dark_Albom/#preorder" target="_blank" rel="noopener noreferrer">Сюда ↗</a>
     </div>
   </article>
 </div>
@@ -2204,6 +2228,29 @@ const closeBookModal = () => {
 };
 document.getElementById("bookModalClose")?.addEventListener("click", closeBookModal);
 document.getElementById("openKinoBook")?.addEventListener("click", openBookModal);
+
+const darkAlbumModal = document.getElementById("darkAlbumModal");
+const closeDarkAlbumModal = () => {
+  if (darkAlbumModal) {
+    darkAlbumModal.classList.remove("open");
+    darkAlbumModal.hidden = true;
+    document.body.style.overflow = "";
+  }
+};
+const openDarkAlbumModal = () => {
+  if (darkAlbumModal) {
+    darkAlbumModal.hidden = false;
+    darkAlbumModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("darkAlbumModalClose")?.focus();
+  }
+};
+document.getElementById("openDarkAlbum")?.addEventListener("click", openDarkAlbumModal);
+document.getElementById("darkAlbumModalClose")?.addEventListener("click", closeDarkAlbumModal);
+darkAlbumModal?.addEventListener("click", event => {
+  if (event.target === darkAlbumModal) closeDarkAlbumModal();
+});
+
 bookModal?.addEventListener("click", event => {
   if (event.target === bookModal) closeBookModal();
 });
