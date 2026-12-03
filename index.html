@@ -2036,7 +2036,7 @@ rel="noopener noreferrer">
         <img src="assets/gallery/kino.jpeg" alt="Обложка книги «Киногерой»" loading="lazy">
         <span class="shop-book-title">Sten Книга — Киногерой</span>
         <span class="shop-book-subtitle">Александр Калачиков</span>
-        <span class="shop-book-status" id="shopBookStatus">Выход 17.12.2026</span>
+        <span class="shop-book-status" id="shopBookStatus">КУПИТЬ</span>
       </button>
       <button class="shop-book-card" id="openDarkAlbum" type="button" aria-haspopup="dialog" aria-controls="darkAlbumModal">
         <img src="https://stens1011-del.github.io/dark_Albom/cover2.png" alt="Обложка альбома «Мрачно-Сказочный мир»" loading="lazy">
@@ -2208,7 +2208,7 @@ const updateBookReleaseStatus = () => {
   const released = Date.now() >= bookReleaseDate.getTime();
   bookReleaseStatus.textContent = released ? "Книга доступна" : "Выход книги — До 17.12.2026";
   const shopStatus = document.getElementById("shopBookStatus");
-  if (shopStatus) shopStatus.textContent = released ? "Книга доступна" : "Выход 17.12.2026";
+  if (shopStatus) shopStatus.textContent = "КУПИТЬ";
 };
 const openBookModal = () => {
   updateBookReleaseStatus();
