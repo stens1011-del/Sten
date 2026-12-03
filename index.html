@@ -2053,7 +2053,7 @@ rel="noopener noreferrer">
       <div class="book-modal-kicker">Книжный магазин STEN · Скоро</div>
       <h2 id="bookModalTitle">Киногерой</h2>
       <div class="book-modal-author">Александр Калачиков</div>
-      <div class="book-release-status" id="bookReleaseStatus">Выход книги — 17.12.2026</div>
+      <div class="book-release-status" id="bookReleaseStatus">Выход книги — До 17.12.2026</div>
       <h3>Аннотация</h3>
       <p>Обычный парень Алексей Незнамов живёт в мире, где магия считается выдумкой, а другие народы существуют лишь в легендах. Но однажды он находит загадочную книгу под названием «Киногерой». Внутри оказывается карта, ведущая к древней статуе и тайному подвалу.</p>
       <p>За первой дверью его ждут неизвестные миры, необычные существа, древняя магия и народы, о которых он прежде только мечтал.</p>
@@ -2182,7 +2182,7 @@ const bookReleaseDate = new Date("2026-12-17T00:00:00+03:00");
 const updateBookReleaseStatus = () => {
   if (!bookReleaseStatus) return;
   const released = Date.now() >= bookReleaseDate.getTime();
-  bookReleaseStatus.textContent = released ? "Книга доступна" : "Выход книги — 17.12.2026";
+  bookReleaseStatus.textContent = released ? "Книга доступна" : "Выход книги — До 17.12.2026";
   const shopStatus = document.getElementById("shopBookStatus");
   if (shopStatus) shopStatus.textContent = released ? "Книга доступна" : "Выход 17.12.2026";
 };
