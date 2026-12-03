@@ -92,6 +92,125 @@ button { font:inherit; }
 
 .navlinks a[data-page="donate"] { color:#e3b47e; }
 
+/* КНИЖНЫЙ МАГАЗИН */
+.navlinks a[data-shop-open] {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#e3b47e;
+  white-space:nowrap;
+}
+.navlinks a[data-shop-open]:hover {
+  color:#f2d2a8;
+  border-color:#a63c36;
+}
+.nav-book-cover {
+  width:22px;
+  height:30px;
+  object-fit:cover;
+  object-position:center;
+  border:1px solid #c49a6b;
+  box-shadow:0 2px 7px rgba(0,0,0,.4);
+}
+.book-modal {
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:rgba(7,6,7,.88);
+  backdrop-filter:blur(5px);
+}
+.book-modal.open { display:flex; }
+.book-modal-panel {
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(190px, .72fr) minmax(0,1.5fr);
+  gap:30px;
+  width:min(900px,100%);
+  max-height:min(88vh,850px);
+  overflow:auto;
+  padding:30px;
+  background:linear-gradient(145deg,#29201e,#171416 72%);
+  border:1px solid #6a4b3b;
+  border-bottom:4px solid var(--red);
+  box-shadow:0 24px 80px rgba(0,0,0,.6);
+}
+.book-modal-cover {
+  width:100%;
+  max-height:570px;
+  object-fit:contain;
+  object-position:top center;
+  align-self:start;
+  box-shadow:0 14px 35px rgba(0,0,0,.45);
+}
+.book-modal-copy { min-width:0; }
+.book-modal-kicker {
+  margin:4px 0 12px;
+  color:#d7aa77;
+  font:11px var(--serif);
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.book-modal-copy h2 {
+  margin:0 42px 10px 0;
+  font:normal clamp(32px,5vw,48px)/1.08 var(--serif);
+  color:#f5eadf;
+}
+.book-modal-author {
+  color:#c49a6b;
+  font:14px var(--serif);
+  margin:0 0 22px;
+}
+.book-release-status {
+  display:inline-block;
+  margin:0 0 22px;
+  padding:9px 13px;
+  color:#f1d6b3;
+  background:rgba(169,54,59,.2);
+  border:1px solid rgba(196,154,107,.45);
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.book-modal-copy h3 {
+  margin:0 0 12px;
+  color:#e3b47e;
+  font:22px var(--serif);
+}
+.book-modal-copy p {
+  margin:0 0 14px;
+  color:#d0c4bc;
+  font:15px/1.8 var(--serif);
+}
+.book-modal-close {
+  position:absolute;
+  top:12px;
+  right:14px;
+  width:40px;
+  height:40px;
+  border:1px solid #70564a;
+  color:#f5eee4;
+  background:#211a19;
+  font-size:27px;
+  cursor:pointer;
+}
+.book-modal-close:hover { background:var(--red); }
+@media(max-width:700px) {
+  .book-modal-panel { grid-template-columns:110px minmax(0,1fr); gap:17px; padding:22px 16px; }
+  .book-modal-cover { max-height:230px; }
+  .book-modal-copy h2 { font-size:30px; }
+  .book-modal-copy p { font-size:13px; line-height:1.65; }
+}
+@media(max-width:430px) {
+  .book-modal { padding:10px; }
+  .book-modal-panel { grid-template-columns:1fr; gap:16px; max-height:92vh; padding:20px; }
+  .book-modal-cover { width:auto; height:220px; max-width:150px; margin:auto; }
+  .book-modal-copy h2 { margin-right:34px; }
+}
+
 .nav-more { position:relative; }
 .nav-more-btn {
   display:flex;
@@ -1126,6 +1245,7 @@ onclick="document.querySelector('.navlinks').classList.toggle('open')">
 <a href="#about" data-page="about">Биография</a>
 <a href="#music" data-page="music">Релизы</a>
 <a href="#fits" data-page="fits">Фиты</a>
+<a href="#shop" data-shop-open aria-haspopup="dialog"><img class="nav-book-cover" src="assets/gallery/kino.jpeg" alt=""><span>Магазин</span></a>
 <a href="#donate" data-page="donate">Поддержать</a>
 <a href="#events" data-page="events" class="event-nav-link" onclick="location.href='halloween.html';return false;">🎃 Хеллоуин</a>
 <a href="#events" data-page="events" class="event-nav-link" onclick="location.href='christmas.html';return false;">🎄 Новый год</a>
@@ -1888,6 +2008,25 @@ rel="noopener noreferrer">
 </div>
 </main>
 
+<!-- ОКНО КНИГИ «КИНОГЕРОЙ» -->
+<div class="book-modal" id="bookModal" hidden role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
+  <article class="book-modal-panel">
+    <button class="book-modal-close" id="bookModalClose" type="button" aria-label="Закрыть">×</button>
+    <img class="book-modal-cover" src="assets/gallery/kino.jpeg" alt="Обложка книги «Киногерой»">
+    <div class="book-modal-copy">
+      <div class="book-modal-kicker">Книжный магазин STEN · Скоро</div>
+      <h2 id="bookModalTitle">Киногерой</h2>
+      <div class="book-modal-author">Александр Калачиков</div>
+      <div class="book-release-status" id="bookReleaseStatus">Выход книги — 17.12.2026</div>
+      <h3>Аннотация</h3>
+      <p>Обычный парень Алексей Незнамов живёт в мире, где магия считается выдумкой, а другие народы существуют лишь в легендах. Но однажды он находит загадочную книгу под названием «Киногерой». Внутри оказывается карта, ведущая к древней статуе и тайному подвалу.</p>
+      <p>За первой дверью его ждут неизвестные миры, необычные существа, древняя магия и народы, о которых он прежде только мечтал.</p>
+      <p>Постепенно Алексей становится хранителем порталов. Ему предстоит объединить народы, остановить могущественного Варгаса, пережить великую войну и понять, что настоящая сила заключается не во власти, а в дружбе, любви и готовности защищать других.</p>
+      <p>Это история о путешествии, которое изменило судьбу множества миров.</p>
+    </div>
+  </article>
+</div>
+
 <!-- FOOTER -->
 
 <footer class="footer">
@@ -1999,11 +2138,48 @@ if (location.hash === "" || location.hash === "#home") {
 
 /* НАВИГАЦИЯ */
 
+/* ОКНО КНИГИ «КИНОГЕРОЙ» */
+const bookModal = document.getElementById("bookModal");
+const bookReleaseStatus = document.getElementById("bookReleaseStatus");
+const bookReleaseDate = new Date("2026-12-17T00:00:00+03:00");
+const updateBookReleaseStatus = () => {
+  if (!bookReleaseStatus) return;
+  const released = Date.now() >= bookReleaseDate.getTime();
+  bookReleaseStatus.textContent = released ? "Книга доступна" : "Выход книги — 17.12.2026";
+};
+const openBookModal = () => {
+  updateBookReleaseStatus();
+  if (bookModal) {
+    bookModal.hidden = false;
+    bookModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("bookModalClose")?.focus();
+  }
+};
+const closeBookModal = () => {
+  if (bookModal) {
+    bookModal.classList.remove("open");
+    bookModal.hidden = true;
+    document.body.style.overflow = "";
+  }
+};
+document.getElementById("bookModalClose")?.addEventListener("click", closeBookModal);
+bookModal?.addEventListener("click", event => {
+  if (event.target === bookModal) closeBookModal();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeBookModal();
+});
+
 document.querySelectorAll(".navlinks a").forEach(a => {
 
   a.addEventListener("click", e => {
     e.preventDefault();
-    showPage(a.dataset.page);
+    if (a.hasAttribute("data-shop-open")) {
+      openBookModal();
+    } else {
+      showPage(a.dataset.page);
+    }
     document.querySelector(".nav-more")?.classList.remove("open");
     document.querySelector(".nav-more-btn")?.setAttribute("aria-expanded", "false");
   });
