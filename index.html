@@ -96,6 +96,8 @@ button { font:inherit; }
 /* МАГАЗИН КНИГ */
 .shop-section { min-height:70vh; background:#151416; }
 .shop-heading { margin-bottom:34px; }
+.shop-opening-promo { display:inline-flex; flex-wrap:wrap; align-items:center; gap:9px; margin:0 0 22px; padding:11px 17px; color:#ffe8c9; font:600 16px/1.4 Arial,Helvetica,sans-serif; background:linear-gradient(110deg,rgba(166,60,54,.28),rgba(211,157,99,.12)); border:1px solid rgba(211,157,99,.58); border-left:3px solid #d7aa77; border-radius:8px; box-shadow:0 7px 22px rgba(0,0,0,.18); }
+.shop-opening-promo span { color:#e8bc88; font-weight:700; }
 .shop-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,260px)); gap:22px; }
 .shop-book-card {
   display:flex;
@@ -2089,6 +2091,7 @@ rel="noopener noreferrer">
       <h2>Магазин</h2>
       <p class="lead">Список товаров</p>
     </div>
+    <div class="shop-opening-promo" role="note">🎉 Акция в честь открытия! <span>до 03.03.2027</span></div>
     <div class="shop-grid">
       <button class="shop-book-card" id="openKinoBook" type="button" aria-haspopup="dialog" aria-controls="bookModal">
         <img src="assets/gallery/kino.jpeg" alt="Обложка книги «Киногерой»" loading="lazy">
