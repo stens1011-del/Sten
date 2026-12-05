@@ -3219,6 +3219,29 @@ const archiveHalloweenStories=[
 })();
 
 
+/* АВТОСОРТИРОВКА ТОВАРОВ ПО ТЕКУЩЕЙ ЦЕНЕ: ОТ МЕНЬШЕЙ К БОЛЬШЕЙ */
+function sortShopProductsByPrice() {
+  const grid = document.querySelector("#shop .shop-grid");
+  if (!grid) return;
+  const cards = Array.from(grid.querySelectorAll(".shop-book-card"));
+  const priced = [];
+  const withoutPrice = [];
+  cards.forEach((card, index) => {
+    const priceNode = card.querySelector(".shop-new-price");
+    if (!priceNode) {
+      withoutPrice.push({ card, index });
+      return;
+    }
+    const normalized = priceNode.textContent.replace(/\\s/g, "").replace(",", ".").replace(/[^0-9.]/g, "");
+    const price = Number.parseFloat(normalized);
+    if (Number.isFinite(price)) priced.push({ card, price, index });
+    else withoutPrice.push({ card, index });
+  });
+  priced.sort((a, b) => a.price - b.price || a.index - b.index);
+  [...priced, ...withoutPrice].forEach(item => grid.appendChild(item.card));
+}
+sortShopProductsByPrice();
+
 /* ОТКРЫТИЕ СТРАНИЦЫ ПО АДРЕСУ */
 
 const hash = location.hash.replace("#", "");
