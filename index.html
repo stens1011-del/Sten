@@ -1317,6 +1317,29 @@ p { line-height:1.85; }
   }
 }
 
+
+/* STEN.EXE PRODUCT */
+.sten-exe-card img { object-fit:contain; object-position:center; background:#171416; }
+.sten-exe-price { display:inline-flex; align-items:center; justify-content:center; gap:9px; }
+.sten-exe-modal-panel { grid-template-columns:minmax(180px,.8fr) minmax(0,1.4fr); align-items:center; }
+.sten-exe-modal-cover { width:100%; max-height:430px; object-fit:contain; background:transparent; box-shadow:none; }
+.sten-exe-modal-price { display:inline-flex; align-items:center; gap:10px; margin:0 0 22px; padding:9px 13px; color:#f1d6b3; background:rgba(169,54,59,.2); border:1px solid rgba(196,154,107,.45); font-size:15px; }
+.sten-exe-modal-price del { color:#b0a6a0; font-size:14px; }
+.sten-exe-modal-price strong { color:#ffe0b0; font-size:21px; }
+@media(max-width:700px) {
+  .sten-exe-modal { padding:10px; align-items:flex-start; overflow-y:auto; }
+  .sten-exe-modal-panel {
+    display:flex; flex-direction:column; align-items:stretch; gap:14px;
+    width:100%; max-height:none; overflow:visible; padding:14px 10px 22px;
+    background:transparent; border:0; box-shadow:none;
+  }
+  .sten-exe-modal-cover { display:block; width:auto; height:auto; max-width:76%; max-height:32vh; margin:0 auto; object-fit:contain; }
+  .sten-exe-modal-panel .book-modal-copy { padding:0 5px; }
+  .sten-exe-modal-panel .book-modal-copy h2 { margin-right:38px; font-size:30px; }
+  .sten-exe-modal-panel .book-modal-copy p { font-size:14px; line-height:1.7; }
+  .sten-exe-modal-panel .book-modal-close { top:8px; right:8px; }
+}
+
 </style>
 </head>
 
@@ -2145,6 +2168,12 @@ rel="noopener noreferrer">
         <span class="shop-book-subtitle">Личная история · За кадром музыки</span>
         <span class="shop-book-status"><span class="shop-old-price">499 ₽</span><span class="shop-new-price">349 ₽</span></span>
       </button>
+      <button class="shop-book-card sten-exe-card" id="openStenExe" type="button" aria-haspopup="dialog" aria-controls="stenExeModal">
+        <img src="assets/gallery/sten.png" alt="Логотип приложения STEN.exe" loading="lazy">
+        <span class="shop-book-title">STEN.exe</span>
+        <span class="shop-book-subtitle">Фирменное приложение STEN</span>
+        <span class="shop-book-status sten-exe-price"><span class="shop-old-price">24 ₽</span><span class="shop-new-price">14 ₽</span></span>
+      </button>
       <button class="shop-book-card" id="openDarkAlbum" type="button" aria-haspopup="dialog" aria-controls="darkAlbumModal">
         <img src="https://stens1011-del.github.io/dark_Albom/cover2.png" alt="Обложка альбома «Мрачно-Сказочный мир»" loading="lazy">
         <span class="shop-book-title">STEN — Мрачно-Сказочный мир</span>
@@ -2196,6 +2225,24 @@ rel="noopener noreferrer">
 </div>
 
 <!-- ОКНО МУЗЫКАЛЬНОГО АЛЬБОМА -->
+<!-- ОКНО ТОВАРА STEN.EXE -->
+<div class="book-modal sten-exe-modal" id="stenExeModal" hidden role="dialog" aria-modal="true" aria-labelledby="stenExeModalTitle">
+  <article class="book-modal-panel sten-exe-modal-panel">
+    <button class="book-modal-close" id="stenExeModalClose" type="button" aria-label="Закрыть">×</button>
+    <img class="book-modal-cover sten-exe-modal-cover" src="assets/gallery/sten.png" alt="Логотип приложения STEN.exe">
+    <div class="book-modal-copy">
+      <div class="book-modal-kicker">Цифровой продукт · STEN</div>
+      <h2 id="stenExeModalTitle">STEN.exe</h2>
+      <div class="book-modal-author">Официальное приложение STEN для Windows</div>
+      <div class="sten-exe-modal-price"><del>24 ₽</del><strong>14 ₽</strong></div>
+      <h3>О приложении</h3>
+      <p>STEN.exe — отдельное приложение для Windows, созданное для удобного доступа к миру STEN. Открывайте официальный сайт в собственном окне приложения — без вкладок, адресной строки и необходимости запускать браузер вручную.</p>
+      <p>Приложение загружает актуальную онлайн-версию сайта STEN, поэтому новые материалы и обновления появляются без необходимости скачивать сайт заново. Для работы требуется подключение к интернету.</p>
+      <p>Ссылка для покупки и получения приложения появится здесь позже.</p>
+    </div>
+  </article>
+</div>
+
 <div class="book-modal" id="darkAlbumModal" hidden role="dialog" aria-modal="true" aria-labelledby="darkAlbumModalTitle">
   <article class="book-modal-panel">
     <button class="book-modal-close" id="darkAlbumModalClose" type="button" aria-label="Закрыть">×</button>
@@ -2373,6 +2420,28 @@ document.getElementById("openArtistVideo")?.addEventListener("click", openArtist
 document.getElementById("artistVideoModalClose")?.addEventListener("click", closeArtistVideoModal);
 artistVideoModal?.addEventListener("click", event => {
   if (event.target === artistVideoModal) closeArtistVideoModal();
+});
+
+const stenExeModal = document.getElementById("stenExeModal");
+const closeStenExeModal = () => {
+  if (stenExeModal) {
+    stenExeModal.classList.remove("open");
+    stenExeModal.hidden = true;
+    document.body.style.overflow = "";
+  }
+};
+const openStenExeModal = () => {
+  if (stenExeModal) {
+    stenExeModal.hidden = false;
+    stenExeModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("stenExeModalClose")?.focus();
+  }
+};
+document.getElementById("openStenExe")?.addEventListener("click", openStenExeModal);
+document.getElementById("stenExeModalClose")?.addEventListener("click", closeStenExeModal);
+stenExeModal?.addEventListener("click", event => {
+  if (event.target === stenExeModal) closeStenExeModal();
 });
 
 const darkAlbumModal = document.getElementById("darkAlbumModal");
