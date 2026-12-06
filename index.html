@@ -162,6 +162,15 @@ button { font:inherit; }
   .shop-book-card img { height:auto; max-height:420px; aspect-ratio:3/4; object-fit:cover; }
   .shop-book-title { font-size:20px; }
 }
+/* Электронный календарь: обрезанная вытянутая карточка и полное фото в окне товара */
+.calendar-product-card img { height:310px; object-fit:cover; object-position:center; }
+.calendar-modal-cover { object-fit:contain; object-position:center; width:100%; max-height:570px; background:#120f10; }
+@media(max-width:700px) {
+  .calendar-modal-cover { max-height:230px; }
+}
+@media(max-width:430px) {
+  .calendar-modal-cover { width:auto; height:220px; max-width:100%; object-fit:contain; }
+}
 /* Иконка STEN.exe заполняет всю область изображения в каталоге */
 .sten-exe-card img { object-fit:cover; object-position:center 30%; }
 .book-modal {
@@ -2158,6 +2167,12 @@ rel="noopener noreferrer">
     </div>
     <div class="shop-opening-promo" role="note">🎉 Акция в честь открытия! <span>до 03.03.2027</span></div>
     <div class="shop-grid">
+      <button class="shop-book-card calendar-product-card" id="openSignedCalendar" type="button" aria-haspopup="dialog" aria-controls="signedCalendarModal">
+        <img src="assets/gallery/poll.png" alt="Электронный календарь STEN с автографом на 2027 год" loading="lazy">
+        <span class="shop-book-title">Календарь с автографом</span>
+        <span class="shop-book-subtitle">Электронный календарь · 2027</span>
+        <span class="shop-book-status"><span class="shop-old-price">49 ₽</span><span class="shop-new-price">24 ₽</span></span>
+      </button>
       <button class="shop-book-card" id="openKinoBook" type="button" aria-haspopup="dialog" aria-controls="bookModal">
         <img src="assets/gallery/kino.jpeg" alt="Обложка книги «Киногерой»" loading="lazy">
         <span class="shop-book-title">Sten Книга — Киногерой</span>
@@ -2187,6 +2202,22 @@ rel="noopener noreferrer">
 </section>
 
 </main>
+
+<!-- ОКНО ЭЛЕКТРОННОГО КАЛЕНДАРЯ -->
+<div class="book-modal" id="signedCalendarModal" hidden role="dialog" aria-modal="true" aria-labelledby="signedCalendarTitle">
+  <article class="book-modal-panel">
+    <button class="book-modal-close" id="signedCalendarModalClose" type="button" aria-label="Закрыть">×</button>
+    <img class="book-modal-cover calendar-modal-cover" src="assets/gallery/poll.png" alt="Электронный календарь STEN с автографом на 2027 год">
+    <div class="book-modal-copy">
+      <div class="book-modal-kicker">Эксклюзив · Магазин STEN</div>
+      <h2 id="signedCalendarTitle">Календарь с автографом</h2>
+      <div class="book-modal-author">STEN · 2027</div>
+      <div class="book-release-status"><span class="book-price-old">49 ₽</span><span class="book-price-new">24 ₽</span></div>
+      <h3>О товаре</h3>
+      <p>Электронный календарь с автографом исполнителя на 2027 год. Удобный календарь для компьютера и телефона: отмечайте важные даты, записывайте события и сохраняйте свои планы на весь год.</p>
+    </div>
+  </article>
+</div>
 
 <!-- ОКНО КНИГИ «КИНОГЕРОЙ» -->
 <div class="book-modal" id="bookModal" hidden role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
@@ -2402,6 +2433,28 @@ const closeBookModal = () => {
 document.getElementById("bookModalClose")?.addEventListener("click", closeBookModal);
 document.getElementById("openKinoBook")?.addEventListener("click", openBookModal);
 
+const signedCalendarModal = document.getElementById("signedCalendarModal");
+const closeSignedCalendarModal = () => {
+  if (signedCalendarModal) {
+    signedCalendarModal.classList.remove("open");
+    signedCalendarModal.hidden = true;
+    document.body.style.overflow = "";
+  }
+};
+const openSignedCalendarModal = () => {
+  if (signedCalendarModal) {
+    signedCalendarModal.hidden = false;
+    signedCalendarModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("signedCalendarModalClose")?.focus();
+  }
+};
+document.getElementById("openSignedCalendar")?.addEventListener("click", openSignedCalendarModal);
+document.getElementById("signedCalendarModalClose")?.addEventListener("click", closeSignedCalendarModal);
+signedCalendarModal?.addEventListener("click", event => {
+  if (event.target === signedCalendarModal) closeSignedCalendarModal();
+});
+
 const artistVideoModal = document.getElementById("artistVideoModal");
 const closeArtistVideoModal = () => {
   if (artistVideoModal) {
@@ -2472,7 +2525,7 @@ bookModal?.addEventListener("click", event => {
   if (event.target === bookModal) closeBookModal();
 });
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeBookModal();
+  if (event.key === "Escape") { closeBookModal(); closeSignedCalendarModal(); }
 });
 
 document.querySelectorAll(".navlinks a").forEach(a => {
