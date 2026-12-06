@@ -2351,6 +2351,55 @@ target="_blank" rel="noopener">
 
 
 <script>
+/* НЕЗАВИСИМОЕ ОТКРЫТИЕ ОКОН ТОВАРОВ */
+(() => {
+  const pairs = {
+    openKinoBook: ["bookModal", "bookModalClose"],
+    openSignedCalendar: ["signedCalendarModal", "signedCalendarModalClose"],
+    openArtistVideo: ["artistVideoModal", "artistVideoModalClose"],
+    openStenExe: ["stenExeModal", "stenExeModalClose"],
+    openDarkAlbum: ["darkAlbumModal", "darkAlbumModalClose"]
+  };
+  const closeModal = modal => {
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  };
+  const openModal = (id, closeId) => {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    document.querySelectorAll(".book-modal.open").forEach(closeModal);
+    modal.hidden = false;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById(closeId)?.focus();
+  };
+  document.addEventListener("click", event => {
+    const trigger = event.target.closest("button[id]");
+    if (trigger && pairs[trigger.id]) {
+      event.preventDefault();
+      const [modalId, closeId] = pairs[trigger.id];
+      openModal(modalId, closeId);
+      return;
+    }
+    const close = event.target.closest(".book-modal-close");
+    if (close) {
+      closeModal(close.closest(".book-modal"));
+      return;
+    }
+    const backdrop = event.target.closest(".book-modal");
+    if (backdrop && event.target === backdrop) closeModal(backdrop);
+  }, true);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      document.querySelectorAll(".book-modal.open").forEach(closeModal);
+    }
+  });
+})();
+</script>
+
+<script>
 
 /* СПИСОК СТРАНИЦ */
 
