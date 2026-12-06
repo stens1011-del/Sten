@@ -1131,13 +1131,7 @@ p { line-height:1.85; }
     linear-gradient(145deg,rgba(49,25,29,.98),rgba(20,15,20,.98));
   box-shadow:0 20px 70px rgba(0,0,0,.65),0 0 45px rgba(193,104,48,.25);
 }
-.stream-popup-card { width:min(1100px,100%); padding:18px; }
-.stream-popup-image { display:block; width:100%; height:auto; max-height:78vh; object-fit:contain; object-position:center; border:1px solid rgba(196,154,107,.65); box-shadow:0 10px 32px rgba(0,0,0,.5); }
-.stream-popup-card .album-popup-actions { margin-top:14px; }
-@media(max-width:650px) {
-  .stream-popup-card { padding:12px; }
-  .stream-popup-image { max-height:72vh; }
-}
+
 .album-popup-card:before,
 .album-popup-card:after {
   content:"✦";
@@ -1443,17 +1437,6 @@ target="_blank" rel="noopener">
 </a>
 
 </div>
-</div>
-
-<div class="album-popup stream-popup" id="streamPopup" role="dialog" aria-modal="true" aria-labelledby="streamPopupTitle">
-  <div class="album-popup-card stream-popup-card">
-    <button class="album-popup-close" id="streamPopupClose" type="button" aria-label="Закрыть">×</button>
-    <img class="stream-popup-image" src="assets/gallery/strim.png" alt="Афиша возвращения STEN к стримам">
-    <div class="album-popup-actions">
-      <a class="btn primary" id="streamPopupOpen" href="https://tiktok.com/@sten.steni5?_r=1&_t=ZS-9C0P7vvXOnY" target="_blank" rel="noopener">Открыть TikTok ↗</a>
-      <button class="btn album-popup-later" id="streamPopupLater" type="button">Позже</button>
-    </div>
-  </div>
 </div>
 
 <div class="album-popup" id="albumPopup" role="dialog" aria-modal="true" aria-labelledby="albumPopupTitle">
@@ -2487,39 +2470,19 @@ function showPage(id) {
 }
 
 
-/* ПОСЛЕДОВАТЕЛЬНЫЕ ОКНА: СНАЧАЛА АНОНС СТРИМА, ЗАТЕМ АЛЬБОМА */
-const streamPopup = document.getElementById("streamPopup");
+/* ВСПЛЫВАЮЩЕЕ ОКНО АЛЬБОМА */
 const albumPopup = document.getElementById("albumPopup");
-let streamPopupFinished = false;
-const showAlbumPopup = () => {
-  if (streamPopupFinished && albumPopup) window.setTimeout(() => albumPopup.classList.add("open"), 220);
-};
-const closeStreamPopup = () => {
-  if (!streamPopup || streamPopupFinished) return;
-  streamPopup.classList.remove("open");
-  streamPopupFinished = true;
-  showAlbumPopup();
-};
 const closeAlbumPopup = () => albumPopup && albumPopup.classList.remove("open");
-document.getElementById("streamPopupClose")?.addEventListener("click", closeStreamPopup);
-document.getElementById("streamPopupLater")?.addEventListener("click", closeStreamPopup);
-document.getElementById("streamPopupOpen")?.addEventListener("click", closeStreamPopup);
-streamPopup?.addEventListener("click", event => {
-  if (event.target === streamPopup) closeStreamPopup();
-});
 document.getElementById("albumPopupClose")?.addEventListener("click", closeAlbumPopup);
 document.getElementById("albumPopupLater")?.addEventListener("click", closeAlbumPopup);
 albumPopup?.addEventListener("click", event => {
   if (event.target === albumPopup) closeAlbumPopup();
 });
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    if (streamPopup?.classList.contains("open")) closeStreamPopup();
-    else closeAlbumPopup();
-  }
+  if (event.key === "Escape") closeAlbumPopup();
 });
 if (location.hash === "" || location.hash === "#home") {
-  window.setTimeout(() => streamPopup?.classList.add("open"), 650);
+  window.setTimeout(() => albumPopup?.classList.add("open"), 650);
 }
 
 /* НАВИГАЦИЯ */
