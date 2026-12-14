@@ -472,6 +472,107 @@ p { line-height:1.85; }
   border-color:#fff;
 }
 
+/* КАРТОЧКА МУЗЫКАНТА */
+.musician-entry-btn {
+  color:#fff0e8;
+  background:linear-gradient(135deg,#8f2028,#4b1019);
+  border:1px solid #c14a50;
+  box-shadow:0 0 18px rgba(169,35,48,.28), inset 0 0 14px rgba(255,255,255,.04);
+  text-shadow:0 1px 5px #24070b;
+}
+.musician-entry-btn:hover {
+  color:#fff;
+  background:linear-gradient(135deg,#b52e39,#68131d);
+  border-color:#ed777b;
+  box-shadow:0 0 26px rgba(190,42,55,.48);
+}
+.musician-section {
+  min-height:calc(100vh - 90px);
+  background:
+    radial-gradient(ellipse at 18% 12%,rgba(112,20,37,.22),transparent 40%),
+    radial-gradient(ellipse at 85% 85%,rgba(75,12,24,.2),transparent 42%),
+    #100d10;
+}
+.musician-card {
+  display:grid;
+  grid-template-columns:minmax(240px,.85fr) minmax(0,1.15fr);
+  gap:34px;
+  padding:clamp(20px,4vw,38px);
+  background:linear-gradient(145deg,rgba(42,25,30,.97),rgba(17,14,17,.98));
+  border:1px solid #67323a;
+  border-bottom:4px solid #a32632;
+  box-shadow:0 20px 60px rgba(0,0,0,.42),0 0 34px rgba(126,19,36,.12);
+}
+.musician-art { min-width:0; align-self:start; }
+.musician-art img {
+  display:block;
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  border:1px solid #77414a;
+  box-shadow:0 14px 35px rgba(0,0,0,.5),0 0 24px rgba(164,34,48,.15);
+}
+.musician-art-caption {
+  margin-top:12px;
+  color:#c77a7d;
+  font:11px var(--serif);
+  letter-spacing:2px;
+  text-align:center;
+}
+.musician-story { min-width:0; }
+.musician-eyebrow,.musician-player-kicker {
+  color:#d36b68;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.musician-story h3 {
+  margin:12px 0 20px;
+  color:#f2e5df;
+  font:normal clamp(27px,4vw,39px)/1.12 var(--serif);
+}
+.musician-story p {
+  color:#c9b9b5;
+  font:15px/1.9 var(--serif);
+}
+.musician-player {
+  margin:26px 0 24px;
+  padding:20px;
+  background:linear-gradient(120deg,rgba(105,23,34,.3),rgba(22,17,20,.85));
+  border:1px solid #63313a;
+  border-left:3px solid #b12d39;
+}
+.musician-player-heading {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:15px;
+}
+.musician-player-heading strong {
+  color:#f3e5dc;
+  font:22px var(--serif);
+}
+.musician-player audio {
+  display:block;
+  width:100%;
+  min-width:0;
+  accent-color:#a9363b;
+}
+.musician-back-btn {
+  background:#751d28;
+  border-color:#a9363b;
+}
+@media(max-width:700px) {
+  .musician-section { min-height:calc(100vh - 68px); }
+  .musician-card { grid-template-columns:1fr; gap:24px; padding:18px; }
+  .musician-art { width:min(100%,390px); margin:0 auto; }
+  .musician-art img { aspect-ratio:1; }
+  .musician-story p { font-size:14px; }
+  .musician-player { padding:16px; }
+  .musician-player-heading strong { font-size:19px; }
+}
+
 /* HOME INTRO */
 
 .intro { background:#151416; }
@@ -1446,6 +1547,11 @@ target="_blank" rel="noopener">
 ВКонтакте ↗
 </a>
 
+<a class="btn musician-entry-btn" href="#musician"
+onclick="showPage('musician');return false;">
+Карточка музыканта
+</a>
+
 </div>
 </div>
 
@@ -1510,6 +1616,48 @@ STEN — музыкальное имя Александра Калачикова
 </div>
 
 
+</section>
+
+
+<!-- КАРТОЧКА МУЗЫКАНТА -->
+<section id="musician" class="page fade-in">
+  <div class="musician-section">
+    <div class="container section">
+      <div class="section-heading">
+        <div class="kicker">Особая история · STEN, RIVEN</div>
+        <h2>Готическая барабанщица</h2>
+        <p class="lead">Персонаж из мрачно-сказочной вселенной, где музыка пробуждает древние легенды.</p>
+      </div>
+
+      <article class="musician-card">
+        <div class="musician-art">
+          <img src="./assets/gallery/bar.png" alt="Обложка трека «Барабанщица»" loading="lazy">
+          <div class="musician-art-caption">STEN, RIVEN · БАРАБАНЩИЦА</div>
+        </div>
+
+        <div class="musician-story">
+          <div class="musician-eyebrow">Легенда тёмных сказок</div>
+          <h3>Та, чьи барабаны слышны сквозь миры</h3>
+          <p>В сказаниях разных народов есть герои, которых не встретишь при свете дня. Среди них — загадочная барабанщица, чья мелодия проходит сквозь заколдованные леса, старинные замки и забытые королевства.</p>
+          <p>Её ритм словно пробуждает древние истории: в одном мире он зовёт путников в дорогу, в другом — предупреждает о приближении тьмы. Никто не знает, откуда она пришла и кому принадлежит её музыка. Но каждый, кто однажды услышал барабаны, уже не забывает эту встречу.</p>
+          <p>Это история о готической героине сказочных народов — таинственной, сильной и свободной. Её образ соединяет мрачную атмосферу легенд, магию старых преданий и энергию музыки.</p>
+
+          <div class="musician-player">
+            <div class="musician-player-heading">
+              <span class="musician-player-kicker">Слушать трек</span>
+              <strong>STEN, RIVEN — Барабанщица</strong>
+            </div>
+            <audio controls preload="metadata">
+              <source src="./assets/gallery/Барабанщица.mp3" type="audio/mpeg">
+              Ваш браузер не поддерживает воспроизведение аудио.
+            </audio>
+          </div>
+
+          <a class="btn musician-back-btn" href="#home" onclick="showPage('home');return false;">← На главную</a>
+        </div>
+      </article>
+    </div>
+  </div>
 </section>
 
 
@@ -2438,6 +2586,7 @@ target="_blank" rel="noopener">
 
 const pages = [
   "home",
+  "musician",
   "news",
   "about",
   "music",
