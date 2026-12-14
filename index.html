@@ -537,7 +537,8 @@ p { line-height:1.85; }
   font:15px/1.9 var(--serif);
 }
 .musician-player {
-  margin:26px 0 24px;
+  width:min(100%,560px);
+  margin:26px auto 24px;
   padding:20px;
   background:linear-gradient(120deg,rgba(105,23,34,.3),rgba(22,17,20,.85));
   border:1px solid #63313a;
@@ -1658,16 +1659,16 @@ STEN — музыкальное имя Александра Калачикова
           <p>Её барабаны звучат на праздниках эльфийских лесов, разносятся эхом по подземным залам гномов и предупреждают жителей зачарованных болот о приближении опасности. Говорят, каждый народ слышит в её ритме свою историю: одни — зов домой, другие — боевой призыв, третьи — древнее заклинание, способное разбудить магию.</p>
           <p>Никто не знает, сколько ей лет и откуда она пришла. В чёрном готическом наряде, среди алых отблесков и серебряных теней, она остаётся свободной странницей и хранительницей ритма сказочных миров. Её музыка объединяет тех, кого разделяют границы, старые споры и разные языки.</p>
 
-          <div class="musician-player">
-            <audio controls preload="metadata">
-              <source src="./assets/gallery/Барабанщица.mp3" type="audio/mpeg">
-              Ваш браузер не поддерживает воспроизведение аудио.
-            </audio>
-          </div>
-
           <a class="btn musician-back-btn" href="#home" onclick="showPage('home');return false;">← На главную</a>
         </div>
       </article>
+
+      <div class="musician-player">
+        <audio controls preload="metadata">
+          <source src="./assets/gallery/Барабанщица.mp3" type="audio/mpeg">
+          Ваш браузер не поддерживает воспроизведение аудио.
+        </audio>
+      </div>
     </div>
   </div>
 </section>
