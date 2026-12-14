@@ -570,8 +570,9 @@ p { line-height:1.85; }
 }
 .musician-player audio {
   display:block;
-  width:100%;
+  width:min(100%,520px);
   min-width:0;
+  margin:0 auto;
   accent-color:#a9363b;
 }
 .musician-back-btn {
@@ -1658,13 +1659,6 @@ STEN — музыкальное имя Александра Калачикова
           <p>Никто не знает, сколько ей лет и откуда она пришла. В чёрном готическом наряде, среди алых отблесков и серебряных теней, она остаётся свободной странницей и хранительницей ритма сказочных миров. Её музыка объединяет тех, кого разделяют границы, старые споры и разные языки.</p>
 
           <div class="musician-player">
-            <div class="musician-player-heading">
-              <img class="musician-player-cover" src="./assets/gallery/bar.png" alt="Обложка трека «Барабанщица»" loading="lazy">
-              <div class="musician-player-title">
-                <span class="musician-player-kicker">Слушать трек</span>
-                <strong>STEN, RIVEN — Барабанщица</strong>
-              </div>
-            </div>
             <audio controls preload="metadata">
               <source src="./assets/gallery/Барабанщица.mp3" type="audio/mpeg">
               Ваш браузер не поддерживает воспроизведение аудио.
