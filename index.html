@@ -579,9 +579,60 @@ p { line-height:1.85; }
   accent-color:#a9363b;
 }
 .musician-back-btn {
+  display:block;
+  width:max-content;
+  margin:20px auto 0;
   background:#751d28;
   border-color:#a9363b;
 }
+.musician-about-open {
+  margin-top:12px;
+  background:transparent;
+  border-color:#a9363b;
+  color:#f0d9d3;
+}
+.musician-about-popup {
+  position:fixed;
+  inset:0;
+  z-index:2000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(5,4,6,.82);
+  backdrop-filter:blur(5px);
+}
+.musician-about-popup.open { display:flex; }
+.musician-about-panel {
+  position:relative;
+  width:min(100%,560px);
+  padding:clamp(24px,5vw,38px);
+  background:linear-gradient(145deg,#2a191e,#100d10);
+  border:1px solid #85404a;
+  border-left:4px solid #b12d39;
+  box-shadow:0 24px 80px rgba(0,0,0,.65);
+  color:#e8d8d2;
+}
+.musician-about-panel h3 {
+  margin:12px 30px 18px 0;
+  color:#f2e5df;
+  font:normal clamp(24px,4vw,32px)/1.2 var(--serif);
+}
+.musician-about-panel p {
+  color:#c9b9b5;
+  font:15px/1.8 var(--serif);
+}
+.musician-about-close {
+  position:absolute;
+  top:10px;
+  right:14px;
+  border:0;
+  background:none;
+  color:#f2e5df;
+  font-size:30px;
+  cursor:pointer;
+}
+.musician-about-done { margin-top:12px; background:#751d28; border-color:#a9363b; }
 @media(max-width:700px) {
   .musician-section { min-height:calc(100vh - 68px); }
   .musician-card { grid-template-columns:1fr; gap:24px; padding:18px; }
@@ -1646,6 +1697,7 @@ STEN — музыкальное имя Александра Калачикова
         <div class="kicker">Особая история · STEN, RIVEN</div>
         <h2>Готическая барабанщица</h2>
         <p class="lead">Персонаж из мрачно-сказочной вселенной, где музыка пробуждает древние легенды.</p>
+        <button class="btn musician-about-open" type="button" onclick="document.getElementById('musicianAboutPopup').classList.add('open')">Как понять творчество STEN?</button>
       </div>
 
       <article class="musician-card">
@@ -1661,7 +1713,6 @@ STEN — музыкальное имя Александра Калачикова
           <p>Её барабаны звучат на праздниках эльфийских лесов, разносятся эхом по подземным залам гномов и предупреждают жителей зачарованных болот о приближении опасности. Говорят, каждый народ слышит в её ритме свою историю: одни — зов домой, другие — боевой призыв, третьи — древнее заклинание, способное разбудить магию.</p>
           <p>Никто не знает, сколько ей лет и откуда она пришла. В чёрном готическом наряде, среди алых отблесков и серебряных теней, она остаётся свободной странницей и хранительницей ритма сказочных миров. Её музыка объединяет тех, кого разделяют границы, старые споры и разные языки.</p>
 
-          <a class="btn musician-back-btn" href="#home" onclick="showPage('home');return false;">← На главную</a>
         </div>
           <div class="musician-player">
         <audio controls preload="metadata">
@@ -1669,10 +1720,22 @@ STEN — музыкальное имя Александра Калачикова
           Ваш браузер не поддерживает воспроизведение аудио.
         </audio>
       </div>
+        <a class="btn musician-back-btn" href="#home" onclick="showPage('home');return false;">← На главную</a>
       </article>
     </div>
   </div>
 </section>
+
+<div class="musician-about-popup" id="musicianAboutPopup" role="dialog" aria-modal="true" aria-labelledby="musicianAboutTitle" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="musician-about-panel">
+    <button class="musician-about-close" type="button" aria-label="Закрыть" onclick="document.getElementById('musicianAboutPopup').classList.remove('open')">×</button>
+    <div class="musician-eyebrow">Путеводитель по творчеству</div>
+    <h3 id="musicianAboutTitle">Музыка, которую лучше почувствовать</h3>
+    <p>Чтобы понять творчество исполнителя STEN, достаточно познакомиться с этой историей и послушать трек «Барабанщица». Прочитайте легенду, а затем включите композицию — в ней ритм становится голосом персонажа, а музыка помогает почувствовать атмосферу созданного мира.</p>
+    <p>Не ищите единственно правильного толкования: прислушайтесь к настроению, образам и собственным эмоциям. Именно так начинается знакомство с творчеством STEN.</p>
+    <button class="btn musician-about-done" type="button" onclick="document.getElementById('musicianAboutPopup').classList.remove('open')">Понятно</button>
+  </div>
+</div>
 
 
 <!-- НОВОСТИ ПРОЕКТА -->
