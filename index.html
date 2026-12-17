@@ -1624,6 +1624,38 @@ p { line-height:1.85; }
   .sten-exe-modal-panel .book-modal-close { top:8px; right:8px; }
 }
 
+
+/* NEWS ALBUM CTA — styled as a prominent site button */
+.news-album-action { margin-top:22px; }
+.news-album-link {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:50px;
+  padding:14px 22px;
+  color:#fff1df !important;
+  background:linear-gradient(135deg,#9d3037 0%,#641b27 100%) !important;
+  border:1px solid #d5a16e !important;
+  box-shadow:inset 0 1px 0 rgba(255,235,205,.16),0 7px 22px rgba(0,0,0,.3),0 0 20px rgba(169,54,59,.18);
+  font:700 11px/1.35 Arial,Helvetica,sans-serif !important;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  text-decoration:none !important;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.news-album-link span { color:#f2c88f; font-size:16px; }
+.news-album-link:hover {
+  color:#241716 !important;
+  background:linear-gradient(135deg,#e7bd86 0%,#bd8658 100%) !important;
+  border-color:#f1d2a8 !important;
+  box-shadow:0 9px 28px rgba(0,0,0,.35),0 0 25px rgba(215,170,119,.2);
+  transform:translateY(-2px);
+}
+@media(max-width:650px) {
+  .news-album-link { width:100%; padding:14px 15px; text-align:center; font-size:10px !important; }
+}
+
 </style>
 </head>
 
@@ -1838,7 +1870,7 @@ STEN — музыкальное имя Александра Калачикова
 <p>🔮 Пока это предварительный просмотр будущего раздела — аудиозаписи ещё будут добавлены отдельно. Но уже сейчас можно рассмотреть обложки и познакомиться с оформлением музыкальных глав.</p>
 <p>🚪 Заходите на сайт альбома, открывайте врата и заглядывайте в трек-лист!</p>
 <p>❤️ Спасибо, что следите за обновлениями и поддерживаете STEN. Впереди ещё много интересного! 🥀</p>
-<p><a class="btn primary news-album-link" href="https://stens1011-del.github.io/dark_Albom/#tracks" target="_blank" rel="noopener">🎵 Открыть трек-лист альбома</a></p>
+<div class="news-album-action"><a class="news-album-link" href="https://stens1011-del.github.io/dark_Albom/#tracks" target="_blank" rel="noopener">🎵 Открыть сайт альбома и посмотреть трек-лист <span aria-hidden="true">↗</span></a></div>
 </article>
 
 
