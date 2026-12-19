@@ -492,9 +492,9 @@ p { line-height:1.85; }
   letter-spacing:clamp(8px,1.8vw,18px);
   margin:0 0 30px;
   color:#f5ead9;
-  background:linear-gradient(110deg,#6f101b 0%,#d52b3c 18%,#ff9b91 34%,#9f1425 50%,#f04450 66%,#6f101b 82%,#d52b3c 100%);
-  background-size:300% 300%;
-  background-position:0% 50%;
+  background:linear-gradient(0deg,#6f101b 0%,#d52b3c 18%,#ff9b91 34%,#9f1425 50%,#f04450 66%,#6f101b 82%,#d52b3c 100%);
+  background-size:100% 300%;
+  background-position:50% 100%;
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
@@ -503,9 +503,9 @@ p { line-height:1.85; }
   animation:stenHeroRedShimmer 4s ease-in-out infinite;
 }
 @keyframes stenHeroRedShimmer {
-  0% { background-position:0% 50%; }
-  50% { background-position:100% 50%; }
-  100% { background-position:0% 50%; }
+  0% { background-position:50% 100%; }
+  50% { background-position:50% 0%; }
+  100% { background-position:50% 100%; }
 }
 @media(prefers-reduced-motion:reduce) {
   .hero h1 { animation:none; background-position:50% 50%; }
