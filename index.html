@@ -4125,3 +4125,24 @@ if (pages.includes(hash)) {
 
 </body>
 </html>
+
+
+/* Рамка всплывающего окна охватывает весь текст, прокрутка — у фона */
+.album-popup {
+  align-items:flex-start;
+  overflow-y:auto;
+}
+.album-popup-card {
+  height:auto;
+  max-height:none;
+  overflow:visible;
+  box-sizing:border-box;
+  margin:auto;
+}
+@media(max-width:650px) {
+  .album-popup-card {
+    height:auto;
+    max-height:none;
+    overflow:visible;
+  }
+}
