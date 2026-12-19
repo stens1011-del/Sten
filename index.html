@@ -1769,6 +1769,29 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
   box-shadow:none !important;
 }
 
+
+/* Единый выразительный стиль ценников во всех товарных окнах */
+.book-modal .book-release-status,
+.book-modal .book-release-status:hover,
+.book-modal .book-release-status:focus,
+.book-modal .sten-exe-modal-price,
+.book-modal .sten-exe-modal-price:hover,
+.book-modal .sten-exe-modal-price:focus {
+  color:#f1d6b3 !important;
+  background:linear-gradient(145deg,#30211f,#1d1718) !important;
+  border:1px solid #9a7658 !important;
+  box-shadow:inset 0 1px 0 rgba(255,230,195,.08),0 5px 16px rgba(0,0,0,.28) !important;
+  text-shadow:none !important;
+}
+.book-modal .book-release-status .book-price-new,
+.book-modal .sten-exe-modal-price strong {
+  color:#ffe0b0 !important;
+}
+.book-modal .book-release-status .book-price-old,
+.book-modal .sten-exe-modal-price del {
+  color:#b0a6a0 !important;
+}
+
 </style>
 </head>
 
