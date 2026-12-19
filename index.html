@@ -4507,3 +4507,32 @@ if (pages.includes(hash)) {
 </body>
 </html>
 
+
+
+/* MOBILE: приглушённые кнопки в тон настольной версии, без излишне яркого красного */
+@media(max-width:650px) {
+  button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-card):not(.book-modal-close):not(.musician-about-close):not(.gallery-lightbox button),
+  .interview-buy-link,
+  .donate-button,
+  .news-album-link,
+  .book-litres-link,
+  .musician-back-btn,
+  .musician-about-open,
+  .musician-about-done {
+    color:#eee0d5 !important;
+    background:linear-gradient(135deg,#593039,#302126) !important;
+    border-color:#79505a !important;
+    box-shadow:0 3px 12px rgba(0,0,0,.24),inset 0 0 12px rgba(255,255,255,.025) !important;
+    text-shadow:0 1px 4px rgba(0,0,0,.45) !important;
+  }
+  button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-card):not(.book-modal-close):not(.musician-about-close):not(.gallery-lightbox button):hover,
+  .interview-buy-link:hover,
+  .donate-button:hover,
+  .news-album-link:hover,
+  .book-litres-link:hover {
+    color:#fff0e8 !important;
+    background:linear-gradient(135deg,#70404a,#422832) !important;
+    border-color:#a66b70 !important;
+    box-shadow:0 4px 15px rgba(0,0,0,.3) !important;
+  }
+}
