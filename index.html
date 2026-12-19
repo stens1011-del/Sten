@@ -337,6 +337,35 @@ button { font:inherit; }
   cursor:pointer;
 }
 
+/* ЕДИНОЕ ВЫРАВНИВАНИЕ ПУНКТОВ ГЛАВНОГО МЕНЮ */
+@media(min-width:651px) {
+  .navlinks {
+    align-items:center;
+  }
+  .navlinks > a,
+  .navlinks > .nav-more > .nav-more-btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    height:38px;
+    padding:0;
+    margin:0;
+    line-height:1;
+    vertical-align:middle;
+  }
+  .navlinks > .nav-more {
+    display:flex;
+    align-items:center;
+    height:38px;
+  }
+  .navlinks > .nav-more > .nav-more-btn {
+    font:12px var(--serif);
+  }
+  .navlinks > a {
+    white-space:nowrap;
+  }
+}
+
 /* COMMON */
 
 .page { display:none; }
