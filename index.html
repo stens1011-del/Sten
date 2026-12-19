@@ -2004,6 +2004,49 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
   }
 }
 
+
+/* Единое анимированное свечение для ценников внутри всех товарных окон */
+@keyframes stenAllPricePulse {
+  0%,100% {
+    border-color:#806448;
+    box-shadow:0 0 6px rgba(196,154,107,.16),inset 0 1px 0 rgba(255,230,195,.08);
+    filter:brightness(1);
+  }
+  50% {
+    border-color:#e0b985;
+    box-shadow:0 0 20px rgba(211,166,111,.48),0 0 34px rgba(196,154,107,.18),inset 0 1px 0 rgba(255,230,195,.2);
+    filter:brightness(1.12);
+  }
+}
+@keyframes stenAllPriceSweep {
+  from { background-position:0% 50%; }
+  to { background-position:200% 50%; }
+}
+#signedCalendarModal .book-release-status,
+#bookModal .book-release-status,
+#artistVideoModal .interview-buy-link,
+#stenExeModal .sten-exe-modal-price {
+  background-image:linear-gradient(110deg,#211719 0%,#382522 35%,#211719 58%,#382522 78%,#211719 100%) !important;
+  background-size:200% 100% !important;
+  border:1px solid #b18a62 !important;
+  animation:stenAllPricePulse 2.8s ease-in-out infinite,stenAllPriceSweep 5s linear infinite !important;
+  transition:transform .25s ease,filter .25s ease !important;
+}
+#signedCalendarModal .book-release-status:hover,
+#bookModal .book-release-status:hover,
+#artistVideoModal .interview-buy-link:hover,
+#stenExeModal .sten-exe-modal-price:hover {
+  transform:translateY(-2px);
+  filter:brightness(1.18);
+  box-shadow:0 0 23px rgba(211,166,111,.5) !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  #signedCalendarModal .book-release-status,
+  #bookModal .book-release-status,
+  #artistVideoModal .interview-buy-link,
+  #stenExeModal .sten-exe-modal-price { animation:none !important; }
+}
+
 </style>
 </head>
 
