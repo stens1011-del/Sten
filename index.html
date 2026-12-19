@@ -1865,6 +1865,57 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
   }
 }
 
+
+/* Единая анимация ценников для всех товаров и вариантов покупки */
+.shop-book-status,
+.book-modal .book-release-status,
+.book-modal .sten-exe-modal-price {
+  position:relative;
+  overflow:hidden;
+  color:#f1d6b3 !important;
+  background:linear-gradient(110deg,#211719 0%,#382522 35%,#211719 58%,#382522 78%,#211719 100%) !important;
+  background-size:200% 100% !important;
+  border:1px solid #a98763 !important;
+  animation:stenPriceGlow 2.8s ease-in-out infinite,stenPriceShimmer 5s linear infinite !important;
+  transition:transform .25s ease,filter .25s ease !important;
+  text-decoration:none;
+  text-transform:none !important;
+  letter-spacing:normal;
+}
+.shop-book-status:hover,
+.book-modal .book-release-status:hover,
+.book-modal .sten-exe-modal-price:hover {
+  transform:translateY(-2px);
+  filter:brightness(1.16);
+}
+.shop-book-status .shop-old-price,
+.book-modal .book-price-old,
+.book-modal .sten-exe-modal-price del {
+  color:#b0a6a0 !important;
+  text-decoration:line-through;
+}
+.shop-book-status .shop-new-price,
+.book-modal .book-price-new,
+.book-modal .sten-exe-modal-price strong {
+  color:#ffe0b0 !important;
+  font-weight:700;
+}
+/* Сохраняем исходные подписи обоих вариантов книги */
+#bookModal .book-price-options .book-price-caption {
+  display:block !important;
+  color:#d0c4bc !important;
+  font:12px/1.4 Arial,Helvetica,sans-serif !important;
+  text-transform:none !important;
+  letter-spacing:0 !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  .shop-book-status,
+  .book-modal .book-release-status,
+  .book-modal .sten-exe-modal-price {
+    animation:none !important;
+  }
+}
+
 </style>
 </head>
 
