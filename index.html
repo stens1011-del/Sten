@@ -1974,6 +1974,36 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
   #calendarModal .book-release-status { animation:none !important; }
 }
 
+
+/* Одинаковое золотистое свечение для ценников КАЖДОГО товара */
+.shop-book-status,
+.shop-book-alt-link,
+.book-modal .book-release-status,
+.book-modal .interview-buy-link,
+.book-modal .sten-exe-modal-price {
+  animation:stenPriceGlow 2.8s ease-in-out infinite,stenPriceShimmer 5s linear infinite !important;
+  background-size:200% 100% !important;
+  border-color:#b18a62 !important;
+  box-shadow:0 0 10px rgba(196,154,107,.2),inset 0 1px 0 rgba(255,230,195,.12) !important;
+}
+.shop-book-status:hover,
+.shop-book-alt-link:hover,
+.book-modal .book-release-status:hover,
+.book-modal .interview-buy-link:hover,
+.book-modal .sten-exe-modal-price:hover {
+  filter:brightness(1.16);
+  box-shadow:0 0 19px rgba(211,166,111,.42),inset 0 1px 0 rgba(255,230,195,.18) !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  .shop-book-status,
+  .shop-book-alt-link,
+  .book-modal .book-release-status,
+  .book-modal .interview-buy-link,
+  .book-modal .sten-exe-modal-price {
+    animation:none !important;
+  }
+}
+
 </style>
 </head>
 
