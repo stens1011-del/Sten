@@ -1726,6 +1726,27 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
   border-color:#ed777b !important;
   box-shadow:0 0 26px rgba(190,42,55,.42) !important;
 }
+
+/* Рамка всплывающего окна охватывает весь текст, прокрутка — у фона */
+.album-popup {
+  align-items:flex-start;
+  overflow-y:auto;
+}
+.album-popup-card {
+  height:auto;
+  max-height:none;
+  overflow:visible;
+  box-sizing:border-box;
+  margin:auto;
+}
+@media(max-width:650px) {
+  .album-popup-card {
+    height:auto;
+    max-height:none;
+    overflow:visible;
+  }
+}
+
 </style>
 </head>
 
@@ -4126,23 +4147,3 @@ if (pages.includes(hash)) {
 </body>
 </html>
 
-
-/* Рамка всплывающего окна охватывает весь текст, прокрутка — у фона */
-.album-popup {
-  align-items:flex-start;
-  overflow-y:auto;
-}
-.album-popup-card {
-  height:auto;
-  max-height:none;
-  overflow:visible;
-  box-sizing:border-box;
-  margin:auto;
-}
-@media(max-width:650px) {
-  .album-popup-card {
-    height:auto;
-    max-height:none;
-    overflow:visible;
-  }
-}
