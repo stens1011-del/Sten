@@ -337,6 +337,32 @@ button { font:inherit; }
   cursor:pointer;
 }
 
+/* ЦВЕТА ПУНКТОВ МЕНЮ В ТЁПЛОЙ БОРДОВО-ЗОЛОТОЙ ПАЛИТРЕ STEN */
+.navlinks > a,
+.nav-more-btn {
+  color:#e8d8c8;
+  text-shadow:0 1px 5px rgba(0,0,0,.38);
+}
+.navlinks > a[data-page="donate"],
+.navlinks > a[data-page="shop"],
+.navlinks > a.event-nav-link {
+  color:#d7aa77;
+}
+.navlinks > a:hover,
+.navlinks > a.active,
+.nav-more-btn:hover,
+.nav-more.open .nav-more-btn {
+  color:#f3d4aa;
+  border-color:#b94b43;
+  text-shadow:0 0 12px rgba(196,154,107,.28);
+}
+.nav-more-menu a {
+  color:#e8d8c8;
+}
+.nav-more-menu a:hover {
+  color:#f3d4aa;
+}
+
 /* ЕДИНОЕ ВЫРАВНИВАНИЕ ПУНКТОВ ГЛАВНОГО МЕНЮ */
 @media(min-width:651px) {
   .navlinks {
