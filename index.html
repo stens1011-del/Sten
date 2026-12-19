@@ -1694,6 +1694,34 @@ p { line-height:1.85; }
   .album-popup-actions .album-popup-later { width:100%; min-width:0; min-height:48px; }
 }
 
+
+/* ЕДИНЫЙ КРАСНЫЙ ГРАДИЕНТ ДЛЯ ВСЕХ КНОПОК И ССЫЛОК-ДЕЙСТВИЙ */
+button:not(.menu-btn):not(.book-modal-close):not(.musician-about-close):not(.gallery-lightbox button),
+.shop-book-alt-link,
+.interview-buy-link,
+.donate-button,
+.news-album-link,
+.book-litres-link,
+.musician-back-btn,
+.musician-about-open,
+.musician-about-done {
+  color:#fff0e8 !important;
+  background:linear-gradient(135deg,#8f2028,#4b1019) !important;
+  border:1px solid #c14a50 !important;
+  box-shadow:0 0 18px rgba(169,35,48,.22),inset 0 0 14px rgba(255,255,255,.04) !important;
+  text-shadow:0 1px 5px #24070b;
+}
+button:not(.menu-btn):not(.book-modal-close):not(.musician-about-close):not(.gallery-lightbox button):hover,
+.shop-book-alt-link:hover,
+.interview-buy-link:hover,
+.donate-button:hover,
+.news-album-link:hover,
+.book-litres-link:hover {
+  color:#fff !important;
+  background:linear-gradient(135deg,#b52e39,#68131d) !important;
+  border-color:#ed777b !important;
+  box-shadow:0 0 26px rgba(190,42,55,.42) !important;
+}
 </style>
 </head>
 
