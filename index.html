@@ -1897,6 +1897,18 @@ STEN — музыкальное имя Александра Калачикова
 <div class="news-grid">
 
 <article class="news-card">
+  <div class="news-date">19.12.2026</div>
+  <h3>🎄✨ НОВОГОДНИЙ ИВЕНТ STEN УЖЕ НАЧАЛСЯ! С НАСТУПАЮЩИМ НОВЫМ ГОДОМ! 🎁❄️</h3>
+  <p>🎅 Друзья, новогоднее событие STEN уже открыто! В этом году праздничные приключения начинаются 18 декабря и продлятся до 15 января. Самое время окунуться в зимнюю атмосферу, заглянуть к Санте и открыть свои подарки! 🎁</p>
+  <p>❄️ Вас ждут коллекционные карточки с историями, украшение новогодней ёлки, ловля снежинок и другие праздничные активности. Собирайте коллекцию, зарабатывайте попытки и открывайте новые звания! 🌟</p>
+  <p>❤️ От всей души поздравляю вас с наступающим Новым годом! Пусть 2027 год принесёт счастье, крепкое здоровье, вдохновение, удачу и исполнение самых заветных желаний! 🥳🎆 Пусть рядом будут близкие люди, а каждый день дарит повод улыбнуться! ☃️✨</p>
+  <p>🎄 Спасибо, что остаётесь со STEN и поддерживаете проект. Увидимся в новогоднем событии! С наступающим! 🥂🎉</p>
+  <a class="btn primary" href="christmas.html">🎁 Перейти к новогоднему ивенту</a>
+</article>
+
+
+
+<article class="news-card">
   <div class="news-date">17.12.2026</div>
   <h3>🖤🤘 У КУМИРА STEN — КНЯZZ — ВЫШЕЛ НОВЫЙ АЛЬБОМ «ЧЕЛОВЕК ЗАГАДКА»!</h3>
   <p>Сегодня, 17 декабря, группа «КняZz» и Андрей Князев представили альбом «Человек Загадка»! Для меня это особенная новость: КняZz — один из главных музыкальных кумиров STEN.</p>
@@ -2647,7 +2659,7 @@ rel="noopener noreferrer">
       </article>
       <article class="season-card winter-season">
         <div class="season-art">🎄 ❄️ 🎁</div>
-        <div class="season-kicker">26 декабря — 15 января</div>
+        <div class="season-kicker">18 декабря — 15 января</div>
         <h3>Новогоднее чудо</h3>
         <p>Зимние герои, праздничные истории и коллекция из 12 новогодних карточек.</p>
         <div class="season-status" id="xmasStatus"></div>
@@ -3853,7 +3865,7 @@ renderFits();
   const year = Number(parts.find(x=>x.type==="year").value);
   const md = month*100+day;
   const halloweenActive = md>=1026 && md<=1105;
-  const xmasActive = md>=1226 || md<=115;
+  const xmasActive = md>=1218 || md<=115;
   const halloweenYear = month<10 ? year-1 : year;
   const xmasYear = month>=12 ? year : year-1;
   const store = {
@@ -3929,7 +3941,7 @@ renderFits();
     selected=key;
     $("seasonDetail").hidden=false;
     document.querySelectorAll(".season-card").forEach(el=>el.hidden=true);
-    $("seasonKicker").textContent=key==="halloween"?"🎃 Сезонное событие • 26.10–05.11":"❄ Сезонное событие • 26.12–15.01";
+    $("seasonKicker").textContent=key==="halloween"?"🎃 Сезонное событие • 26.10–05.11":"❄ Сезонное событие • 18.12–15.01";
     $("seasonTitle").textContent=title(key);
     $("seasonDescription").textContent=descriptions(key);
     $("seasonBigIcon").textContent=key==="halloween"?"🎃":"🎁";
