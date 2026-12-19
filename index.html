@@ -499,6 +499,15 @@ p { line-height:1.85; }
   filter:drop-shadow(0 5px 3px rgba(0,0,0,.55)) drop-shadow(0 0 24px rgba(220,55,62,.32));
   text-shadow:none;
 }
+@keyframes stenHeroRedShimmer {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero h1 { animation:none; background-position:50% 50%; }
+}
+
 
 .hero-sub {
   max-width:580px;
@@ -2136,30 +2145,13 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
   }
 }
 
-/* ЖИВОЕ ПЕРЕЛИВАНИЕ ЛОГОТИПА STEN В ШАПКЕ */
 .brand {
-  display:inline-block;
-  background:linear-gradient(110deg,#f5ead9 0%,#d7aa77 18%,#fff0d6 31%,#b94b43 46%,#f5d2a4 59%,#f5ead9 76%,#b94b43 100%);
-  background-size:260% 100%;
-  background-position:0% 50%;
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-  animation:stenBrandShimmer 5s ease-in-out infinite;
-  filter:drop-shadow(0 0 7px rgba(205,125,91,.16));
+  font:bold 38px var(--serif);
+  letter-spacing:7px;
+  white-space:nowrap;
+  color:#f5ead9;
 }
-.brand span {
-  color:inherit;
-  -webkit-text-fill-color:transparent;
-}
-@keyframes stenBrandShimmer {
-  0% { background-position:0% 50%; }
-  50% { background-position:100% 50%; }
-  100% { background-position:0% 50%; }
-}
-@media(prefers-reduced-motion:reduce) {
-  .brand { animation:none; background-position:50% 50%; }
-}
+.brand span { color:#b94b43; }
 
 </style>
 </head>
