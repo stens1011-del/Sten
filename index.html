@@ -2344,6 +2344,18 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
   #news .news-view-btn { flex:0 0 auto; min-height:27px; padding:5px 8px; }
 }
 
+
+/* Кнопка «Поделиться» у каждой новости */
+.news-share-row { display:flex; justify-content:flex-end; position:relative; margin-top:18px; padding-top:12px; border-top:1px solid rgba(120,90,82,.22); }
+.news-share-trigger { padding:7px 12px; border:1px solid #554047; border-radius:4px; color:#cbb8aa; background:rgba(35,27,29,.72); font-size:12px; cursor:pointer; transition:.2s; }
+.news-share-trigger:hover,.news-share-trigger[aria-expanded="true"] { color:#ffe8d2; border-color:#9b6259; background:#302326; }
+.news-share-menu { display:none; position:absolute; z-index:20; right:0; bottom:calc(100% + 8px); width:min(270px,90vw); padding:12px; background:#211a1d; border:1px solid #65464a; border-bottom:2px solid #a9363b; box-shadow:0 12px 30px rgba(0,0,0,.42); }
+.news-share-row.open .news-share-menu { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.news-share-menu button { min-height:36px; padding:7px 8px; border:1px solid #49383b; border-radius:3px; color:#e8d8cf; background:#2a2225; font-size:12px; cursor:pointer; }
+.news-share-menu button:hover { border-color:#a36a59; background:#38282c; }
+.news-share-status { grid-column:1/-1; margin:2px 0 0; color:#c49a6b; font-size:10px; line-height:1.4; }
+@media(max-width:650px) { .news-share-trigger { min-height:34px; } .news-share-menu { width:min(290px,calc(100vw - 48px)); } }
+
 </style>
 </head>
 
@@ -4800,6 +4812,96 @@ if (pages.includes(hash)) {
   let saved = "cards";
   try { saved = localStorage.getItem("stenNewsView") || "cards"; } catch (error) {}
   setNewsView(saved, false);
+})();
+</script>
+
+
+<script>
+/* NEWS CARD SHARING */
+(() => {
+  const grid = document.getElementById("newsGrid");
+  if (!grid) return;
+  const pageUrl = location.href.split("#")[0] + "#news";
+  const makeShareText = card => {
+    const copy = card.cloneNode(true);
+    copy.querySelectorAll(".news-share-row").forEach(node => node.remove());
+    return copy.innerText.replace(/\\n{3,}/g,"\\n\\n").trim() + "\\n\\nНовости STEN: " + pageUrl;
+  };
+  const copyText = async text => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      const area = document.createElement("textarea");
+      area.value = text; area.style.position = "fixed"; area.style.opacity = "0";
+      document.body.appendChild(area); area.select();
+      const ok = document.execCommand("copy"); area.remove(); return ok;
+    } catch (e) { return false; }
+  };
+  grid.querySelectorAll(".news-card").forEach(card => {
+    if (card.querySelector(".news-share-row")) return;
+    const row = document.createElement("div");
+    row.className = "news-share-row";
+    row.innerHTML = '<button class="news-share-trigger" type="button" aria-expanded="false">↗ Поделиться</button><div class="news-share-menu" role="group" aria-label="Куда отправить новость"><button type="button" data-share-to="vk">ВКонтакте</button><button type="button" data-share-to="ok">Одноклассники</button><button type="button" data-share-to="telegram">Telegram</button><button type="button" data-share-to="max">MAX</button><button type="button" data-share-to="system">Другие приложения</button><button type="button" data-share-to="copy">Скопировать ещё раз</button><p class="news-share-status" aria-live="polite">Текст новости будет скопирован при открытии меню.</p></div>';
+    card.appendChild(row);
+  });
+  grid.addEventListener("click", async event => {
+    const trigger = event.target.closest(".news-share-trigger");
+    if (trigger) {
+      const row = trigger.closest(".news-share-row");
+      const card = trigger.closest(".news-card");
+      const wasOpen = row.classList.contains("open");
+      grid.querySelectorAll(".news-share-row.open").forEach(other => {
+        other.classList.remove("open");
+        other.querySelector(".news-share-trigger")?.setAttribute("aria-expanded","false");
+      });
+      if (!wasOpen) {
+        row.classList.add("open"); trigger.setAttribute("aria-expanded","true");
+        const ok = await copyText(makeShareText(card));
+        row.querySelector(".news-share-status").textContent = ok ? "Текст всей новости скопирован. Выбери площадку:" : "Выбери площадку — текст будет подготовлен для отправки.";
+      }
+      return;
+    }
+    const choice = event.target.closest("[data-share-to]");
+    if (!choice) return;
+    const row = choice.closest(".news-share-row");
+    const card = choice.closest(".news-card");
+    const text = makeShareText(card);
+    const title = card.querySelector("h3")?.innerText.trim() || "Новости STEN";
+    const encodedText = encodeURIComponent(text);
+    const encodedUrl = encodeURIComponent(pageUrl);
+    const destination = choice.dataset.shareTo;
+    if (destination === "copy") {
+      const ok = await copyText(text);
+      row.querySelector(".news-share-status").textContent = ok ? "Текст новости скопирован." : "Не удалось скопировать автоматически.";
+      return;
+    }
+    let url = "";
+    if (destination === "vk") url = "https://vk.com/share.php?url=" + encodedUrl + "&title=" + encodeURIComponent(title) + "&comment=" + encodedText;
+    if (destination === "ok") url = "https://connect.ok.ru/dk?st.cmd=WidgetSharePreview&st.shareUrl=" + encodedUrl + "&st.comments=" + encodedText;
+    if (destination === "telegram") url = "https://t.me/share/url?url=" + encodedUrl + "&text=" + encodedText;
+    if (destination === "max") url = "https://max.ru/:share?text=" + encodedText;
+    if (destination === "system") {
+      if (navigator.share) {
+        try { await navigator.share({title, text, url:pageUrl}); }
+        catch (e) { if (e.name !== "AbortError") row.querySelector(".news-share-status").textContent = "Не удалось открыть системное меню отправки."; }
+      } else {
+        row.querySelector(".news-share-status").textContent = "Системное меню отправки не поддерживается этим браузером. Текст уже скопирован.";
+      }
+      return;
+    }
+    if (url) window.open(url,"_blank","noopener,noreferrer");
+  });
+  document.addEventListener("click", event => {
+    if (event.target.closest(".news-share-row")) return;
+    grid.querySelectorAll(".news-share-row.open").forEach(row => {
+      row.classList.remove("open");
+      row.querySelector(".news-share-trigger")?.setAttribute("aria-expanded","false");
+    });
+  });
 })();
 </script>
 
