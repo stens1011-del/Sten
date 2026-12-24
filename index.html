@@ -2331,6 +2331,19 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
   .news-chat-heading { margin-bottom:12px; padding:12px; }
 }
 
+
+/* Компактный, ненавязчивый переключатель вида новостей */
+#news .news-view-controls { display:flex; justify-content:flex-end; align-items:center; gap:6px; margin:-18px 0 22px; padding:0; background:transparent; border:0; }
+#news .news-view-label { margin:0 5px 0 0; color:#8f8580; font:11px Arial,Helvetica,sans-serif; }
+#news .news-view-btn { min-height:28px; padding:5px 9px; border:1px solid #393033 !important; border-radius:3px; color:#9e928c !important; background:transparent !important; font-size:10px; letter-spacing:0; }
+#news .news-view-btn.active { color:#c8b7aa !important; background:rgba(80,48,48,.22) !important; border-color:#594044 !important; box-shadow:none !important; }
+#news .news-view-btn:hover { color:#ead8c8 !important; border-color:#76504a !important; }
+@media(max-width:650px) {
+  #news .news-view-controls { justify-content:flex-end; margin:-20px 0 18px; padding:0; }
+  #news .news-view-label { flex:0 0 auto; font-size:10px; }
+  #news .news-view-btn { flex:0 0 auto; min-height:27px; padding:5px 8px; }
+}
+
 </style>
 </head>
 
@@ -2519,6 +2532,12 @@ STEN — музыкальное имя Александра Калачикова
 <div class="section-heading">
 <div class="kicker">Новости проекта</div>
 <h2>Последние события</h2>
+</div>
+
+<div class="news-view-controls" role="group" aria-label="Переключение вида новостей">
+  <span class="news-view-label">Вид ленты:</span>
+  <button class="news-view-btn active" type="button" data-news-view="cards" aria-pressed="true">▦ Карточки</button>
+  <button class="news-view-btn" type="button" data-news-view="chat" aria-pressed="false">☰ Чат</button>
 </div>
 
 <div class="news-chat-heading" aria-hidden="true">
@@ -3185,11 +3204,7 @@ target="_blank" rel="noopener">
 </div>
 
 
-<div class="news-view-controls" role="group" aria-label="Как отобразить новости">
-  <span class="news-view-label">Как отобразить новости?</span>
-  <button class="news-view-btn active" type="button" data-news-view="cards" aria-pressed="true">▦ Обычный вид</button>
-  <button class="news-view-btn" type="button" data-news-view="chat" aria-pressed="false">☰ Вид чата</button>
-</div>
+
 
 </div>
 </div>
