@@ -2200,6 +2200,116 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
   }
 }
 
+
+
+/* NEWS VIEW SWITCHER: CARDS / CHAT */
+.news-view-controls {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:-10px 0 28px;
+  padding:14px 16px;
+  background:linear-gradient(135deg,#21191b,#191619);
+  border:1px solid #493338;
+}
+.news-view-label {
+  margin-right:auto;
+  color:#d9c8bd;
+  font:15px var(--serif);
+}
+.news-view-btn {
+  min-height:40px;
+  padding:9px 16px;
+  border:1px solid #74504a !important;
+  color:#e9d9cf !important;
+  background:#292124 !important;
+  cursor:pointer;
+  font-size:12px;
+  letter-spacing:.3px;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.news-view-btn.active {
+  color:#fff0e8 !important;
+  background:linear-gradient(135deg,#8f2028,#4b1019) !important;
+  border-color:#c14a50 !important;
+  box-shadow:0 0 14px rgba(169,35,59,.18) !important;
+}
+.news-chat-heading {
+  display:none;
+  align-items:center;
+  gap:12px;
+  margin:0 auto 18px;
+  padding:14px 18px;
+  max-width:860px;
+  color:#f0e8e3;
+  background:#211a1d;
+  border:1px solid #493338;
+  border-bottom:2px solid #8e302d;
+}
+.news-chat-avatar {
+  display:grid;
+  place-items:center;
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  color:#ffe8d2;
+  background:linear-gradient(145deg,#a9363b,#4b1019);
+  font:bold 21px var(--serif);
+}
+.news-chat-heading strong,.news-chat-heading small { display:block; }
+.news-chat-heading strong { font:18px var(--serif); }
+.news-chat-heading small { margin-top:4px; color:#b0a6a0; font-size:11px; }
+.news-grid.chat-mode {
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  max-width:900px;
+  margin:0 auto;
+  padding:22px;
+  background:radial-gradient(ellipse at top,#2b2023 0%,#191619 70%);
+  border:1px solid #493338;
+}
+.news-grid.chat-mode .news-card {
+  width:min(82%,720px);
+  padding:22px 25px;
+  border:1px solid #574047;
+  border-bottom:3px solid #8e302d;
+  border-radius:16px 16px 16px 4px;
+  background:linear-gradient(145deg,#30272a,#211c20);
+  box-shadow:0 8px 22px rgba(0,0,0,.2);
+}
+.news-grid.chat-mode .news-card:nth-child(even) {
+  align-self:flex-end;
+  border-radius:16px 16px 4px 16px;
+  background:linear-gradient(145deg,#292326,#1e1a1d);
+}
+.news-grid.chat-mode .news-card h3 { font-size:23px; }
+.news-grid.chat-mode .news-card p { line-height:1.75; }
+#news.news-chat-mode .news-chat-heading { display:flex; }
+@media(max-width:650px) {
+  .news-view-controls { align-items:stretch; gap:8px; padding:12px; }
+  .news-view-label { flex:1 0 100%; margin:0 0 3px; font-size:14px; }
+  .news-view-btn { flex:1; min-width:0; padding:10px 8px; font-size:11px; }
+  .news-grid.chat-mode {
+    gap:13px;
+    padding:12px 8px;
+    border-left:0;
+    border-right:0;
+  }
+  .news-grid.chat-mode .news-card,
+  .news-grid.chat-mode .news-card:nth-child(even) {
+    align-self:stretch;
+    width:100%;
+    padding:17px 15px;
+    border-radius:13px 13px 13px 3px;
+  }
+  .news-grid.chat-mode .news-card h3 { font-size:20px; }
+  .news-grid.chat-mode .news-card p { font-size:13px; }
+  .news-chat-heading { margin-bottom:12px; padding:12px; }
+}
+
 </style>
 </head>
 
@@ -2390,7 +2500,18 @@ STEN — музыкальное имя Александра Калачикова
 <h2>Последние события</h2>
 </div>
 
-<div class="news-grid">
+<div class="news-view-controls" role="group" aria-label="Как отобразить новости">
+  <span class="news-view-label">Как отобразить новости?</span>
+  <button class="news-view-btn active" type="button" data-news-view="cards" aria-pressed="true">▦ Обычный вид</button>
+  <button class="news-view-btn" type="button" data-news-view="chat" aria-pressed="false">☰ Вид чата</button>
+</div>
+
+<div class="news-chat-heading" aria-hidden="true">
+  <span class="news-chat-avatar">S</span>
+  <span><strong>STEN · Новости</strong><small>Лента событий проекта</small></span>
+</div>
+
+<div class="news-grid" id="newsGrid">
 
 <article class="news-card">
   <div class="news-date">24.12.2026</div>
@@ -4608,6 +4729,34 @@ if (pages.includes(hash)) {
   showPage("home");
 }
 
+</script>
+
+
+<script>
+/* NEWS DISPLAY MODE */
+(() => {
+  const section = document.getElementById("news");
+  const grid = document.getElementById("newsGrid");
+  if (!section || !grid) return;
+  const buttons = Array.from(section.querySelectorAll("[data-news-view]"));
+  const setNewsView = (mode, save = true) => {
+    const chat = mode === "chat";
+    grid.classList.toggle("chat-mode", chat);
+    section.classList.toggle("news-chat-mode", chat);
+    buttons.forEach(button => {
+      const active = button.dataset.newsView === (chat ? "chat" : "cards");
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    if (save) {
+      try { localStorage.setItem("stenNewsView", chat ? "chat" : "cards"); } catch (error) {}
+    }
+  };
+  buttons.forEach(button => button.addEventListener("click", () => setNewsView(button.dataset.newsView)));
+  let saved = "cards";
+  try { saved = localStorage.getItem("stenNewsView") || "cards"; } catch (error) {}
+  setNewsView(saved, false);
+})();
 </script>
 
 </body>
