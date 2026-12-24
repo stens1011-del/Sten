@@ -2280,10 +2280,32 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
   background:linear-gradient(145deg,#30272a,#211c20);
   box-shadow:0 8px 22px rgba(0,0,0,.2);
 }
-.news-grid.chat-mode .news-card:nth-child(even) {
-  align-self:flex-end;
-  border-radius:16px 16px 4px 16px;
-  background:linear-gradient(145deg,#292326,#1e1a1d);
+.news-grid.chat-mode .news-card {
+  align-self:flex-start;
+  width:min(82%,720px);
+  border-radius:16px 16px 16px 4px;
+  background:linear-gradient(145deg,#30272a,#211c20);
+}
+.news-chat-sender {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:0 0 14px;
+  color:#e7c39b;
+  font:13px var(--serif);
+  letter-spacing:.5px;
+}
+.news-chat-sender-avatar {
+  display:grid;
+  place-items:center;
+  width:29px;
+  height:29px;
+  flex:0 0 29px;
+  border-radius:50%;
+  color:#ffe8d2;
+  background:linear-gradient(145deg,#a9363b,#4b1019);
+  font:bold 15px var(--serif);
+  box-shadow:0 0 10px rgba(169,54,59,.25);
 }
 .news-grid.chat-mode .news-card h3 { font-size:23px; }
 .news-grid.chat-mode .news-card p { line-height:1.75; }
@@ -2298,9 +2320,8 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
     border-left:0;
     border-right:0;
   }
-  .news-grid.chat-mode .news-card,
-  .news-grid.chat-mode .news-card:nth-child(even) {
-    align-self:stretch;
+  .news-grid.chat-mode .news-card {
+    align-self:flex-start;
     width:100%;
     padding:17px 15px;
     border-radius:13px 13px 13px 3px;
@@ -2498,12 +2519,6 @@ STEN — музыкальное имя Александра Калачикова
 <div class="section-heading">
 <div class="kicker">Новости проекта</div>
 <h2>Последние события</h2>
-</div>
-
-<div class="news-view-controls" role="group" aria-label="Как отобразить новости">
-  <span class="news-view-label">Как отобразить новости?</span>
-  <button class="news-view-btn active" type="button" data-news-view="cards" aria-pressed="true">▦ Обычный вид</button>
-  <button class="news-view-btn" type="button" data-news-view="chat" aria-pressed="false">☰ Вид чата</button>
 </div>
 
 <div class="news-chat-heading" aria-hidden="true">
@@ -3167,6 +3182,13 @@ target="_blank" rel="noopener">
   <button class="gallery-item" type="button" aria-label="Открыть фото STEN 21"><img src="./assets/gallery/photo-21.jpg" alt="Фото STEN 21" loading="eager" decoding="async"></button>
   <button class="gallery-item" type="button" aria-label="Открыть фото STEN 22"><img src="./assets/gallery/photo-22.jpg" alt="Фото STEN 22" loading="eager" decoding="async"></button>
   <button class="gallery-item" type="button" aria-label="Открыть арт альбома STEN — Мрачно-Сказочный мир"><img src="./assets/gallery/7d388ccc-145e-4cf7-805f-31c616004c49.png" alt="STEN — Мрачно-Сказочный мир, альбом выходит 01.05.2027" loading="lazy" decoding="async"></button>
+</div>
+
+
+<div class="news-view-controls" role="group" aria-label="Как отобразить новости">
+  <span class="news-view-label">Как отобразить новости?</span>
+  <button class="news-view-btn active" type="button" data-news-view="cards" aria-pressed="true">▦ Обычный вид</button>
+  <button class="news-view-btn" type="button" data-news-view="chat" aria-pressed="false">☰ Вид чата</button>
 </div>
 
 </div>
@@ -4739,6 +4761,13 @@ if (pages.includes(hash)) {
   const grid = document.getElementById("newsGrid");
   if (!section || !grid) return;
   const buttons = Array.from(section.querySelectorAll("[data-news-view]"));
+  grid.querySelectorAll(".news-card").forEach(card => {
+    if (card.querySelector(".news-chat-sender")) return;
+    const sender = document.createElement("div");
+    sender.className = "news-chat-sender";
+    sender.innerHTML = '<span class="news-chat-sender-avatar" aria-hidden="true">S</span><strong>STEN</strong>';
+    card.prepend(sender);
+  });
   const setNewsView = (mode, save = true) => {
     const chat = mode === "chat";
     grid.classList.toggle("chat-mode", chat);
