@@ -2369,6 +2369,80 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
 
 </style>
   <style>/* TEMPORARILY HIDE NEWS SHARING */ .news-share-row{display:none!important}</style>
+
+<style>
+/* Загадочный анонс даты 02.01.2027 */
+.news-card.mystery-date-card {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:clamp(24px,4vw,42px);
+  background:
+    radial-gradient(ellipse at 50% 12%,rgba(151,38,51,.25),transparent 54%),
+    linear-gradient(145deg,#24191e 0%,#151216 72%);
+  border:1px solid rgba(196,154,107,.55);
+  border-bottom:3px solid #a9363b;
+  box-shadow:0 12px 38px rgba(0,0,0,.32),inset 0 0 42px rgba(155,35,48,.08);
+}
+.news-card.mystery-date-card:before,
+.news-card.mystery-date-card:after {
+  content:"✦";
+  position:absolute;
+  z-index:-1;
+  color:rgba(215,170,119,.18);
+  font:42px Georgia,serif;
+}
+.news-card.mystery-date-card:before { top:15px; right:22px; }
+.news-card.mystery-date-card:after { bottom:12px; left:22px; font-size:26px; }
+.mystery-date-kicker {
+  margin:0 0 12px;
+  color:#d7aa77;
+  font:11px/1.5 Arial,sans-serif;
+  letter-spacing:4px;
+  text-align:center;
+  text-transform:uppercase;
+}
+.mystery-date-display {
+  margin:0 auto 18px;
+  color:#f4dfc4;
+  font:normal clamp(48px,10vw,88px)/1.05 "Palatino Linotype","Book Antiqua",Georgia,serif;
+  letter-spacing:clamp(3px,1vw,9px);
+  text-align:center;
+  white-space:nowrap;
+  text-shadow:0 0 12px rgba(215,170,119,.42),0 0 34px rgba(169,54,59,.34);
+}
+.mystery-date-rule {
+  width:min(190px,55%);
+  height:1px;
+  margin:0 auto 22px;
+  background:linear-gradient(90deg,transparent,#c49a6b,transparent);
+}
+.news-card.mystery-date-card h3 {
+  color:#f1d8c0;
+  font:normal clamp(22px,3vw,30px)/1.3 Georgia,serif;
+  letter-spacing:1.5px;
+  text-align:center;
+}
+.news-card.mystery-date-card p {
+  max-width:690px;
+  margin:12px auto;
+  color:#d4c2b9;
+  font:15px/1.9 Georgia,serif;
+  text-align:center;
+}
+.mystery-date-signature {
+  margin-top:22px !important;
+  color:#d7aa77 !important;
+  font-size:12px !important;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+@media(max-width:480px) {
+  .mystery-date-display { letter-spacing:2px; }
+  .mystery-date-kicker { letter-spacing:2.5px; }
+}
+</style>
+
 </head>
 
 <body>
@@ -2570,6 +2644,17 @@ STEN — музыкальное имя Александра Калачикова
 </div>
 
 <div class="news-grid" id="newsGrid">
+<article class="news-card mystery-date-card">
+  <div class="mystery-date-kicker">✧ Запомни эту дату · STEN ✧</div>
+  <div class="mystery-date-display">02.01.2027</div>
+  <div class="mystery-date-rule"></div>
+  <h3>🌑 НЕКОТОРЫЕ ТАЙНЫ НАЧИНАЮТСЯ С ДАТЫ…</h3>
+  <p>Есть числа, которые просто отмечают день в календаре. А есть те, за которыми скрывается нечто большее.</p>
+  <p><strong>02 января 2027 года.</strong> Пока это лишь дата. Но почему именно она? Что ждёт за этой чертой — новая история, неожиданный поворот или дверь в мир, о существовании которого ты даже не подозревал?</p>
+  <p>Ответ пока останется во тьме. Просто запомни эти цифры. Когда наступит нужный момент, всё станет на свои места…</p>
+  <p class="mystery-date-signature">STEN · Продолжение следует</p>
+</article>
+
 <article class="news-card">
   <div class="news-date">25.12.2026</div>
   <h3>🖤💬 НОВЫЙ ВИД НОВОСТЕЙ STEN!</h3>
