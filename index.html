@@ -2362,6 +2362,31 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
 .news-share-status { grid-column:1/-1; margin:2px 0 0; color:#c49a6b; font-size:10px; line-height:1.4; }
 @media(max-width:650px) { .news-share-trigger { min-height:34px; } .news-share-menu { width:min(290px,calc(100vw - 48px)); } }
 
+
+/* Единый режим чата: все сообщения располагаются по центру */
+#news .news-grid.chat-mode .news-card {
+  align-self:center;
+  width:min(100%,820px);
+  margin-left:auto;
+  margin-right:auto;
+  border-radius:16px;
+}
+#news .news-grid.chat-mode .news-chat-sender {
+  justify-content:center;
+}
+#news .news-chat-heading {
+  justify-content:center;
+  text-align:left;
+}
+@media(max-width:650px) {
+  #news .news-grid.chat-mode .news-card {
+    align-self:center;
+    width:100%;
+    margin-left:auto;
+    margin-right:auto;
+    border-radius:13px;
+  }
+}
 </style>
   <style>/* TEMPORARILY HIDE NEWS SHARING */ .news-share-row{display:none!important}</style>
 
@@ -2776,12 +2801,6 @@ STEN — музыкальное имя Александра Калачикова
 <div class="section-heading">
 <div class="kicker">Новости проекта</div>
 <h2>Последние события</h2>
-</div>
-
-<div class="news-view-controls" role="group" aria-label="Переключение вида новостей">
-  <span class="news-view-label">Вид ленты:</span>
-  <button class="news-view-btn active" type="button" data-news-view="cards" aria-pressed="true">▦ Карточки</button>
-  <button class="news-view-btn" type="button" data-news-view="chat" aria-pressed="false">☰ Чат</button>
 </div>
 
 <div class="news-chat-heading" aria-hidden="true">
@@ -5107,7 +5126,6 @@ if (pages.includes(hash)) {
   const section = document.getElementById("news");
   const grid = document.getElementById("newsGrid");
   if (!section || !grid) return;
-  const buttons = Array.from(section.querySelectorAll("[data-news-view]"));
   grid.querySelectorAll(".news-card").forEach(card => {
     if (card.querySelector(".news-chat-sender")) return;
     const sender = document.createElement("div");
@@ -5115,23 +5133,8 @@ if (pages.includes(hash)) {
     sender.innerHTML = '<span class="news-chat-sender-avatar" aria-hidden="true">S</span><strong>STEN</strong>';
     card.prepend(sender);
   });
-  const setNewsView = (mode, save = true) => {
-    const chat = mode === "chat";
-    grid.classList.toggle("chat-mode", chat);
-    section.classList.toggle("news-chat-mode", chat);
-    buttons.forEach(button => {
-      const active = button.dataset.newsView === (chat ? "chat" : "cards");
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
-    if (save) {
-      try { localStorage.setItem("stenNewsView", chat ? "chat" : "cards"); } catch (error) {}
-    }
-  };
-  buttons.forEach(button => button.addEventListener("click", () => setNewsView(button.dataset.newsView)));
-  let saved = "cards";
-  try { saved = localStorage.getItem("stenNewsView") || "cards"; } catch (error) {}
-  setNewsView(saved, false);
+  grid.classList.add("chat-mode");
+  section.classList.add("news-chat-mode");
 })();
 </script>
 
