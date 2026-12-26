@@ -2846,6 +2846,46 @@ body{background:#08090d}
 @media(max-width:760px){.sten-more-wrap{display:none}}
 
 </style>
+<style>
+
+/* STEN — единая спокойная бордово-красная палитра */
+:root{--bg:#100b0e;--paper:#1a1115;--dark:#24151b;--dark2:#351d25;--text:#eee5e3;--muted:#b9a9aa;--red:#873b48;--gold:#bd927f;--line:#493039}
+body{background:#100b0e;color:#eee5e3}
+.topbar{background:#211219;border-color:#873b48}
+section.page,.page{background-color:transparent}
+h1,h2,h3,h4{color:#eadbd9}
+a:hover{color:#d39a9c}
+button,.btn{accent-color:#873b48}
+:where(.card,.news-card,.music-card,.video-card,.poem-card,.fit-card,.gallery-item,.season-card,.plan-entry,.event-card,.shop-card,.donate-card){
+ background-color:#1b1217;border-color:rgba(135,59,72,.48);color:#eee5e3;box-shadow:0 12px 32px rgba(0,0,0,.24)
+}
+:where(.section-title,.section-heading,.news-title,.music-title){color:#eadbd9}
+:where(.btn,button.btn){background-color:#542630;border-color:#96505a;color:#f4e9e7}
+:where(.btn:hover,button.btn:hover){background-color:#713541;border-color:#b4777d}
+:where(input,textarea,select){background:#1b1217;color:#eee5e3;border-color:#62404a}
+.sten-side{background:linear-gradient(145deg,rgba(35,17,24,.96),rgba(17,10,14,.94));border-color:rgba(151,83,94,.62);box-shadow:0 16px 45px rgba(0,0,0,.52),inset 0 0 24px rgba(255,255,255,.018)}
+.sten-side:before,.sten-side:after{background:linear-gradient(90deg,transparent,rgba(177,111,119,.7),transparent)}
+.sten-side a{color:#e0d1d0}
+.sten-side a span{color:#bd9298}
+.sten-side a:hover,.sten-side a.is-current{color:#fff0ee;background:linear-gradient(90deg,rgba(126,43,59,.42),transparent);border-left-color:#a34e5b;text-shadow:0 0 14px rgba(145,55,69,.22)}
+.sten-side a:hover span,.sten-side a.is-current span{color:#d99ba0}
+.sten-more-wrap{position:fixed;z-index:720;top:24px;right:18px;width:166px;font-family:var(--serif)}
+.sten-more-toggle{position:relative;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 17px;color:#e0d1d0;background:linear-gradient(145deg,rgba(35,17,24,.96),rgba(17,10,14,.94));border:1px solid rgba(151,83,94,.62);box-shadow:0 12px 32px rgba(0,0,0,.42),inset 0 0 24px rgba(255,255,255,.018);backdrop-filter:blur(12px);font:14px var(--serif);letter-spacing:1.5px;cursor:pointer}
+.sten-more-toggle:before,.sten-more-toggle:after{content:"";position:absolute;left:15px;right:15px;height:1px;background:linear-gradient(90deg,transparent,rgba(177,111,119,.7),transparent)}
+.sten-more-toggle:before{top:5px}.sten-more-toggle:after{bottom:5px}
+.sten-more-toggle:hover,.sten-more-toggle[aria-expanded="true"]{background:linear-gradient(145deg,rgba(65,27,38,.98),rgba(25,12,18,.97));border-color:rgba(177,111,119,.82)}
+.sten-more-toggle span{color:#c58e91;font-size:17px}
+.sten-more-menu{display:none;position:absolute;top:calc(100% + 7px);right:0;width:100%;max-height:calc(100vh - 100px);overflow:auto;padding:12px 0;background:linear-gradient(145deg,rgba(35,17,24,.97),rgba(17,10,14,.97));border:1px solid rgba(151,83,94,.62);box-shadow:0 18px 48px rgba(0,0,0,.55);backdrop-filter:blur(14px)}
+.sten-more-menu:before,.sten-more-menu:after{content:"";position:absolute;left:15px;right:15px;height:1px;background:linear-gradient(90deg,transparent,rgba(177,111,119,.7),transparent)}
+.sten-more-menu:before{top:6px}.sten-more-menu:after{bottom:6px}
+.sten-more-menu.is-open{display:block}
+.sten-more-menu a{display:flex;align-items:center;gap:11px;min-height:48px;padding:0 15px;color:#e0d1d0;border-left:2px solid transparent;border-bottom:1px solid rgba(151,83,94,.14);font:13px var(--serif)}
+.sten-more-menu a span{width:22px;text-align:center;color:#bd9298;font-size:19px}
+.sten-more-menu a:hover,.sten-more-menu a.is-current{color:#fff0ee;background:linear-gradient(90deg,rgba(126,43,59,.42),transparent);border-left-color:#a34e5b}
+@media(max-width:1050px) and (min-width:761px){.sten-more-wrap{width:138px;right:18px}.sten-more-toggle{padding:12px 10px}.sten-more-menu a{padding:0 10px;font-size:12px}}
+@media(max-width:760px){.sten-more-wrap{display:none}}
+
+</style>
 </head>
 
 <body>
@@ -2878,16 +2918,17 @@ body{background:#08090d}
   <a href="#about" data-sten-page="about"><span>♙</span>Биография</a>
   <a href="#music" data-sten-page="music"><span>◉</span>Релизы</a>
   <a href="#fits" data-sten-page="fits"><span>♫</span>Фиты</a>
-  <a href="#plans" data-sten-page="plans"><span>✦</span>Планы</a>
+</aside>
+<aside class="sten-side sten-side-right" aria-label="Дополнительные разделы">
+  <a href="#videos" data-sten-page="videos"><span>▷</span>Видео</a>
+  <a href="#gallery" data-sten-page="gallery"><span>▧</span>Фотоархив</a>
+  <a href="#poems" data-sten-page="poems"><span>✧</span>Стихи</a>
+  <a href="#shop" data-sten-page="shop"><span>♜</span>Магазин</a>
+  <a href="#donate" data-sten-page="donate"><span>♥</span>Поддержать</a>
 </aside>
 <div class="sten-more-wrap">
   <button class="sten-more-toggle" type="button" aria-expanded="false" aria-controls="stenMoreMenu" onclick="const m=document.getElementById('stenMoreMenu');const open=m.classList.toggle('is-open');this.setAttribute('aria-expanded',open)">Ещё <span aria-hidden="true">⌄</span></button>
   <nav class="sten-more-menu" id="stenMoreMenu" aria-label="Дополнительные разделы">
-    <a href="#videos" data-sten-page="videos"><span>▷</span>Видео</a>
-    <a href="#gallery" data-sten-page="gallery"><span>▧</span>Фотоархив</a>
-    <a href="#poems" data-sten-page="poems"><span>✧</span>Стихи</a>
-    <a href="#shop" data-sten-page="shop"><span>♜</span>Магазин</a>
-    <a href="#donate" data-sten-page="donate"><span>♥</span>Поддержать</a>
     <a href="#plans" data-sten-page="plans"><span>✦</span>Планы</a>
     <a href="#events" data-sten-page="events"><span>✧</span>Сезонные события</a>
     <a href="halloween.html"><span>🎃</span>Хеллоуин</a>
