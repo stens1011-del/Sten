@@ -2798,6 +2798,39 @@ body{background:#08090d}
 #home .sten-brand-corner{display:none!important}
 .sten-top-controls{display:none!important}
 </style>
+<style>
+
+/* Listening counter centered between STEN wordmark and quick links */
+#home .hero-inner{gap:0}
+#home .sten-home-listens{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  margin-top:clamp(12px,2vh,24px);
+  text-align:center;
+  position:relative;
+  z-index:2;
+}
+#home .sten-home-listens strong{
+  color:#e4c4a4;
+  font:normal clamp(27px,3vw,39px)/1 Georgia,"Times New Roman",serif;
+  letter-spacing:2px;
+  text-shadow:0 2px 18px rgba(0,0,0,.55);
+}
+#home .sten-home-listens span{
+  color:rgba(239,224,210,.78);
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:2.8px;
+}
+@media(max-width:760px){
+  #home .sten-home-listens{margin-top:12px}
+  #home .sten-home-listens strong{font-size:30px}
+  #home .sten-home-listens span{font-size:8px;letter-spacing:2px}
+}
+
+</style>
 </head>
 
 <body>
@@ -2855,6 +2888,10 @@ body{background:#08090d}
 <div class="hero-inner">
 
 <h1>STEN</h1>
+<div class="sten-home-listens">
+  <strong>48 202+</strong>
+  <span>ПРОСЛУШИВАНИЙ ЗА ВСЁ ВРЕМЯ</span>
+</div>
 
 </div>
 
@@ -2899,10 +2936,7 @@ STEN — музыкальное имя Александра Калачикова
 открывая новую сольную главу под именем STEN.
 </p>
 
-<div class="stat">
-<strong>48 202+</strong>
-<span>Прослушиваний за всё время</span>
-</div>
+
 
 </div>
 </div>
