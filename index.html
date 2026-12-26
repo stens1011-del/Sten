@@ -2842,84 +2842,6 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
 }
 </style>
 
-<style>
-/* Быстрая вертикальная панель — только для компьютерной версии */
-@media (min-width:1000px) {
-  .topbar .navlinks { display:none !important; }
-  .desktop-social-rail {
-    position:fixed;
-    z-index:210;
-    top:50%;
-    right:14px;
-    transform:translateY(-50%);
-    display:flex;
-    flex-direction:column;
-    gap:7px;
-    max-height:calc(100vh - 28px);
-    overflow-y:auto;
-    padding:9px 6px;
-    scrollbar-width:thin;
-    border:1px solid rgba(196,154,107,.2);
-    border-radius:28px;
-    background:rgba(15,11,14,.62);
-    backdrop-filter:blur(10px);
-  }
-  .desktop-social-rail a {
-    display:grid;
-    place-items:center;
-    width:42px;
-    height:42px;
-    flex:0 0 42px;
-    color:#f4e9df;
-    background:rgba(20,15,18,.58);
-    border:1px solid rgba(232,194,160,.42);
-    border-radius:50%;
-    font:600 19px/1 Arial,sans-serif;
-    text-decoration:none;
-    box-shadow:0 5px 18px rgba(0,0,0,.28);
-    backdrop-filter:blur(8px);
-    transition:background .2s,border-color .2s,transform .2s,color .2s;
-  }
-  .desktop-social-rail a:hover {
-    color:#fff1dc;
-    background:rgba(143,43,51,.88);
-    border-color:#e2b58b;
-    transform:scale(1.08);
-  }
-  .desktop-social-rail svg {
-    display:block;
-    width:21px;
-    height:21px;
-    fill:currentColor;
-  }
-  .desktop-social-rail a span { display:grid; place-items:center; width:100%; height:100%; font-size:18px; line-height:1; }
-  .desktop-social-rail a[aria-label="ВКонтакте"] span { font-size:13px; font-weight:800; letter-spacing:-1px; }
-  .desktop-social-rail a:last-child svg {
-    fill:none;
-    stroke:currentColor;
-    stroke-width:1.8;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-  }
-  #home .hero-label {
-    display:inline-block;
-    max-width:max-content;
-    padding:11px 15px;
-    margin:0 0 22px 5px;
-    color:#ffe0b9;
-    background:rgba(20,10,14,.62);
-    border-left:2px solid #c49a6b;
-    border-radius:2px;
-    line-height:1.6;
-    text-shadow:0 2px 8px rgba(0,0,0,.95);
-    box-shadow:0 5px 18px rgba(0,0,0,.2);
-  }
-}
-@media (max-width:999px) {
-  .desktop-social-rail { display:none !important; }
-}
-</style>
-
 </head>
 
 <body>
@@ -2963,27 +2885,6 @@ onclick="document.querySelector('.navlinks').classList.toggle('open')">
 </nav>
 </header>
 
-<aside class="desktop-social-rail" aria-label="Навигация и быстрые ссылки">
-  <a href="#home" onclick="showPage('home');return false;" aria-label="Главная" title="Главная"><span>⌂</span></a>
-  <a href="#news" onclick="showPage('news');return false;" aria-label="Новости" title="Новости"><span>▤</span></a>
-  <a href="#about" onclick="showPage('about');return false;" aria-label="Биография" title="Биография"><span>♙</span></a>
-  <a href="#music" onclick="showPage('music');return false;" aria-label="Релизы" title="Релизы"><span>♫</span></a>
-  <a href="#fits" onclick="showPage('fits');return false;" aria-label="Фиты" title="Фиты"><span>♬</span></a>
-  <a href="#shop" onclick="showPage('shop');return false;" aria-label="Магазин" title="Магазин"><span>▣</span></a>
-  <a href="#donate" onclick="showPage('donate');return false;" aria-label="Поддержать" title="Поддержать"><span>♡</span></a>
-  <a href="halloween.html" aria-label="Хеллоуин" title="Хеллоуин"><span>🎃</span></a>
-  <a href="christmas.html" aria-label="Новый год" title="Новый год"><span>🎄</span></a>
-  <a href="#videos" onclick="showPage('videos');return false;" aria-label="Видео" title="Видео"><span>▶</span></a>
-  <a href="#gallery" onclick="showPage('gallery');return false;" aria-label="Фотоархив" title="Фотоархив"><span>▧</span></a>
-  <a href="#poems" onclick="showPage('poems');return false;" aria-label="Стихи" title="Стихи"><span>✎</span></a>
-  <a href="#events" onclick="showPage('events');return false;" aria-label="Сезонные события" title="Сезонные события"><span>✧</span></a>
-  <a href="#plans" onclick="showPage('plans');return false;" aria-label="Планы" title="Планы"><span>☷</span></a>
-  <a href="https://vk.ru/mevi_26" target="_blank" rel="noopener" aria-label="ВКонтакте" title="ВКонтакте"><span>ᴠκ</span></a>
-  <a href="https://t.me/Stenchiki" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><span>➤</span></a>
-  <a href="#music" onclick="showPage('music');return false;" aria-label="Слушать музыку" title="Слушать музыку"><span>🎧</span></a>
-</aside>
-
-
 <main>
 
 
@@ -3006,6 +2907,11 @@ onclick="document.querySelector('.navlinks').classList.toggle('open')">
 </div>
 
 <div class="hero-actions">
+
+<a class="btn musician-entry-btn" href="#music"
+onclick="showPage('music');return false;">
+Слушать музыку
+</a>
 
 <a class="btn musician-entry-btn" href="#musician"
 onclick="showPage('musician');return false;">
