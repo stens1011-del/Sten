@@ -2791,6 +2791,13 @@ body{background:#08090d}
 }
 
 </style>
+<style>
+/* Главный экран: только центральный логотип STEN; боковая навигация сохранена */
+#home .hero-inner{justify-content:center;min-height:100vh;padding-top:40px;padding-bottom:40px}
+#home .hero h1{margin:0;font-size:clamp(110px,19vw,240px);letter-spacing:clamp(10px,2.4vw,25px)}
+#home .sten-brand-corner{display:none!important}
+.sten-top-controls{display:none!important}
+</style>
 </head>
 
 <body>
@@ -2815,7 +2822,7 @@ body{background:#08090d}
 </header>
 
 <div class="sten-brand-corner"><a href="#home" onclick="showPage('home');return false;">✦ <span>STEN</span></a><small>МУЗЫКАЛЬНАЯ ВСЕЛЕННАЯ</small></div>
-<div class="sten-top-controls"><span class="sten-moon">☾</span><span class="sten-lang">RU⌄</span></div>
+
 
 <aside class="sten-side sten-side-left" aria-label="Основная навигация">
   <a href="#home" data-sten-page="home" class="is-current"><span>⌂</span>Главная</a>
@@ -2847,16 +2854,7 @@ body{background:#08090d}
 <div class="hero">
 <div class="hero-inner">
 
-<div class="hero-label">
-Александр Калачиков · Музыкальный проект
-</div>
-
 <h1>STEN</h1>
-
-<div class="hero-sub">
-Музыка, в которой остаются эмоции.<br>
-Новая глава сольного пути Александра Калачикова.
-</div>
 
 </div>
 
@@ -2867,11 +2865,7 @@ body{background:#08090d}
   </div>
 </div>
 
-<div class="sten-feature-links" aria-label="Быстрый доступ">
-  <a class="sten-feature-card" href="#music" onclick="showPage('music');return false;">Последний релиз</a>
-  <a class="sten-feature-card" href="#news" onclick="showPage('news');return false;">Новости проекта</a>
-  <a class="sten-feature-card" href="#musician" onclick="showPage('musician');return false;">Мир STEN</a>
-</div>
+
 </div>
 
 <div class="intro">
