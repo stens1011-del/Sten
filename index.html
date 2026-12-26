@@ -5710,5 +5710,21 @@ document.addEventListener('click',function(e){
   #home .sten-mobile-original-links{display:none !important}
 }
 </style>
+<style id="sten-desktop-remove-mobile-overlay">
+/* Desktop uses the immersive layout: no legacy mobile header or three stacked hero buttons. */
+@media(min-width:761px){
+  header.topbar,
+  #home .hero-actions,
+  .legacy-mobile-menu-btn,
+  .sten-mobile-toggle,
+  .sten-mobile-nav{
+    display:none !important;
+  }
+  #home .sten-feature-links{
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+</style>
 </body>
 </html>
