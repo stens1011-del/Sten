@@ -2421,7 +2421,7 @@ body{background:#08090d}
 .sten-feature-links{position:absolute;z-index:5;left:5%;right:5%;bottom:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .sten-feature-card{position:relative;display:flex;align-items:flex-end;min-height:112px;padding:18px 22px;background:linear-gradient(0deg,rgba(7,7,10,.94),rgba(7,7,10,.3)),url("assets/home-bg.jpg") center/cover;border:1px solid rgba(199,166,139,.45);box-shadow:0 10px 28px rgba(0,0,0,.35);font:18px var(--serif);color:#f1e4d8;transition:transform .25s,border-color .25s,box-shadow .25s}
 .sten-feature-card:after{content:"↗";margin-left:auto;color:#d7aa77;font:22px var(--serif)}
-.sten-feature-card:hover{transform:translateY(-5px);border-color:#d6a47e;box-shadow:0 16px 35px rgba(0,0,0,.5),0 0 22px rgba(170,59,61,.16)}
+.sten-feature-card:hover{transform:translateY(-5px);border-color:#c7a68b;box-shadow:0 16px 35px rgba(0,0,0,.5),0 0 22px rgba(170,59,61,.16)}
 .sten-feature-card:nth-child(2){background-position:70% center}.sten-feature-card:nth-child(3){background-position:25% center}
 .sten-mobile-toggle,.sten-mobile-nav{display:none}
 @media(max-width:1050px){.sten-side{width:142px}.sten-side a{gap:9px;padding:0 12px;font-size:13px}#home .hero-inner{max-width:760px}}
@@ -2836,7 +2836,7 @@ body{background:#08090d}
 /* Дополнительная навигация в правом верхнем углу */
 .sten-more-wrap{position:fixed;z-index:720;top:25px;right:30px;font-family:var(--serif)}
 .sten-more-toggle{display:flex;align-items:center;gap:12px;padding:12px 18px;color:#f0dfd1;background:rgba(12,10,13,.86);border:1px solid rgba(202,166,135,.62);box-shadow:0 8px 26px rgba(0,0,0,.32);backdrop-filter:blur(12px);font:14px var(--serif);letter-spacing:1.5px;cursor:pointer;transition:background .2s,border-color .2s}
-.sten-more-toggle:hover,.sten-more-toggle[aria-expanded="true"]{background:rgba(83,27,34,.94);border-color:#d6a47e}
+.sten-more-toggle:hover,.sten-more-toggle[aria-expanded="true"]{background:rgba(83,27,34,.94);border-color:#c7a68b}
 .sten-more-toggle span{color:#d7aa77;font-size:17px}
 .sten-more-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;width:230px;max-height:calc(100vh - 90px);overflow:auto;padding:9px;background:rgba(10,9,12,.97);border:1px solid rgba(202,166,135,.55);box-shadow:0 18px 50px rgba(0,0,0,.65);backdrop-filter:blur(14px)}
 .sten-more-menu.is-open{display:block}
@@ -2863,20 +2863,20 @@ button,.btn{accent-color:#873b48}
 :where(.btn,button.btn){background-color:#542630;border-color:#96505a;color:#f4e9e7}
 :where(.btn:hover,button.btn:hover){background-color:#713541;border-color:#b4777d}
 :where(input,textarea,select){background:#1b1217;color:#eee5e3;border-color:#62404a}
-.sten-side{background:linear-gradient(145deg,rgba(15,13,16,.96),rgba(7,7,10,.92));border-color:rgba(202,166,135,.62);box-shadow:0 16px 45px rgba(0,0,0,.52),inset 0 0 24px rgba(255,255,255,.025)}
-.sten-side:before,.sten-side:after{background:linear-gradient(90deg,transparent,rgba(210,176,145,.72),transparent)}
+.sten-side{background:linear-gradient(0deg,rgba(7,7,10,.94),rgba(7,7,10,.72));border-color:rgba(199,166,139,.45);box-shadow:0 16px 45px rgba(0,0,0,.52),inset 0 0 24px rgba(255,255,255,.025)}
+.sten-side:before,.sten-side:after{background:linear-gradient(90deg,transparent,rgba(199,166,139,.62),transparent)}
 .sten-side a{color:#e9dcd2}
 .sten-side a span{color:#d7aa77}
 .sten-side a:hover,.sten-side a.is-current{color:#fff5e9;background:linear-gradient(90deg,rgba(145,39,45,.30),transparent);border-left-color:#d6a47e;text-shadow:0 0 14px rgba(214,164,126,.22)}
 .sten-side a:hover span,.sten-side a.is-current span{color:#f0c58f}
 .sten-more-wrap{position:fixed;z-index:720;top:24px;right:18px;width:166px;font-family:var(--serif)}
-.sten-more-toggle{position:relative;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 17px;color:#f0dfd1;background:linear-gradient(145deg,rgba(15,13,16,.96),rgba(7,7,10,.92));border:1px solid rgba(202,166,135,.62);box-shadow:0 12px 32px rgba(0,0,0,.42),inset 0 0 24px rgba(255,255,255,.025);backdrop-filter:blur(12px);font:14px var(--serif);letter-spacing:1.5px;cursor:pointer}
-.sten-more-toggle:before,.sten-more-toggle:after{content:"";position:absolute;left:15px;right:15px;height:1px;background:linear-gradient(90deg,transparent,rgba(210,176,145,.72),transparent)}
+.sten-more-toggle{position:relative;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 17px;color:#f0dfd1;background:linear-gradient(0deg,rgba(7,7,10,.94),rgba(7,7,10,.72));border:1px solid rgba(199,166,139,.45);box-shadow:0 12px 32px rgba(0,0,0,.42),inset 0 0 24px rgba(255,255,255,.025);backdrop-filter:blur(12px);font:14px var(--serif);letter-spacing:1.5px;cursor:pointer}
+.sten-more-toggle:before,.sten-more-toggle:after{content:"";position:absolute;left:15px;right:15px;height:1px;background:linear-gradient(90deg,transparent,rgba(199,166,139,.62),transparent)}
 .sten-more-toggle:before{top:5px}.sten-more-toggle:after{bottom:5px}
-.sten-more-toggle:hover,.sten-more-toggle[aria-expanded="true"]{background:linear-gradient(145deg,rgba(83,27,34,.96),rgba(25,12,15,.97));border-color:#d6a47e}
+.sten-more-toggle:hover,.sten-more-toggle[aria-expanded="true"]{background:linear-gradient(145deg,rgba(83,27,34,.96),rgba(25,12,15,.97));border-color:#c7a68b}
 .sten-more-toggle span{color:#d7aa77;font-size:17px}
-.sten-more-menu{display:none;position:absolute;top:calc(100% + 7px);right:0;width:100%;max-height:calc(100vh - 100px);overflow:auto;padding:12px 0;background:linear-gradient(145deg,rgba(15,13,16,.97),rgba(7,7,10,.97));border:1px solid rgba(202,166,135,.58);box-shadow:0 18px 48px rgba(0,0,0,.55);backdrop-filter:blur(14px)}
-.sten-more-menu:before,.sten-more-menu:after{content:"";position:absolute;left:15px;right:15px;height:1px;background:linear-gradient(90deg,transparent,rgba(210,176,145,.72),transparent)}
+.sten-more-menu{display:none;position:absolute;top:calc(100% + 7px);right:0;width:100%;max-height:calc(100vh - 100px);overflow:auto;padding:12px 0;background:linear-gradient(0deg,rgba(7,7,10,.97),rgba(7,7,10,.90));border:1px solid rgba(199,166,139,.45);box-shadow:0 18px 48px rgba(0,0,0,.55);backdrop-filter:blur(14px)}
+.sten-more-menu:before,.sten-more-menu:after{content:"";position:absolute;left:15px;right:15px;height:1px;background:linear-gradient(90deg,transparent,rgba(199,166,139,.62),transparent)}
 .sten-more-menu:before{top:6px}.sten-more-menu:after{bottom:6px}
 .sten-more-menu.is-open{display:block}
 .sten-more-menu a{display:flex;align-items:center;gap:11px;min-height:48px;padding:0 15px;color:#e0d1d0;border-left:2px solid transparent;border-bottom:1px solid rgba(151,83,94,.14);font:13px var(--serif)}
