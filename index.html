@@ -5791,5 +5791,36 @@ document.addEventListener('click',function(e){
 }
 </style>
 
+
+<style id="sten-mobile-header-brand-restore">
+/* Mobile only: keep the original STEN wordmark visible in the top navigation. */
+@media(max-width:760px){
+  header.topbar,
+  header.topbar .nav,
+  header.topbar .brand{
+    visibility:visible !important;
+    opacity:1 !important;
+  }
+  header.topbar .brand{
+    display:inline-flex !important;
+    align-items:center;
+    flex:0 0 auto !important;
+    width:auto !important;
+    min-width:max-content;
+    height:42px;
+    margin:0 auto 0 0 !important;
+    padding:0 !important;
+    color:#f5ead9 !important;
+    font:bold 27px Georgia,"Times New Roman",serif !important;
+    letter-spacing:5px !important;
+    line-height:1 !important;
+    white-space:nowrap !important;
+    position:relative;
+    z-index:2;
+  }
+  header.topbar .brand span{color:#b94b43 !important}
+}
+</style>
+
 </body>
 </html>
