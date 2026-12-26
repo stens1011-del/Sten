@@ -2430,6 +2430,18 @@ body{background:#08090d}
 .sten-release-feature:after{align-self:flex-end;color:#f0c58f;text-shadow:0 0 12px rgba(226,185,139,.5)}
 .sten-mobile-toggle,.sten-mobile-nav{display:none}
 @media(max-width:1050px){.sten-side{width:142px}.sten-side a{gap:9px;padding:0 12px;font-size:13px}#home .hero-inner{max-width:760px}}
+/* Desktop-only edits are isolated from the restored original mobile home */
+.sten-mobile-original-home,.sten-mobile-original-links{display:none}
+@media(min-width:761px){.sten-mobile-original-home,.sten-mobile-original-links{display:none!important}}
+@media(max-width:760px){
+  .sten-mobile-original-home{display:block}
+  .sten-mobile-original-home .hero-label{display:block}
+  .sten-mobile-original-home .hero-sub{display:block}
+  .sten-mobile-original-home .hero-actions{display:flex}
+  .sten-mobile-original-links{display:grid;position:absolute;left:16px;right:16px;bottom:18px;grid-template-columns:1fr;gap:8px}
+  .sten-mobile-original-links .sten-feature-card{display:flex;min-height:55px;padding:12px 15px;font-size:15px}
+  .sten-feature-links{display:none}
+}
 @media(max-width:760px){
  .sten-brand-corner{top:17px;left:18px}.sten-brand-corner a{font-size:25px}.sten-brand-corner small{font-size:7px}
  .sten-top-controls{top:20px;right:18px}.sten-side{display:none}
@@ -2955,6 +2967,16 @@ button,.btn{accent-color:#873b48}
 <div class="hero">
 <div class="hero-inner">
 
+<div class="sten-mobile-original-home">
+  <div class="hero-label">Александр Калачиков · Музыкальный проект</div>
+  <div class="hero-sub">Музыка, в которой остаются эмоции.<br>Новая глава сольного пути Александра Калачикова.</div>
+  <div class="hero-actions">
+    <a class="btn musician-entry-btn" href="#music" onclick="showPage('music');return false;">Слушать музыку</a>
+    <a class="btn musician-entry-btn" href="#musician" onclick="showPage('musician');return false;">Карточка музыканта</a>
+    <a class="btn musician-entry-btn hero-vk-btn" href="https://vk.ru/mevi_26" target="_blank" rel="noopener">ВКонтакте ↗</a>
+  </div>
+</div>
+
 <h1>STEN</h1>
 <div class="sten-home-listens">
   <strong>48 202+</strong>
@@ -2967,6 +2989,11 @@ button,.btn{accent-color:#873b48}
   <a class="sten-feature-card sten-release-feature" href="https://stens1011-del.github.io/dark_Albom/#home" target="_blank" rel="noopener noreferrer"><span class="sten-release-brand">STEN</span><span class="sten-release-title">Новая глава</span></a>
   <a class="sten-feature-card" href="#news" onclick="showPage('news');return false;">Новости проекта</a>
   <a class="sten-feature-card" href="#musician" onclick="showPage('musician');return false;">Карточка музыканта</a>
+</div>
+<div class="sten-mobile-original-links" aria-label="Быстрый доступ">
+  <a class="sten-feature-card" href="#music" onclick="showPage('music');return false;">Последний релиз</a>
+  <a class="sten-feature-card" href="#news" onclick="showPage('news');return false;">Новости проекта</a>
+  <a class="sten-feature-card" href="#musician" onclick="showPage('musician');return false;">Мир STEN</a>
 </div>
 
 
