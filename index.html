@@ -5935,5 +5935,58 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
 }
 </style>
 
+
+<style id="sten-news-gallery-card-backgrounds">
+/* Фоны карточек новостей из галереи */
+#news .news-grid .news-card {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-image:
+    linear-gradient(180deg,rgba(18,13,16,.78),rgba(18,13,16,.91)),
+    url("./assets/gallery/новости.png") !important;
+  background-size:cover !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+}
+#news .news-grid .news-card > * {
+  position:relative;
+  z-index:1;
+}
+/* Третья публикация использует отдельную картинку «карточка» */
+#news .news-grid .news-card:nth-child(3) {
+  background-image:
+    linear-gradient(180deg,rgba(18,13,16,.70),rgba(18,13,16,.88)),
+    url("./assets/gallery/карточка.png") !important;
+}
+/* Единый мерцающий акцент у первой и третьей карточек */
+#news .news-grid .news-card:nth-child(1)::after,
+#news .news-grid .news-card:nth-child(3)::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:-45% auto -45% -65%;
+  width:42%;
+  pointer-events:none;
+  transform:rotate(18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,224,190,.13),transparent);
+  animation:stenNewsCardShimmer 6s ease-in-out infinite;
+}
+#news .news-grid .news-card:nth-child(3) {
+  border:1px solid rgba(196,154,107,.62);
+  border-bottom:3px solid #a9363b;
+  box-shadow:0 12px 38px rgba(0,0,0,.34),0 0 28px rgba(169,54,59,.16),inset 0 0 38px rgba(196,154,107,.08);
+}
+@keyframes stenNewsCardShimmer {
+  0%,35% { left:-65%; opacity:0; }
+  45% { opacity:1; }
+  75%,100% { left:125%; opacity:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #news .news-grid .news-card:nth-child(1)::after,
+  #news .news-grid .news-card:nth-child(3)::after { animation:none; }
+}
+</style>
+
 </body>
 </html>
