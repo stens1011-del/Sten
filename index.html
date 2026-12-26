@@ -6008,23 +6008,21 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
 
 
 <style id="sten-unified-page-background-glow">
-/* Свечение задаётся непосредственно фоновым секциям: его не перекрывает их прежний сплошной фон. */
+/* Два локальных световых пятна: сверху по центру и у нижнего края. Между ними — тёмный фон. */
 body {
-  background-color:#100e12 !important;
-  background-image:
-    radial-gradient(ellipse at 50% 0%,rgba(150,12,30,.30),transparent 42%),
-    radial-gradient(ellipse at 8% 85%,rgba(120,25,35,.12),transparent 34%),
-    linear-gradient(180deg,#100e12 0%,#171319 52%,#0d0c10 100%) !important;
-  background-attachment:fixed;
+  background:#100e12 !important;
 }
 .page:not(#plans) {
-  background-color:transparent !important;
+  background-color:#100e12 !important;
   background-image:
-    radial-gradient(ellipse at 50% 0%,rgba(150,12,30,.30),transparent 42%),
-    radial-gradient(ellipse at 8% 85%,rgba(120,25,35,.12),transparent 34%);
+    radial-gradient(ellipse 700px 380px at 50% 0%,rgba(150,12,30,.34) 0%,rgba(150,12,30,.14) 42%,transparent 100%),
+    radial-gradient(ellipse 520px 280px at 8% 100%,rgba(120,25,35,.18) 0%,rgba(120,25,35,.07) 48%,transparent 100%);
+  background-position:center top,left bottom;
+  background-size:100% 100%;
+  background-repeat:no-repeat;
   background-attachment:fixed;
 }
-/* Раньше эти блоки заливали свечение сплошным #151416 / #1b191b. */
+/* Делаем основные секции прозрачными, чтобы локальные пятна были видны сквозь них. */
 #home > .intro,
 #news > .news-section,
 #about > .about-section,
@@ -6036,10 +6034,6 @@ body {
 #donate > .donate-section,
 #musician > .musician-section {
   background-color:transparent !important;
-  background-image:
-    radial-gradient(ellipse at 50% 0%,rgba(150,12,30,.30),transparent 42%),
-    radial-gradient(ellipse at 8% 85%,rgba(120,25,35,.12),transparent 34%) !important;
-  background-attachment:fixed;
 }
 </style>
 
