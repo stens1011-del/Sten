@@ -2449,6 +2449,25 @@ body{background:#08090d}
 /* Keep internal legacy navigation available to existing page scripts */
 .topbar .navlinks{display:flex}
 
+
+/* STEN NAVIGATION — layout support across every desktop section */
+@media (min-width:761px) {
+  .sten-side{position:fixed;top:50%;transform:translateY(-50%);max-height:calc(100vh - 36px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(202,166,135,.35) transparent}
+  .sten-side-left{left:18px}.sten-side-right{right:18px}.sten-side a{min-height:52px}
+  .page:not(#home) .container{width:100%;max-width:min(980px,calc(100vw - 360px));margin-left:auto;margin-right:auto}
+  .page:not(#home) .section{padding-top:64px;padding-bottom:64px}
+}
+@media (min-width:761px) and (max-width:1050px){
+  .sten-side{width:138px}.sten-side a{min-height:48px;padding:0 10px;gap:8px;font-size:12px}.sten-side a span{width:20px;font-size:19px}
+  .page:not(#home) .container{max-width:calc(100vw - 320px);padding-left:20px;padding-right:20px}
+}
+@media (min-width:761px) and (max-width:900px){
+  .page:not(#home) .intro-grid,.page:not(#home) .about-grid,.page:not(#home) .news-grid,.page:not(#home) .music-grid,.page:not(#home) .videos-grid,.page:not(#home) .poems-grid,.page:not(#home) .fits-grid,.page:not(#home) .season-grid{grid-template-columns:1fr}
+  .page:not(#home) .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-height:620px) and (min-width:761px){.sten-side{top:12px;bottom:12px;transform:none}}
+@media (max-width:760px){.sten-side{display:none}.page:not(#home) .container{width:100%;max-width:100%}}
+
 </style>
   <style>/* TEMPORARILY HIDE NEWS SHARING */ .news-share-row{display:none!important}</style>
 
@@ -2886,17 +2905,7 @@ STEN — музыкальное имя Александра Калачикова
   <p>🖤 Иногда музыка звучит громко именно потому, что многое внутри остаётся невысказанным.</p>
 </article>
 
-<article class="news-card">
-  <div class="news-date">27.12.2026</div>
-  <h3>🖤 ВЫГОРАНИЕ, МУЗЫКА И ПОИСК НОВОГО ЗВУЧАНИЯ — 2025</h3>
-  <p>2025 год стал для STEN непростым периодом в творчестве. За созданием треков, работой над альбомом и поиском собственного звучания скрывалось не только вдохновение, но и эмоциональное выгорание. 🥀</p>
-  <p>🎧 Работа над композициями порой превращалась в настоящее испытание. Хотелось добиться идеального звучания, передать через музыку определённые чувства и создать нечто особенное. Но постоянные поиски, эксперименты и сомнения постепенно забирали силы.</p>
-  <p>🖤 Некоторые треки требовали множества изменений, другие приходилось пересматривать практически с нуля. Звучание альбома тоже проходило через разные этапы: эксперименты, новые идеи, отказ от старых решений и попытки найти ту самую атмосферу.</p>
-  <p>🌑 Выгорание заставило по-другому взглянуть на творчество. Стало понятно, что музыка — это не только результат, но и огромный внутренний труд, который не всегда заметен слушателю.</p>
-  <p>✨ Несмотря на трудности, 2025 год стал важной частью музыкального пути STEN. Это был период ошибок, поисков, перемен и накопления опыта, который повлиял на дальнейшее развитие проекта.</p>
-  <p><strong>Иногда за одним треком стоят месяцы сомнений, бессонные ночи и борьба с самим собой. И далеко не всё, что переживает артист, можно услышать в музыке.</strong> 🥀</p>
-  <p>🖤 STEN — история продолжается...</p>
-</article>
+
 
 
 <article class="news-card">
@@ -3345,6 +3354,17 @@ Mafore Entertainment — объединение студий в одно цел�
 <p>Полный перезапуск компании и студий — 11.07.2026.</p>
 </article>
 
+<article class="news-card">
+  <div class="news-date">27.12.2026</div>
+  <h3>🖤 ВЫГОРАНИЕ, МУЗЫКА И ПОИСК НОВОГО ЗВУЧАНИЯ — 2025</h3>
+  <p>2025 год стал для STEN непростым периодом в творчестве. За созданием треков, работой над альбомом и поиском собственного звучания скрывалось не только вдохновение, но и эмоциональное выгорание. 🥀</p>
+  <p>🎧 Работа над композициями порой превращалась в настоящее испытание. Хотелось добиться идеального звучания, передать через музыку определённые чувства и создать нечто особенное. Но постоянные поиски, эксперименты и сомнения постепенно забирали силы.</p>
+  <p>🖤 Некоторые треки требовали множества изменений, другие приходилось пересматривать практически с нуля. Звучание альбома тоже проходило через разные этапы: эксперименты, новые идеи, отказ от старых решений и попытки найти ту самую атмосферу.</p>
+  <p>🌑 Выгорание заставило по-другому взглянуть на творчество. Стало понятно, что музыка — это не только результат, но и огромный внутренний труд, который не всегда заметен слушателю.</p>
+  <p>✨ Несмотря на трудности, 2025 год стал важной частью музыкального пути STEN. Это был период ошибок, поисков, перемен и накопления опыта, который повлиял на дальнейшее развитие проекта.</p>
+  <p><strong>Иногда за одним треком стоят месяцы сомнений, бессонные ночи и борьба с самим собой. И далеко не всё, что переживает артист, можно услышать в музыке.</strong> 🥀</p>
+  <p>🖤 STEN — история продолжается...</p>
+</article>
 </div>
 </div>
 </div>
@@ -4114,6 +4134,16 @@ function showPage(id) {
   document.querySelectorAll(".navlinks a").forEach(a => {
     a.classList.toggle("active", a.dataset.page === id);
   });
+
+  document.querySelectorAll(".sten-side a[data-sten-page], .sten-mobile-nav a[data-sten-page]").forEach(a => {
+    const current = a.dataset.stenPage === id;
+    a.classList.toggle("is-current", current);
+    if (current) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+
+  document.body.classList.remove("sten-menu-open");
+  document.querySelector(".sten-mobile-toggle")?.setAttribute("aria-expanded", "false");
 
   const nav = document.querySelector(".navlinks");
 
