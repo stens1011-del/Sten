@@ -5758,5 +5758,38 @@ document.addEventListener('click',function(e){
   }
 }
 </style>
+
+<style id="sten-desktop-center-all-page-headings">
+/* Desktop: consistently center the heading, title and intro text on every tab. */
+@media(min-width:761px){
+  .page .container > .section-heading,
+  .page .container .section-heading{
+    width:100%;
+    text-align:center !important;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .page .section-heading > .kicker,
+  .page .section-heading > h2,
+  .page .section-heading > .lead,
+  .page .section-heading > p{
+    text-align:center !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+  }
+  .page .section-heading > .lead,
+  .page .section-heading > p.lead{
+    width:min(100%,760px);
+  }
+  #collection .archive-tabs{
+    justify-content:center;
+    width:100%;
+  }
+  #collection #archiveCollection .archive-year > h3{
+    text-align:center;
+  }
+}
+</style>
+
 </body>
 </html>
