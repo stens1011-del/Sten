@@ -5688,5 +5688,16 @@ document.addEventListener('click',function(e){
 }
 @media(min-width:761px){.legacy-mobile-menu-btn{display:none !important}}
 </style>
+<style id="sten-desktop-hide-mobile-only">
+/* Desktop must never render mobile-only navigation or quick links */
+@media(min-width:761px){
+  .sten-mobile-original-home,
+  .sten-mobile-original-links,
+  .legacy-mobile-menu-btn,
+  .sten-mobile-toggle,
+  .sten-mobile-nav{display:none !important}
+  #home .sten-mobile-original-links{display:none !important}
+}
+</style>
 </body>
 </html>
