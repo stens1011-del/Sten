@@ -2860,6 +2860,21 @@ body{background:#08090d}
 .sten-more-menu a{display:flex;align-items:center;gap:12px;min-height:43px;padding:8px 12px;color:#e9dcd2;border-bottom:1px solid rgba(202,166,135,.14);font:14px var(--serif);transition:color .2s,background .2s}
 .sten-more-menu a span{width:22px;text-align:center;color:#c9a98e;font-size:17px}
 .sten-more-menu a:hover,.sten-more-menu a.is-current{color:#fff0df;background:rgba(145,39,45,.24)}
+
+/* PC: exact same surface treatment as the two side panels */
+@media(min-width:761px){
+  .sten-more-wrap .sten-more-toggle{
+    background:linear-gradient(0deg,rgba(7,7,10,.94),rgba(7,7,10,.72)) !important;
+    border:1px solid rgba(199,166,139,.45) !important;
+    box-shadow:0 16px 45px rgba(0,0,0,.52),inset 0 0 24px rgba(255,255,255,.025) !important;
+    color:#e9dcd2 !important;
+  }
+  .sten-more-wrap .sten-more-toggle:hover,
+  .sten-more-wrap .sten-more-toggle[aria-expanded="true"]{
+    background:linear-gradient(0deg,rgba(7,7,10,.94),rgba(7,7,10,.72)) !important;
+    border-color:rgba(199,166,139,.45) !important;
+  }
+}
 @media(max-width:760px){.sten-more-wrap{display:none}}
 
 </style>
