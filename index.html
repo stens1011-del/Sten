@@ -3006,9 +3006,7 @@ button,.btn{accent-color:#873b48}
 <a href="#fits" data-page="fits">Фиты</a>
 <a href="#shop" data-page="shop">Магазин</a>
 <a href="#donate" data-page="donate">Поддержать</a>
-<a href="#events" data-page="events" onclick="location.href='halloween.html';return false;">🎃 Хеллоуин</a>
-<a href="#events" data-page="events" onclick="location.href='christmas.html';return false;">🎄 Новый год</a>
-<div class="nav-more"><button class="nav-more-btn" type="button">Ещё</button><div class="nav-more-menu"><a href="#videos" data-page="videos">Видео</a><a href="#gallery" data-page="gallery">Фотоархив</a><a href="#poems" data-page="poems">Стихи</a><a href="#events" data-page="events">Сезонные события</a><a href="#collection" data-page="collection" id="collectionNav" hidden>Коллекция</a></div></div>
+<div class="nav-more"><button class="nav-more-btn" type="button">Ещё</button><div class="nav-more-menu"><a href="#videos" data-page="videos">Видео</a><a href="#gallery" data-page="gallery">Фотоархив</a><a href="#poems" data-page="poems">Стихи</a><a href="#events" data-page="events">Сезонные события</a><a href="#collection" data-page="collection" id="collectionNav">Коллекция</a></div></div>
 </div>
 </nav>
 </header>
@@ -3034,7 +3032,7 @@ button,.btn{accent-color:#873b48}
   <button class="sten-more-toggle" style="background:linear-gradient(145deg,rgba(15,13,16,.91),rgba(7,7,10,.78)) !important;background-color:rgba(7,7,10,.78) !important;border:1px solid rgba(202,166,135,.45) !important;box-shadow:0 16px 45px rgba(0,0,0,.5),inset 0 0 24px rgba(255,255,255,.025) !important;color:#eee4dc !important" type="button" aria-expanded="false" aria-controls="stenMoreMenu" onclick="const m=document.getElementById('stenMoreMenu');const open=m.classList.toggle('is-open');this.setAttribute('aria-expanded',open)">Ещё <span aria-hidden="true">⌄</span></button>
   <nav class="sten-more-menu" id="stenMoreMenu" aria-label="Дополнительные разделы">
     <a href="#events" data-sten-page="events"><span>✧</span>Сезонные события</a>
-    <a href="#collection" data-sten-page="collection" id="collectionMoreNav" hidden><span>◇</span>Коллекция</a>
+    <a href="#collection" data-sten-page="collection" id="collectionMoreNav"><span>◇</span>Коллекция</a>
   </nav>
 </div>
 <button class="sten-mobile-toggle" type="button" aria-expanded="false" onclick="document.body.classList.toggle('sten-menu-open');this.setAttribute('aria-expanded',document.body.classList.contains('sten-menu-open'))">☰ <span>МЕНЮ</span></button>
@@ -4086,6 +4084,7 @@ rel="noopener noreferrer">
       <div class="kicker">Сезонные события STEN</div>
       <h2>Особые события</h2>
       <p class="lead">События открываются только в праздничные даты. Собранные карточки остаются в ежегодном архиве STEN.</p>
+      <button class="btn primary" type="button" onclick="showPage('collection')">◇ Открыть коллекцию</button>
     </div>
     <div class="season-grid">
       <article class="season-card halloween-season">
@@ -5658,6 +5657,18 @@ document.addEventListener('click',function(e){
     box-shadow:0 16px 45px rgba(0,0,0,.5),inset 0 0 24px rgba(255,255,255,.025) !important;
     color:#eee4dc !important;
   }
+}
+</style>
+<style id="sten-desktop-main-navigation-fix">
+@media(min-width:761px){
+  .topbar{display:block !important;position:sticky !important;top:0;z-index:800;background:#211a19 !important;border-bottom:2px solid #a9363b !important}
+  .topbar .nav{display:flex !important;min-height:72px;max-width:100%;padding:0 28px;gap:22px}
+  .topbar .brand{display:block;flex:0 0 auto;font-size:30px;letter-spacing:5px}
+  .topbar .legacy-mobile-menu-btn{display:none !important}
+  .topbar .navlinks{display:flex !important;flex:1 1 auto;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:clamp(9px,1.15vw,18px);width:auto;padding:0;background:transparent;border:0}
+  .topbar .navlinks>a,.topbar .navlinks>.nav-more>.nav-more-btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:clamp(10px,.82vw,12px);letter-spacing:.7px;padding:10px 0}
+  .topbar .nav-more{display:flex;align-items:center}
+  .topbar .nav-more-menu{top:calc(100% + 8px)}
 }
 </style>
 <style id="sten-restore-legacy-mobile">
