@@ -5956,5 +5956,20 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
   }
 }
 </style>
+
+<style id="sten-home-feature-double-frames">
+/* Двойная золотистая рамка карточек 2 и 3 — в стиле карточки «Новая глава». */
+@media (min-width:761px) {
+  #home .sten-feature-links > .sten-feature-card:nth-child(2),
+  #home .sten-feature-links > .sten-feature-card:nth-child(3) {
+    border:1px solid rgba(199,166,139,.45) !important;
+    outline:1px solid rgba(199,166,139,.16) !important;
+    outline-offset:-5px !important;
+    box-shadow:0 16px 45px rgba(0,0,0,.52),inset 0 0 24px rgba(255,255,255,.025) !important;
+    text-shadow:0 2px 10px rgba(0,0,0,.98);
+  }
+}
+</style>
+
 </body>
 </html>
