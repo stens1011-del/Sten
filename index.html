@@ -5917,5 +5917,23 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
 }
 </style>
 
+
+<style id="sten-desktop-collection-min-height">
+/* Keep the footer at the bottom when the selected collection has no event cards. */
+@media(min-width:761px){
+  #collection{
+    min-height:calc(100vh - 110px) !important;
+    box-sizing:border-box;
+  }
+  #collection > .container.section{
+    min-height:inherit;
+    box-sizing:border-box;
+  }
+  #collection #archiveCollection:empty{
+    min-height:180px;
+  }
+}
+</style>
+
 </body>
 </html>
