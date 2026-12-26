@@ -4312,6 +4312,11 @@ async function renderVideos() {
   }
 
   const availableVideos = (await Promise.all(checks)).filter(Boolean);
+  // Видео №4 показываем отдельно даже если сервер не ответил на HEAD-проверку.
+  if (!availableVideos.some(item => item.index === 4)) {
+    availableVideos.push({ index: 4, url: VIDEO_FOLDER + "video4.mp4" });
+  }
+  availableVideos.sort((a, b) => a.index - b.index);
   videosGrid.innerHTML = "";
 
   if (availableVideos.length === 0) {
