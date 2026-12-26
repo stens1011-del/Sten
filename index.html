@@ -2994,9 +2994,10 @@ button,.btn{accent-color:#873b48}
 <body>
 
 <!-- Старая навигация сохранена в DOM для совместимости со скриптами разделов -->
-<header class="topbar" aria-hidden="true">
+<header class="topbar" aria-hidden="false">
 <nav class="nav">
 <a href="#home" class="brand" onclick="showPage('home');return false;">ST<span>E</span>N</a>
+<button class="legacy-mobile-menu-btn" type="button" aria-expanded="false" onclick="const n=this.parentElement.querySelector('.navlinks');const o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰ МЕНЮ</button>
 <div class="navlinks">
 <a href="#home" data-page="home" class="active">Главная</a>
 <a href="#news" data-page="news">Новости</a>
@@ -3053,17 +3054,17 @@ button,.btn{accent-color:#873b48}
 <div class="hero">
 <div class="hero-inner">
 
-<div class="sten-mobile-original-home">
-  <div class="hero-label">Александр Калачиков · Музыкальный проект</div>
-  <div class="hero-sub">Музыка, в которой остаются эмоции.<br>Новая глава сольного пути Александра Калачикова.</div>
-  <div class="hero-actions">
+<div class="hero-label">Александр Калачиков · Музыкальный проект</div>
+
+<h1>STEN</h1>
+
+<div class="hero-sub">Музыка, в которой остаются эмоции.<br>Новая глава сольного пути Александра Калачикова.</div>
+
+<div class="hero-actions">
     <a class="btn musician-entry-btn" href="#music" onclick="showPage('music');return false;">Слушать музыку</a>
     <a class="btn musician-entry-btn" href="#musician" onclick="showPage('musician');return false;">Карточка музыканта</a>
     <a class="btn musician-entry-btn hero-vk-btn" href="https://vk.ru/mevi_26" target="_blank" rel="noopener">ВКонтакте ↗</a>
   </div>
-</div>
-
-<h1>STEN</h1>
 <div class="sten-home-listens">
   <strong>48 202+</strong>
   <span>ПРОСЛУШИВАНИЙ ЗА ВСЁ ВРЕМЯ</span>
@@ -5659,6 +5660,34 @@ document.addEventListener('click',function(e){
     color:#eee4dc !important;
   }
 }
+</style>
+<style id="sten-restore-legacy-mobile">
+/* Restore the classic mobile header, home hero and original quick links.
+   Desktop presentation is deliberately untouched. */
+@media(max-width:760px){
+  .topbar{display:block !important;position:sticky;top:0;z-index:900;background:#211a19 !important;border-bottom:2px solid #a9363b !important}
+  .topbar .nav{min-height:62px;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px}
+  .topbar .brand{font-size:27px;letter-spacing:5px}
+  .legacy-mobile-menu-btn{display:block;margin-left:auto;padding:9px 12px;color:#eee8e5;background:transparent;border:1px solid #78645a;font:12px Georgia,serif;letter-spacing:1px}
+  .topbar .navlinks{display:none !important;flex:0 0 100%;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:7px 10px;background:#1a1415;border:1px solid rgba(189,146,127,.35)}
+  .topbar .navlinks.open{display:flex !important}
+  .topbar .navlinks>a,.topbar .navlinks>.nav-more>.nav-more-btn{display:flex;width:100%;min-height:42px;align-items:center;padding:10px 8px;border-bottom:1px solid rgba(189,146,127,.16);font-size:12px}
+  .topbar .nav-more{width:100%}
+  .topbar .nav-more-menu{position:static;min-width:0;width:100%;box-shadow:none;background:#211a19}
+  .sten-brand-corner,.sten-top-controls,.sten-side,.sten-mobile-toggle,.sten-mobile-nav,.sten-more-wrap{display:none !important}
+  #home .hero{min-height:calc(100svh - 62px);min-height:calc(100vh - 62px)}
+  #home .hero-inner{min-height:0;max-width:100%;padding:48px 20px 210px;gap:16px;justify-content:center}
+  #home .hero-label{display:block;font-size:9px;letter-spacing:2.5px;line-height:1.6;text-align:center}
+  #home .hero h1{display:block;font-size:clamp(72px,19vw,112px);letter-spacing:7px;line-height:1}
+  #home .hero-sub{display:block;font-size:15px;line-height:1.6;letter-spacing:1px;text-align:center}
+  #home .hero-actions{display:flex;flex-direction:column;align-items:center;width:100%;gap:9px}
+  #home .hero-actions .btn{width:min(100%,340px);min-width:0;padding:13px 15px;font-size:10px}
+  #home .sten-home-listens{display:none !important}
+  #home .sten-feature-links{display:none !important}
+  #home .sten-mobile-original-links{display:grid !important;position:static !important;width:100%;grid-template-columns:1fr;gap:8px;margin:22px 0 0}
+  #home .sten-mobile-original-links .sten-feature-card{display:flex !important;min-height:55px;align-items:center;padding:12px 15px;font-size:15px;background:linear-gradient(0deg,rgba(7,7,10,.94),rgba(7,7,10,.72))}
+}
+@media(min-width:761px){.legacy-mobile-menu-btn{display:none !important}}
 </style>
 </body>
 </html>
