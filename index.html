@@ -3032,7 +3032,7 @@ button,.btn{accent-color:#873b48}
   <button class="sten-more-toggle" style="background:linear-gradient(145deg,rgba(15,13,16,.91),rgba(7,7,10,.78)) !important;background-color:rgba(7,7,10,.78) !important;border:1px solid rgba(202,166,135,.45) !important;box-shadow:0 16px 45px rgba(0,0,0,.5),inset 0 0 24px rgba(255,255,255,.025) !important;color:#eee4dc !important" type="button" aria-expanded="false" aria-controls="stenMoreMenu" onclick="const m=document.getElementById('stenMoreMenu');const open=m.classList.toggle('is-open');this.setAttribute('aria-expanded',open)">Ещё <span aria-hidden="true">⌄</span></button>
   <nav class="sten-more-menu" id="stenMoreMenu" aria-label="Дополнительные разделы">
     <a href="#events" data-sten-page="events"><span>✧</span>Сезонные события</a>
-    <a href="#collection" data-sten-page="collection" id="collectionMoreNav"><span>◇</span>Коллекция</a>
+    
   </nav>
 </div>
 <button class="sten-mobile-toggle" type="button" aria-expanded="false" onclick="document.body.classList.toggle('sten-menu-open');this.setAttribute('aria-expanded',document.body.classList.contains('sten-menu-open'))">☰ <span>МЕНЮ</span></button>
@@ -5890,6 +5890,30 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
     align-self:start !important;
     margin-top:0 !important;
   }
+}
+</style>
+
+
+<style id="sten-final-mobile-title-and-biography-photo">
+/* Mobile home: restore the STEN title that was hidden by an older layout rule. */
+@media(max-width:760px){
+  #home .hero-inner > h1{
+    display:block !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    color:#f3e9dc !important;
+    font-size:clamp(72px,19vw,112px) !important;
+    letter-spacing:7px !important;
+    line-height:1 !important;
+    margin:0 0 18px !important;
+  }
+}
+/* Use gallery photo 22 for the biography portrait on both desktop and mobile. */
+#about .about-photo{
+  background-image:url("./assets/gallery/photo-22.jpg") !important;
+  background-position:center center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
 }
 </style>
 
