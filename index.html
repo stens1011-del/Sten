@@ -447,8 +447,7 @@ h2 {
   color:var(--muted);
   font-size:15px;
   line-height:1.8;
-  max-width:650px;
-}
+  max-width:650px;}
 
 p { line-height:1.85; }
 
@@ -897,8 +896,7 @@ p { line-height:1.85; }
   font-size:11px;
   text-transform:uppercase;
   letter-spacing:1.5px;
-  color:#d36b68;
-  font-weight:bold;
+  color:#d36b68;  font-weight:bold;
 }
 
 .release a:after { content:" ↗"; }
@@ -1347,7 +1345,6 @@ p { line-height:1.85; }
   .donate-box { padding:50px 20px; }
   .donate-box h2 { font-size:40px; }
   .donate-text p { font-size:15px; }
-
   .donate-button {
     width:100%;
     padding:18px 12px;
@@ -1798,7 +1795,6 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
   border-color:#ed777b !important;
   box-shadow:0 0 26px rgba(190,42,55,.42) !important;
 }
-
 /* Рамка всплывающего окна охватывает весь текст, прокрутка — у фона */
 .album-popup {
   align-items:flex-start;
@@ -2247,8 +2243,7 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
   box-shadow:0 0 14px rgba(169,35,59,.18) !important;
 }
 .news-chat-heading {
-  display:none;
-  align-items:center;
+  display:none;  align-items:center;
   gap:12px;
   margin:0 auto 18px;
   padding:14px 18px;
@@ -2443,6 +2438,156 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
 }
 </style>
 
+
+<style>
+/* ПЛАНЫ STEN — мрачно-готическая галерея будущих проектов */
+.plans-section {
+  min-height:calc(100vh - 78px);
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(106,25,40,.22),transparent 42%),
+    radial-gradient(ellipse at 8% 85%,rgba(87,87,102,.08),transparent 34%),
+    linear-gradient(180deg,#100e12 0%,#171319 52%,#0d0c10 100%);
+}
+.plans-section .container { position:relative; }
+.plans-heading {
+  position:relative;
+  margin-bottom:34px;
+  padding:34px 26px 30px;
+  text-align:center;
+  border:1px solid rgba(177,157,166,.25);
+  background:linear-gradient(145deg,rgba(38,29,37,.88),rgba(17,15,20,.94));
+  box-shadow:inset 0 0 45px rgba(0,0,0,.32),0 18px 48px rgba(0,0,0,.22);
+}
+.plans-heading:before,.plans-heading:after {
+  content:"✦";
+  position:absolute;
+  top:50%;
+  color:#b9a7b3;
+  font:24px Georgia,serif;
+  transform:translateY(-50%);
+  text-shadow:0 0 18px rgba(185,167,179,.45);
+}
+.plans-heading:before { left:22px; }
+.plans-heading:after { right:22px; }
+.plans-heading .kicker { color:#b98b9a; letter-spacing:5px; }
+.plans-heading h2 {
+  color:#eee6eb;
+  font:normal clamp(38px,6vw,64px)/1.08 Georgia,"Times New Roman",serif;
+  letter-spacing:2px;
+  text-shadow:0 3px 22px rgba(0,0,0,.6),0 0 26px rgba(147,88,111,.18);
+}
+.plans-heading .lead {
+  margin:16px auto 0;
+  color:#bcb0ba;
+  font:15px/1.8 Georgia,"Times New Roman",serif;
+}
+.plans-divider {
+  width:min(240px,55%);
+  height:1px;
+  margin:24px auto 0;
+  background:linear-gradient(90deg,transparent,#9e7b8a,transparent);
+}
+.plans-list {
+  display:grid;
+  gap:15px;
+  max-width:900px;
+  margin:0 auto;
+}
+.plan-entry {
+  position:relative;
+  display:grid;
+  grid-template-columns:76px minmax(0,1fr) auto;
+  align-items:center;
+  gap:20px;
+  min-height:112px;
+  padding:20px 25px;
+  overflow:hidden;
+  background:
+    linear-gradient(110deg,rgba(64,39,52,.42),rgba(23,20,27,.96) 42%,rgba(20,18,24,.98)),
+    #171319;
+  border:1px solid #55434f;
+  border-left:3px solid #8e4559;
+  box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(230,215,225,.035);
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.plan-entry:after {
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  width:120px;
+  height:100%;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(151,119,139,.045));
+}
+.plan-entry:hover {
+  transform:translateY(-3px);
+  border-color:#927183;
+  border-left-color:#c08b9e;
+  box-shadow:0 16px 38px rgba(0,0,0,.34),0 0 24px rgba(120,54,78,.12);
+}
+.plan-number {
+  display:grid;
+  place-items:center;
+  width:62px;
+  height:62px;
+  color:#c7b5c1;
+  border:1px solid rgba(173,146,164,.48);
+  background:radial-gradient(circle,rgba(127,75,99,.24),rgba(22,18,25,.92) 72%);
+  font:normal 25px Georgia,"Times New Roman",serif;
+  box-shadow:inset 0 0 18px rgba(151,101,127,.1),0 0 0 5px rgba(180,151,170,.035);
+}
+.plan-copy { position:relative; z-index:1; min-width:0; }
+.plan-copy h3 {
+  margin:0;
+  color:#eee5eb;
+  font:normal clamp(19px,2.4vw,25px)/1.35 Georgia,"Times New Roman",serif;
+  letter-spacing:.25px;
+}
+.plan-copy p {
+  margin:7px 0 0;
+  color:#a99ba6;
+  font:11px/1.5 Arial,Helvetica,sans-serif;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.plan-status {
+  position:relative;
+  z-index:1;
+  padding:8px 11px;
+  color:#c7a8b7;
+  border:1px solid rgba(151,105,127,.45);
+  background:rgba(78,39,56,.2);
+  font:10px Arial,Helvetica,sans-serif;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.plans-footnote {
+  margin:25px auto 0;
+  color:#827681;
+  font:italic 13px/1.8 Georgia,"Times New Roman",serif;
+  text-align:center;
+}
+@media(max-width:650px) {
+  .plans-section { min-height:calc(100vh - 68px); }
+  .plans-heading { padding:29px 18px 25px; }
+  .plans-heading:before { left:10px; }
+  .plans-heading:after { right:10px; }
+  .plans-heading h2 { font-size:42px; }
+  .plan-entry { grid-template-columns:48px minmax(0,1fr); gap:13px; padding:16px 14px; }
+  .plan-number { width:46px; height:46px; font-size:19px; }
+  .plan-copy h3 { font-size:19px; }
+  .plan-copy p { font-size:9px; letter-spacing:1.3px; }
+  .plan-status { grid-column:2; justify-self:start; margin-top:-3px; padding:6px 9px; font-size:9px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .plan-entry { transition:none; }
+  .plan-entry:hover { transform:none; }
+}
+</style>
+
 </head>
 
 <body>
@@ -2478,6 +2623,7 @@ onclick="document.querySelector('.navlinks').classList.toggle('open')">
     <a href="#poems" data-page="poems">Стихи</a>
     <a href="#events" data-page="events">Сезонные события</a>
     <a href="#collection" data-page="collection" id="collectionNav" hidden>Коллекция</a>
+    <a href="#plans" data-page="plans">Планы</a>
   </div>
 </div>
 </div>
@@ -2697,8 +2843,7 @@ STEN — музыкальное имя Александра Калачикова
   <p>🤔 Представьте: однажды Сказочник встречается с Немо — и это не просто разговор, а настоящая легендарная встреча двух артистов! 🐦‍⬛📖</p>
   <p>🎙️ А что, если я возьму интервью у самого <strong>White Dior</strong>? Обсудим музыку, творчество, совместную работу и, конечно, истории, которые стоят за нашими треками. 🎶✨</p>
   <p>🌑 Сказочник и Немо в одной комнате — звучит как начало чего-то особенного! Пока это только идея, но кто знает, может быть, однажды она станет реальностью? 🚀</p>
-  <p>❤️ Как вам такая задумка? Это была бы по-настоящему легендарная встреча!</p>
-</article>
+  <p>❤️ Как вам такая задумка? Это была бы по-настоящему легендарная встреча!</p></article>
 
 
 
@@ -3147,8 +3292,7 @@ STEN — это не просто название группы. Это цела
 </p>
 
 <a class="btn primary"
-href="https://vk.ru/mevi_26"
-target="_blank" rel="noopener">
+href="https://vk.ru/mevi_26"target="_blank" rel="noopener">
 Страница артиста VK ↗
 </a>
 
@@ -3455,6 +3599,55 @@ rel="noopener noreferrer">
 
 
 
+
+<section id="plans" class="page fade-in">
+  <div class="plans-section">
+    <div class="container section">
+      <div class="plans-heading">
+        <div class="kicker">STEN · Следующие главы</div>
+        <h2>Планы</h2>
+        <p class="lead">Идеи, которым предстоит стать частью музыкальной истории. Каждая задумка — новая дверь в неизведанный мир.</p>
+        <div class="plans-divider" aria-hidden="true"></div>
+      </div>
+      <div class="plans-list" aria-label="Творческие планы STEN">
+        <article class="plan-entry">
+          <div class="plan-number" aria-hidden="true">I</div>
+          <div class="plan-copy">
+            <h3>Выпустить Альбом Мрачно-Сказочный мир</h3>
+            <p>Музыкальное путешествие · Новая глава</p>
+          </div>
+          <span class="plan-status">В планах</span>
+        </article>
+        <article class="plan-entry">
+          <div class="plan-number" aria-hidden="true">II</div>
+          <div class="plan-copy">
+            <h3>Выпустить Интервью с white dior</h3>
+            <p>Встреча двух артистов · За кулисами музыки</p>
+          </div>
+          <span class="plan-status">В планах</span>
+        </article>
+        <article class="plan-entry">
+          <div class="plan-number" aria-hidden="true">III</div>
+          <div class="plan-copy">
+            <h3>Выпустить Альбом Рок-Мюзикл Часы Старинной Башни</h3>
+            <p>Рок-история · Музыкальный спектакль</p>
+          </div>
+          <span class="plan-status">В планах</span>
+        </article>
+        <article class="plan-entry">
+          <div class="plan-number" aria-hidden="true">IV</div>
+          <div class="plan-copy">
+            <h3>Выпустить Альбом Ремикс-Шилд</h3>
+            <p>Новая интерпретация · Звучание STEN</p>
+          </div>
+          <span class="plan-status">В планах</span>
+        </article>
+      </div>
+      <p class="plans-footnote">«Не все легенды уже написаны. Некоторые только ждут своего часа…»</p>
+    </div>
+  </div>
+</section>
+
 <section id="events" class="page fade-in">
   <div class="container section">
     <div class="section-heading">
@@ -3597,8 +3790,7 @@ rel="noopener noreferrer">
     <img class="book-modal-cover" src="assets/gallery/kino.jpeg" alt="Обложка книги «Киногерой»">
     <div class="book-modal-copy">
       <h2 id="bookModalTitle">Киногерой</h2>
-      <div class="book-modal-author">Александр Калачиков</div>
-      <div class="book-price-options">
+      <div class="book-modal-author">Александр Калачиков</div>      <div class="book-price-options">
         <a class="book-release-status" id="bookReleaseStatus" href="https://boosty.to/stenchik/posts/cf7395e0-6325-4606-8130-be39f2e3cf1f?share=post_link" target="_blank" rel="noopener noreferrer">
           <span class="book-price-old">199 ₽</span><span class="book-price-new">149 ₽</span>
         </a>
@@ -3753,6 +3945,7 @@ const pages = [
   "music",
   "gallery",
   "videos",
+  "plans",
   "poems",
   "fits",
   "donate",
@@ -4047,8 +4240,7 @@ lightbox.addEventListener("click", event => {
   if (event.target === lightbox) closeGallery();
 });
 document.addEventListener("keydown", event => {
-  if (!lightbox.classList.contains("open")) return;
-  if (event.key === "Escape") closeGallery();
+  if (!lightbox.classList.contains("open")) return;  if (event.key === "Escape") closeGallery();
   if (event.key === "ArrowLeft") showGalleryImage(activeGalleryImage - 1);
   if (event.key === "ArrowRight") showGalleryImage(activeGalleryImage + 1);
 });
@@ -4497,8 +4689,7 @@ const fits = [
     linkLabel: "Сайт"
   },
 
-  {
-    title: "Blac",
+  {    title: "Blac",
     author: "STEN, Cabral, Frank",
     description: "Совместная работа.",
     link: "https://stens1011-del.github.io/dark_Albom/",
@@ -4947,8 +5138,7 @@ if (pages.includes(hash)) {
       }
     } catch (e) {}
     try {
-      const area = document.createElement("textarea");
-      area.value = text; area.style.position = "fixed"; area.style.opacity = "0";
+      const area = document.createElement("textarea");      area.value = text; area.style.position = "fixed"; area.style.opacity = "0";
       document.body.appendChild(area); area.select();
       const ok = document.execCommand("copy"); area.remove(); return ok;
     } catch (e) { return false; }
