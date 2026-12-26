@@ -2694,6 +2694,103 @@ body{background:#08090d}
 }
 </style>
 
+<style>
+
+/* STEN — обновлённый блок «Новая глава»: фото, текст и статистика */
+#home .intro { background:linear-gradient(180deg,#141315 0%,#101012 100%); }
+#home .intro .container {
+  width:100%;
+  max-width:1080px;
+  margin:0 auto;
+  padding-left:clamp(22px,3vw,42px);
+  padding-right:clamp(22px,3vw,42px);
+}
+#home .intro-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(28px,4vw,58px);
+}
+#home .intro-image {
+  min-width:0;
+  min-height:0;
+  height:clamp(340px,38vw,510px);
+  aspect-ratio:4/5;
+  background-image:linear-gradient(180deg,rgba(8,8,11,.02),rgba(8,8,11,.18)),url("assets/sten-live.jpg");
+  background-position:center;
+  background-size:cover;
+  border:1px solid rgba(196,154,107,.32);
+  box-shadow:0 22px 55px rgba(0,0,0,.36);
+  position:relative;
+}
+#home .intro-image:after {
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(240,220,200,.16);
+  pointer-events:none;
+}
+#home .intro-copy { min-width:0; max-width:570px; }
+#home .intro-copy .kicker {
+  margin-bottom:15px;
+  color:#b94b53;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:4px;
+}
+#home .intro-copy h2 {
+  margin:0 0 20px;
+  font-size:clamp(36px,4vw,56px);
+  line-height:1.06;
+  letter-spacing:-.7px;
+}
+#home .intro-copy p {
+  margin:0 0 15px;
+  color:#c8bfbb;
+  font-size:clamp(14px,1.1vw,15px);
+  line-height:1.9;
+}
+#home .intro-copy .stat {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px;
+  margin-top:26px;
+  padding:20px 22px 19px;
+  border:1px solid rgba(196,154,107,.28);
+  border-left:3px solid #a9363b;
+  background:linear-gradient(110deg,rgba(111,35,42,.16),rgba(255,255,255,.025));
+}
+#home .intro-copy .stat strong {
+  font:normal clamp(38px,4vw,52px)/1 Georgia,"Times New Roman",serif;
+  letter-spacing:1px;
+  color:#e1b68a;
+}
+#home .intro-copy .stat span {
+  color:#b9ada7;
+  font-size:10px;
+  letter-spacing:2.2px;
+  line-height:1.5;
+}
+@media(min-width:761px) {
+  #home .intro .container { max-width:min(1080px,calc(100vw - 390px)); }
+}
+@media(min-width:761px) and (max-width:1050px) {
+  #home .intro .container { max-width:calc(100vw - 330px); padding-left:18px; padding-right:18px; }
+  #home .intro-grid { gap:24px; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); }
+  #home .intro-image { height:380px; }
+  #home .intro-copy h2 { font-size:clamp(32px,3.8vw,42px); }
+}
+@media(max-width:760px) {
+  #home .intro .container { max-width:100%; padding-left:20px; padding-right:20px; }
+  #home .intro-grid { grid-template-columns:1fr; gap:26px; }
+  #home .intro-image { height:auto; min-height:0; aspect-ratio:16/10; }
+  #home .intro-copy { max-width:none; }
+  #home .intro-copy h2 { font-size:clamp(34px,9vw,46px); }
+  #home .intro-copy .stat { margin-top:22px; }
+}
+
+</style>
 </head>
 
 <body>
