@@ -2424,8 +2424,9 @@ body{background:#08090d}
 .sten-feature-card:hover{transform:translateY(-5px);border-color:#c7a68b;box-shadow:0 16px 35px rgba(0,0,0,.5),0 0 22px rgba(170,59,61,.16)}
 .sten-feature-card:nth-child(2){background-position:70% center}.sten-feature-card:nth-child(3){background-position:25% center}
 .sten-feature-card.sten-release-feature{isolation:isolate;overflow:hidden;background:linear-gradient(0deg,rgba(5,4,7,.94) 0%,rgba(9,6,9,.48) 48%,rgba(12,8,10,.12) 100%),radial-gradient(ellipse at 50% 100%,rgba(142,35,47,.35),transparent 68%),url("assets/gallery/7d388ccc-145e-4cf7-805f-31c616004c49.png") center 22%/cover;border:1px solid rgba(226,185,139,.86);outline:1px solid rgba(226,185,139,.22);outline-offset:-5px;box-shadow:inset 0 0 30px rgba(0,0,0,.42),0 10px 28px rgba(0,0,0,.42),0 0 20px rgba(153,48,57,.16);text-shadow:0 2px 10px rgba(0,0,0,.98);font:20px var(--serif);letter-spacing:1.2px}
-.sten-feature-card.sten-release-feature:before{content:"✦  STEN  ✦";position:absolute;top:12px;left:16px;right:16px;padding-bottom:7px;border-bottom:1px solid rgba(226,185,139,.42);color:#f0d2ac;font:9px/1.2 var(--serif);letter-spacing:4px;text-align:center;text-shadow:0 1px 8px #000;pointer-events:none}
-.sten-release-feature span{display:block;margin-top:7px;color:#f4d8b7;font:11px/1.5 Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.sten-feature-card.sten-release-feature:before{content:"";position:absolute;top:17px;left:18px;width:34px;height:1px;background:rgba(226,185,139,.72);pointer-events:none}
+.sten-release-feature .sten-release-brand{position:absolute;top:12px;left:18px;margin:0;color:#f0d2ac;font:10px/1.2 var(--serif);font-weight:600;letter-spacing:4px;text-shadow:0 1px 8px #000}
+.sten-release-feature .sten-release-title{display:block;margin:0;color:#fff0df;font:20px/1.25 var(--serif);font-weight:600;letter-spacing:1.5px;text-transform:none}
 .sten-release-feature:after{align-self:flex-end;color:#f0c58f;text-shadow:0 0 12px rgba(226,185,139,.5)}
 .sten-mobile-toggle,.sten-mobile-nav{display:none}
 @media(max-width:1050px){.sten-side{width:142px}.sten-side a{gap:9px;padding:0 12px;font-size:13px}#home .hero-inner{max-width:760px}}
@@ -2963,7 +2964,7 @@ button,.btn{accent-color:#873b48}
 </div>
 
 <div class="sten-feature-links" aria-label="Быстрый доступ">
-  <a class="sten-feature-card sten-release-feature" href="#music" onclick="showPage('music');return false;">Новая глава<br><span>Альбом «Мрачно-Сказочный мир»</span></a>
+  <a class="sten-feature-card sten-release-feature" href="#music" onclick="showPage('music');return false;"><span class="sten-release-brand">STEN</span><span class="sten-release-title">Новая глава</span></a>
   <a class="sten-feature-card" href="#news" onclick="showPage('news');return false;">Новости проекта</a>
   <a class="sten-feature-card" href="#musician" onclick="showPage('musician');return false;">Карточка музыканта</a>
 </div>
