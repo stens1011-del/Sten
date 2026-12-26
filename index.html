@@ -5936,53 +5936,25 @@ button:not(.menu-btn):not(.nav-more-btn):not(.shop-coming-soon):not(.shop-book-c
 </style>
 
 
-<style id="sten-news-gallery-card-backgrounds">
-/* Фоны новостей из реальной папки assets/gallery */
-#news #newsGrid > article.news-card {
-  position:relative !important;
-  isolation:isolate !important;
-  overflow:hidden !important;
-  background-color:#21191d !important;
-  background-image:
-    linear-gradient(180deg,rgba(18,13,16,.48),rgba(18,13,16,.78)),
-    url("/Sten/assets/gallery/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8.png") !important;
-  background-size:cover !important;
-  background-position:center !important;
-  background-repeat:no-repeat !important;
-}
-#news #newsGrid > article.news-card:nth-of-type(3) {
-  background-image:
-    linear-gradient(180deg,rgba(18,13,16,.42),rgba(18,13,16,.74)),
-    url("/Sten/assets/gallery/%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B0.png") !important;
-  border:1px solid rgba(196,154,107,.72) !important;
-  border-bottom:3px solid #a9363b !important;
-  box-shadow:0 12px 38px rgba(0,0,0,.34),0 0 28px rgba(169,54,59,.2),inset 0 0 38px rgba(196,154,107,.1) !important;
-}
-#news #newsGrid > article.news-card:nth-of-type(1)::after,
-#news #newsGrid > article.news-card:nth-of-type(3)::after {
-  content:"";
-  position:absolute;
-  z-index:2;
-  top:-45%;
-  bottom:-45%;
-  left:-70%;
-  width:38%;
-  pointer-events:none;
-  transform:rotate(18deg);
-  background:linear-gradient(90deg,transparent,rgba(255,224,190,.25),transparent);
-  animation:stenNewsCardShimmer 5.5s ease-in-out infinite;
-}
-#news #newsGrid > article.news-card > * { position:relative; z-index:1; }
-@keyframes stenNewsCardShimmer {
-  0%,30% { left:-70%; opacity:0; }
-  42% { opacity:1; }
-  78%,100% { left:135%; opacity:0; }
-}
-@media(prefers-reduced-motion:reduce) {
-  #news #newsGrid > article.news-card:nth-of-type(1)::after,
-  #news #newsGrid > article.news-card:nth-of-type(3)::after { animation:none; }
+
+
+
+<style id="sten-home-feature-card-backgrounds">
+/* Фоны только для трёх карточек главного экрана — раздел «Новости» не затрагивается. */
+@media (min-width:761px) {
+  #home .sten-feature-links > .sten-feature-card:nth-child(2) {
+    background-image:linear-gradient(0deg,rgba(7,7,10,.88),rgba(7,7,10,.28)),url("/Sten/assets/gallery/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8.png") !important;
+    background-size:cover !important;
+    background-position:center !important;
+    background-repeat:no-repeat !important;
+  }
+  #home .sten-feature-links > .sten-feature-card:nth-child(3) {
+    background-image:linear-gradient(0deg,rgba(7,7,10,.88),rgba(7,7,10,.28)),url("/Sten/assets/gallery/%D1%80%D0%B8%D1%81%D1%83%D0%BD%D0%BE%D0%BA.png") !important;
+    background-size:cover !important;
+    background-position:center !important;
+    background-repeat:no-repeat !important;
+  }
 }
 </style>
-
 </body>
 </html>
