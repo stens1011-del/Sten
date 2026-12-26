@@ -5683,8 +5683,8 @@ document.addEventListener('click',function(e){
   #home .hero-actions .btn{width:min(100%,340px);min-width:0;padding:13px 15px;font-size:10px}
   #home .sten-home-listens{display:none !important}
   #home .sten-feature-links{display:none !important}
-  #home .sten-mobile-original-links{display:grid !important;position:static !important;width:100%;grid-template-columns:1fr;gap:8px;margin:22px 0 0}
-  #home .sten-mobile-original-links .sten-feature-card{display:flex !important;min-height:55px;align-items:center;padding:12px 15px;font-size:15px;background:linear-gradient(0deg,rgba(7,7,10,.94),rgba(7,7,10,.72))}
+  /* Mobile home: remove the three legacy quick-link cards entirely */
+  #home .sten-mobile-original-links{display:none !important}
 }
 @media(min-width:761px){.legacy-mobile-menu-btn{display:none !important}}
 </style>
