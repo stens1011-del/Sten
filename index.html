@@ -2918,6 +2918,77 @@ button,.btn{accent-color:#873b48}
 @media(max-width:760px){.sten-more-wrap{display:none}}
 
 </style>
+<style>
+/* MOBILE HOME FIX: hide desktop-only hero elements and keep the restored phone layout */
+@media(max-width:760px){
+  #home .hero-inner{
+    min-height:100svh;
+    min-height:100vh;
+    justify-content:flex-start;
+    padding:145px 18px 28px;
+    gap:0;
+  }
+  #home .hero-inner > h1,
+  #home .hero-inner > .sten-home-listens,
+  #home .sten-feature-links{
+    display:none !important;
+  }
+  #home .sten-mobile-original-home{
+    display:flex !important;
+    width:100%;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  #home .sten-mobile-original-home .hero-label{
+    display:block;
+    max-width:100%;
+    margin:0 0 24px;
+    font-size:10px;
+    line-height:1.6;
+    letter-spacing:2.5px;
+  }
+  #home .sten-mobile-original-home .hero-sub{
+    display:block;
+    max-width:620px;
+    margin:0;
+    font-size:clamp(17px,4.6vw,22px);
+    line-height:1.65;
+  }
+  #home .sten-mobile-original-home .hero-actions{
+    display:flex;
+    width:100%;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    margin-top:30px;
+  }
+  #home .sten-mobile-original-home .hero-actions .btn{
+    width:min(100%,360px);
+    min-height:54px;
+    padding:13px 15px;
+    font-size:10px;
+    letter-spacing:2px;
+  }
+  #home .sten-mobile-original-links{
+    position:static !important;
+    display:grid !important;
+    width:100%;
+    grid-template-columns:1fr;
+    gap:9px;
+    margin-top:30px;
+  }
+  #home .sten-mobile-original-links .sten-feature-card{
+    display:flex !important;
+    width:100%;
+    min-height:58px;
+    align-items:center;
+    padding:13px 16px;
+    font-size:15px;
+    background:linear-gradient(0deg,rgba(7,7,10,.94),rgba(7,7,10,.72));
+  }
+}
+</style>
 </head>
 
 <body>
