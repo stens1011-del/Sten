@@ -5126,13 +5126,6 @@ if (pages.includes(hash)) {
   const section = document.getElementById("news");
   const grid = document.getElementById("newsGrid");
   if (!section || !grid) return;
-  grid.querySelectorAll(".news-card").forEach(card => {
-    if (card.querySelector(".news-chat-sender")) return;
-    const sender = document.createElement("div");
-    sender.className = "news-chat-sender";
-    sender.innerHTML = '<span class="news-chat-sender-avatar" aria-hidden="true">S</span><strong>STEN</strong>';
-    card.prepend(sender);
-  });
   grid.classList.add("chat-mode");
   section.classList.add("news-chat-mode");
 })();
