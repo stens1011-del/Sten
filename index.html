@@ -5726,5 +5726,37 @@ document.addEventListener('click',function(e){
   }
 }
 </style>
+<style id="sten-desktop-home-title-counter">
+@media(min-width:761px){
+  #home .hero-label,
+  #home .hero-sub,
+  #home .hero-actions{display:none !important}
+  #home .hero-inner{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:0 !important;
+  }
+  #home .hero-inner > h1{
+    display:block !important;
+    margin:0 !important;
+  }
+  #home .sten-home-listens{
+    display:flex !important;
+    flex-direction:column;
+    align-items:center;
+    margin-top:22px !important;
+    gap:8px;
+  }
+  #home .sten-home-listens strong{
+    font-size:clamp(32px,3.2vw,44px);
+  }
+  #home .sten-home-listens span{
+    font-size:10px;
+    letter-spacing:2.5px;
+  }
+}
+</style>
 </body>
 </html>
