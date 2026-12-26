@@ -2423,6 +2423,9 @@ body{background:#08090d}
 .sten-feature-card:after{content:"↗";margin-left:auto;color:#d7aa77;font:22px var(--serif)}
 .sten-feature-card:hover{transform:translateY(-5px);border-color:#c7a68b;box-shadow:0 16px 35px rgba(0,0,0,.5),0 0 22px rgba(170,59,61,.16)}
 .sten-feature-card:nth-child(2){background-position:70% center}.sten-feature-card:nth-child(3){background-position:25% center}
+.sten-feature-card.sten-release-feature{background:linear-gradient(0deg,rgba(7,7,10,.9),rgba(7,7,10,.18)),url("assets/gallery/7d388ccc-145e-4cf7-805f-31c616004c49.png") center 38%/cover;border-color:rgba(218,174,119,.72);text-shadow:0 2px 9px rgba(0,0,0,.9)}
+.sten-release-feature span{display:block;margin-top:7px;color:#f0d2ac;font:12px/1.5 Arial,Helvetica,sans-serif;letter-spacing:1.2px;text-transform:uppercase}
+.sten-release-feature:after{align-self:flex-end}
 .sten-mobile-toggle,.sten-mobile-nav{display:none}
 @media(max-width:1050px){.sten-side{width:142px}.sten-side a{gap:9px;padding:0 12px;font-size:13px}#home .hero-inner{max-width:760px}}
 @media(max-width:760px){
@@ -2959,16 +2962,9 @@ button,.btn{accent-color:#873b48}
 </div>
 
 <div class="sten-feature-links" aria-label="Быстрый доступ">
-  <a class="sten-feature-card" href="#music" onclick="showPage('music');return false;">Последний релиз</a>
+  <a class="sten-feature-card sten-release-feature" href="#music" onclick="showPage('music');return false;">Новая глава<br><span>Альбом «Мрачно-Сказочный мир»</span></a>
   <a class="sten-feature-card" href="#news" onclick="showPage('news');return false;">Новости проекта</a>
-  <a class="sten-feature-card" href="#musician" onclick="showPage('musician');return false;">Мир STEN</a>
-</div>
-
-<div class="album-popup" id="albumPopup" role="dialog" aria-modal="true" aria-label="Обложка альбома STEN — Мрачно-Сказочный мир">
-  <div class="album-popup-card album-popup-image-card">
-    <button class="album-popup-close" id="albumPopupClose" type="button" aria-label="Закрыть">×</button>
-    <img class="album-popup-image" src="./assets/gallery/7d388ccc-145e-4cf7-805f-31c616004c49.png" alt="STEN — Мрачно-Сказочный мир, альбом выходит 01.05.2027">
-  </div>
+  <a class="sten-feature-card" href="#musician" onclick="showPage('musician');return false;">Карточка музыканта</a>
 </div>
 
 
@@ -4335,21 +4331,6 @@ function showPage(id) {
   history.replaceState(null, "", "#" + id);
 }
 
-
-/* ОКНО АЛЬБОМА */
-const albumPopup = document.getElementById("albumPopup");
-const closeAlbumPopup = () => albumPopup && albumPopup.classList.remove("open");
-document.getElementById("albumPopupClose")?.addEventListener("click", closeAlbumPopup);
-document.getElementById("albumPopupLater")?.addEventListener("click", closeAlbumPopup);
-albumPopup?.addEventListener("click", event => {
-  if (event.target === albumPopup) closeAlbumPopup();
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeAlbumPopup();
-});
-if (location.hash === "" || location.hash === "#home") {
-  window.setTimeout(() => albumPopup?.classList.add("open"), 650);
-}
 
 /* НАВИГАЦИЯ */
 
