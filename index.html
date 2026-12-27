@@ -3058,6 +3058,10 @@ button,.btn{accent-color:#873b48}
 <div class="hero-sub">Музыка, в которой остаются эмоции.<br>Новая глава сольного пути Александра Калачикова.</div>
 
 <div class="hero-actions">
+    <div class="sten-mobile-listens" aria-label="48 202 прослушивания за всё время">
+      <strong>48 202+</strong>
+      <span>ПРОСЛУШИВАНИЙ ЗА ВСЁ ВРЕМЯ</span>
+    </div>
     <a class="btn musician-entry-btn" href="#music" onclick="showPage('music');return false;">Слушать музыку</a>
     <a class="btn musician-entry-btn" href="#musician" onclick="showPage('musician');return false;">Карточка музыканта</a>
     <a class="btn musician-entry-btn hero-vk-btn" href="https://vk.ru/mevi_26" target="_blank" rel="noopener">ВКонтакте ↗</a>
@@ -3180,6 +3184,17 @@ STEN — музыкальное имя Александра Калачикова
 
 
 <div class="news-grid" id="newsGrid">
+
+<article class="news-card">
+  <div class="news-date">27.12.2026</div>
+  <h3>💻✨ НОВАЯ ВЕРСИЯ САЙТА STEN ДЛЯ ПК!</h3>
+  <p>Это свершилось! После долгой работы, многочисленных попыток, правок и непростых решений нам наконец удалось добиться новой версии сайта STEN для компьютеров. 🖤</p>
+  <p>Мы шаг за шагом улучшали оформление, настраивали расположение элементов, обновляли навигацию и добивались того, чтобы каждая деталь выглядела гармонично. Порой приходилось возвращаться к одним и тем же элементам снова и снова, но мы не сдавались.</p>
+  <p>💻 Теперь компьютерная версия получила обновлённый вид: круглые иконки навигации, переработанные элементы главной страницы и единое визуальное настроение разделов.</p>
+  <p>📱 Мобильная версия при этом сохраняет собственную компоновку — сайт продолжает подстраиваться под экран устройства.</p>
+  <p>Спасибо всем, кто следит за развитием STEN. Это ещё один шаг вперёд, и впереди будет много нового! ❤️</p>
+  <p><strong>STEN — каждая деталь имеет значение. Новая глава продолжается! 🖤</strong></p>
+</article>
 
 <article class="news-card">
   <div class="news-date">26.12.2026</div>
@@ -6126,5 +6141,31 @@ body {
 }
 </style>
 
+
+<style id="sten-mobile-listens-before-music">
+.sten-mobile-listens{display:none}
+@media(max-width:760px){
+  #home .sten-mobile-listens{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    margin:0 0 10px;
+    text-align:center;
+  }
+  #home .sten-mobile-listens strong{
+    color:#e4c4a4;
+    font:normal 30px/1 Georgia,"Times New Roman",serif;
+    letter-spacing:2px;
+    text-shadow:0 2px 18px rgba(0,0,0,.55);
+  }
+  #home .sten-mobile-listens span{
+    color:rgba(239,224,210,.78);
+    font-size:8px;
+    font-weight:600;
+    letter-spacing:2px;
+  }
+}
+</style>
 </body>
 </html>
