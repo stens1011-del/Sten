@@ -3755,10 +3755,9 @@ STEN — это не просто название группы. Это цела
 Группа закончила свой путь. Но музыка продолжается. И теперь начинается новая история — в мире сказок, легенд и музыкальных фантазий.
 </p>
 
-<a class="btn primary"
-href="https://vk.ru/mevi_26"target="_blank" rel="noopener">
-Страница артиста VK ↗
-</a>
+<button class="btn primary sten-mail-open" type="button">
+Mail ✉
+</button>
 
 
 </div>
@@ -4334,9 +4333,8 @@ rel="noopener noreferrer">
 <span>МУЗЫКА · ИСТОРИЯ · ТВОРЧЕСТВО</span>
 
 <div class="footer-socials">
-<a href="https://vk.ru/mevi_26"
-target="_blank" rel="noopener">
-ВКонтакте ↗
+<a href="#mail-contact" class="sten-mail-open" role="button">
+Mail ✉
 </a>
 </div>
 
@@ -6206,5 +6204,54 @@ body {
   }
 }
 </style>
+
+<style id="sten-mail-contact-modal-styles">
+.sten-mail-modal{position:fixed;inset:0;z-index:20000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,4,6,.82);backdrop-filter:blur(6px)}
+.sten-mail-modal.is-open{display:flex}
+.sten-mail-modal-panel{position:relative;width:min(480px,100%);padding:34px 28px 28px;text-align:center;background:linear-gradient(145deg,#2b2023,#151216);border:1px solid rgba(202,166,135,.55);border-bottom:3px solid #a9363b;box-shadow:0 22px 70px rgba(0,0,0,.58)}
+.sten-mail-modal-kicker{margin:0 0 10px;color:#d7aa77;font:11px Georgia,serif;letter-spacing:3px;text-transform:uppercase}
+.sten-mail-modal-panel h2{margin:0 0 14px;color:#f5eadf;font:normal 34px Georgia,serif}
+.sten-mail-modal-panel p{margin:0 0 20px;color:#d0c4bc;font:15px/1.7 Georgia,serif}
+.sten-mail-address{display:inline-block;margin:0 0 22px;color:#f0c58f;font-size:17px;font-weight:bold;overflow-wrap:anywhere}
+.sten-mail-send{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 22px;color:#fff0e8;background:linear-gradient(135deg,#8f2028,#4b1019);border:1px solid #c14a50;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.sten-mail-send:hover{background:linear-gradient(135deg,#b52e39,#68131d)}
+.sten-mail-close{position:absolute;top:10px;right:12px;width:38px;height:38px;color:#f5eee4;background:#211a19;border:1px solid #70564a;font-size:25px;cursor:pointer}
+.sten-mail-close:hover{background:#a9363b}
+@media(max-width:430px){.sten-mail-modal-panel{padding:32px 19px 24px}.sten-mail-modal-panel h2{font-size:29px}}
+</style>
+<div class="sten-mail-modal" id="stenMailModal" aria-hidden="true">
+  <div class="sten-mail-modal-panel" role="dialog" aria-modal="true" aria-labelledby="stenMailTitle">
+    <button class="sten-mail-close" type="button" aria-label="Закрыть окно">×</button>
+    <div class="sten-mail-modal-kicker">STEN · ОБРАТНАЯ СВЯЗЬ</div>
+    <h2 id="stenMailTitle">Связь и предложения</h2>
+    <p>По вопросам сотрудничества, предложениям и обратной связи пишите на электронную почту:</p>
+    <a class="sten-mail-address" href="mailto:stenchiki@mail.ru">stenchiki@mail.ru</a>
+    <div><a class="sten-mail-send" href="mailto:stenchiki@mail.ru">Написать письмо ✉</a></div>
+  </div>
+</div>
+<script id="sten-mail-contact-modal-script">
+(() => {
+  const modal = document.getElementById('stenMailModal');
+  if (!modal) return;
+  const closeButton = modal.querySelector('.sten-mail-close');
+  const openModal = event => {
+    event.preventDefault();
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    closeButton.focus();
+  };
+  const closeModal = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  };
+  document.querySelectorAll('.sten-mail-open').forEach(link => link.addEventListener('click',openModal));
+  closeButton.addEventListener('click',closeModal);
+  modal.addEventListener('click',event => { if (event.target === modal) closeModal(); });
+  document.addEventListener('keydown',event => { if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
+})();
+</script>
+
 </body>
 </html>
