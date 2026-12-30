@@ -6252,5 +6252,37 @@ body {
 })();
 </script>
 
+<style id="sten-listens-toggle">
+/* Счётчик остаётся обычным текстом: курсор не превращается в указатель. */
+#home .sten-home-listens,
+#home .sten-mobile-listens {
+  cursor: text !important;
+}
+</style>
+<script id="sten-listens-toggle">
+(() => {
+  const counters = document.querySelectorAll('#home .sten-home-listens, #home .sten-mobile-listens');
+  if (!counters.length) return;
+
+  const versions = [
+    { number: '48 202+', label: 'ПРОСЛУШИВАНИЙ ЗА ВСЁ ВРЕМЯ', aria: '48 202 прослушивания за всё время' },
+    { number: '68320+', label: 'ПРОСМОТРОВ ЗА ВСЕ ВРЕМЯ', aria: '68320 просмотров за все время' }
+  ];
+  let current = 0;
+
+  counters.forEach(counter => {
+    counter.addEventListener('click', () => {
+      current = current === 0 ? 1 : 0;
+      const version = versions[current];
+      const number = counter.querySelector('strong');
+      const label = counter.querySelector('span');
+      if (number) number.textContent = version.number;
+      if (label) label.textContent = version.label;
+      counter.setAttribute('aria-label', version.aria);
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
