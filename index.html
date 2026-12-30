@@ -6266,12 +6266,12 @@ body {
 
   const versions = [
     { number: '48 202+', label: 'ПРОСЛУШИВАНИЙ ЗА ВСЁ ВРЕМЯ', aria: '48 202 прослушивания за всё время' },
-    { number: '68320+', label: 'ПРОСМОТРОВ ЗА ВСЕ ВРЕМЯ', aria: '68320 просмотров за все время' }
+    { number: '75397+', label: 'ПРОСМОТРОВ ЗА ВСЕ ВРЕМЯ', aria: '68320 просмотров за все время' }
   ];
   let current = 0;
 
   counters.forEach(counter => {
-    counter.addEventListener('click', () => {
+    counter.addEventListener('dblclick', () => {
       current = current === 0 ? 1 : 0;
       const version = versions[current];
       const number = counter.querySelector('strong');
