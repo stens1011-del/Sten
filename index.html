@@ -6338,12 +6338,14 @@ body {
 </html>
 
 <style id="sten-home-counter-alignment-fix">
-/* Счётчик прослушиваний/просмотров немного ниже относительно трёх карточек. */
+/* Счётчик возвращён на прежнее место; три карточки опущены чуть ниже. */
 @media (min-width:761px) {
-  #home .sten-home-listens { transform:translateY(14px); }
+  #home .sten-home-listens { transform:none; }
+  #home .sten-feature-links { transform:translateY(14px); }
 }
 @media (max-width:760px) {
-  #home .sten-mobile-listens { margin-top:8px; }
+  #home .sten-mobile-listens { margin-top:0; }
+  #home .sten-feature-links,
+  #home .sten-mobile-original-links { transform:translateY(10px); }
 }
 </style>
-
