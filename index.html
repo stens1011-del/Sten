@@ -3054,6 +3054,7 @@ button,.btn{accent-color:#873b48}
 <div class="hero-label">Александр Калачиков · Музыкальный проект</div>
 
 <h1>STEN</h1>
+<div class="sten-new-year-greeting">✦ С 2027 годом! ✦</div>
 
 <div class="hero-sub">Музыка, в которой остаются эмоции.<br>Новая глава сольного пути Александра Калачикова.</div>
 
@@ -3184,6 +3185,15 @@ STEN — музыкальное имя Александра Калачикова
 
 
 <div class="news-grid" id="newsGrid">
+
+<article class="news-card new-year-2027-card">
+  <div class="news-date">01.01.2027 · 00:00</div>
+  <h3>🎆🥂 С НОВЫМ 2027 ГОДОМ, ДРУЗЬЯ! 🖤✨</h3>
+  <p>Друзья, вот и наступил 2027 год! От всей души поздравляю каждого из вас с этим новым началом. Пусть впереди будет больше светлых моментов, добрых встреч, смелых идей и поводов улыбаться. ❤️</p>
+  <p>Желаю вам крепкого здоровья, счастья, любви, душевного спокойствия и сил для исполнения самых заветных желаний. Берегите себя и своих близких, цените время вместе, чаще говорите важные слова и не откладывайте радость на потом.</p>
+  <p>Пусть всё плохое останется позади, а новый год принесёт надежду, вдохновение, удачу и новые возможности. Спасибо, что остаетесь со STEN, слушаете музыку и поддерживаете мой творческий путь. Впереди — новая глава, и я рад разделить её с вами! 🖤🎸</p>
+  <p><strong>С Новым 2027 годом! Мира, тепла, добра и берегите тех, кто вам дорог! 🎄🥂</strong></p>
+</article>
 
 <article class="news-card">
   <div class="news-date">31.12.2026</div>
@@ -6292,6 +6302,37 @@ body {
   });
 })();
 </script>
+
+
+<style id="sten-new-year-2027">
+/* Новогоднее поздравление под логотипом STEN — единое для ПК и мобильной версии */
+#home .sten-new-year-greeting{
+  position:relative;
+  z-index:2;
+  margin:-12px 0 25px;
+  padding:7px 22px 8px;
+  color:#ffe2b5;
+  font:600 clamp(15px,2.1vw,22px)/1.2 Georgia,"Times New Roman",serif;
+  letter-spacing:2.5px;
+  text-shadow:0 0 9px rgba(255,190,112,.55),0 2px 12px rgba(0,0,0,.8);
+  background:linear-gradient(90deg,transparent,rgba(130,35,42,.35),transparent);
+  border-top:1px solid rgba(226,177,119,.5);
+  border-bottom:1px solid rgba(226,177,119,.5);
+}
+@media(max-width:760px){
+  #home .sten-new-year-greeting{
+    margin:-9px 0 20px;
+    padding:7px 16px;
+    font-size:16px;
+    letter-spacing:1.8px;
+  }
+}
+.new-year-2027-card{
+  border-color:rgba(212,166,111,.65);
+  box-shadow:0 8px 28px rgba(0,0,0,.22),0 0 18px rgba(169,54,59,.12);
+}
+.new-year-2027-card .news-date{color:#d7aa77}
+</style>
 
 </body>
 </html>
